@@ -301,7 +301,7 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-black/85 backdrop-blur-md cursor-pointer"
+          className="fixed inset-0 bg-black/85 cursor-pointer"
         />
 
         {/* Modal / Bottom Sheet Window */}
@@ -310,7 +310,7 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 50, scale: 0.98 }}
           transition={{ type: "spring", damping: 30, stiffness: 380 }}
-          className="relative w-full max-w-md bg-[#0f0f13] border-t sm:border border-white/15 rounded-t-[32px] sm:rounded-3xl px-6 pt-3 pb-8 sm:p-8 shadow-2xl z-10 text-white overflow-hidden max-h-[92vh] overflow-y-auto scrollbar-hide pointer-events-auto"
+          className="me-auth-sheet relative w-full max-w-md bg-[#0f0f13] border-t sm:border border-white/15 rounded-t-[32px] sm:rounded-3xl px-6 pt-3 pb-8 sm:p-8 shadow-2xl z-10 text-white overflow-hidden max-h-[92dvh] overflow-y-auto scrollbar-hide pointer-events-auto"
         >
           {/* Subtle ambient top glow */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-20 bg-gradient-to-b from-orange-500/15 via-orange-500/5 to-transparent blur-2xl pointer-events-none" />
@@ -474,7 +474,7 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full h-13 rounded-2xl bg-gradient-to-r from-orange-500 via-orange-500 to-amber-500 hover:brightness-110 text-black font-black text-xs uppercase tracking-wider shadow-lg shadow-orange-500/25 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="me-primary w-full h-13 rounded-2xl font-semibold text-sm active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {loading ? (
                       <Loader2 size={18} className="animate-spin text-black" />
@@ -502,7 +502,7 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
             <>
               {/* Header Typography */}
               <div className="mb-4">
-                <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
+                <h2 className="me-editorial text-3xl sm:text-4xl text-white">
                   {authMode === "signin" ? "Welcome Back" : "Join the Critics"}
                 </h2>
                 <p className="text-xs text-white/50 mt-1 leading-relaxed">
@@ -510,22 +510,6 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
                     ? "Sign in to access your gastronomic profile, reviews, and taste DNA." 
                     : "Create your personal critic account to review dishes, curate lists, and verify your profile."}
                 </p>
-              </div>
-
-              {/* Exclusive Value Strip (Useful Critic Perks) */}
-              <div className="grid grid-cols-3 gap-2 py-2.5 px-3 my-4 rounded-2xl bg-white/[0.03] border border-white/5 text-[11px] text-white/70 text-center">
-                <div className="flex flex-col items-center gap-1">
-                  <Utensils size={14} className="text-orange-400" />
-                  <span className="font-semibold text-[10px]">Dish Reviews</span>
-                </div>
-                <div className="flex flex-col items-center gap-1 border-x border-white/5">
-                  <Sparkles size={14} className="text-amber-400" />
-                  <span className="font-semibold text-[10px]">Taste DNA</span>
-                </div>
-                <div className="flex flex-col items-center gap-1">
-                  <Bookmark size={14} className="text-orange-400" />
-                  <span className="font-semibold text-[10px]">Wishlists</span>
-                </div>
               </div>
 
               {/* Modern Segmented Tab Switcher */}
@@ -658,7 +642,7 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-13 rounded-2xl bg-gradient-to-r from-orange-500 via-orange-500 to-amber-500 hover:brightness-110 text-black font-black text-xs uppercase tracking-wider shadow-lg shadow-orange-500/25 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2 mt-2 disabled:opacity-50"
+                  className="me-primary w-full h-13 rounded-2xl font-semibold text-sm active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2 mt-2 disabled:opacity-50"
                 >
                   {loading ? (
                     <Loader2 size={18} className="animate-spin text-black" />

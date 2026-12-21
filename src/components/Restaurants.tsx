@@ -183,7 +183,7 @@ export function Restaurants() {
   const activeCityCount = selectedCity === "All" ? processedRestaurants.length : processedRestaurants.length;
 
   return (
-    <div className="min-h-screen py-6 sm:py-10 px-4 sm:px-8 max-w-7xl mx-auto selection:bg-orange-500 selection:text-black">
+    <div className="me-directory min-h-screen py-6 sm:py-10 px-4 sm:px-8 max-w-7xl mx-auto selection:bg-orange-500 selection:text-black">
       
       {/* 1. Header with Clean Dignity */}
       <header className="mb-6 sm:mb-8">

@@ -312,7 +312,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
   const primaryDishName = review.dishes?.[0]?.name || review.attachedDish || "Special Dish";
 
   return (
-    <div ref={cardRef} className="group p-4 sm:p-5 mb-4 bg-white dark:bg-zinc-950/70 hover:bg-slate-50/80 dark:hover:bg-zinc-950/90 border border-slate-200/80 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 rounded-3xl shadow-sm hover:shadow-md dark:shadow-xl dark:hover:shadow-2xl relative transition-all duration-300">
+    <div ref={cardRef} className="me-review group p-4 sm:p-5 mb-4 bg-white dark:bg-zinc-950/70 hover:bg-slate-50/80 dark:hover:bg-zinc-950/90 border border-slate-200/80 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 rounded-3xl shadow-sm hover:shadow-md dark:shadow-xl dark:hover:shadow-2xl relative transition-all duration-300">
       
       {/* 1. TOP AUTHOR & META ROW */}
       <div className="flex items-center justify-between gap-2 mb-3">
@@ -422,7 +422,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
             setShowHeartBurst(true);
             setTimeout(() => setShowHeartBurst(false), 800);
           }}
-          className="w-full aspect-[16/10] sm:aspect-[16/9] max-h-72 sm:max-h-96 md:max-h-[420px] bg-slate-100 dark:bg-zinc-900 rounded-2xl border border-slate-200/80 dark:border-white/10 relative overflow-hidden block group/img shadow-sm mb-3 cursor-pointer select-none"
+          className="me-review-media w-full aspect-[4/3] sm:aspect-[16/10] max-h-96 md:max-h-[420px] bg-slate-100 dark:bg-zinc-900 rounded-2xl border border-slate-200/80 dark:border-white/10 relative overflow-hidden block group/img shadow-sm mb-3 cursor-pointer select-none"
         >
           {/* Shimmer skeleton while image loads */}
           {!imageLoaded && (
@@ -432,7 +432,8 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
           <img 
             src={optimizeImage(firstImage, { width: dataSaverActive ? 400 : 700, quality: dataSaverActive ? 60 : 85 })} 
             alt={primaryDishName} 
-            onLoad={() => setImageLoaded(true)}
+            onLoad={(event) => { event.currentTarget.style.visibility = "visible"; setImageLoaded(true); }}
+            onError={(event) => { event.currentTarget.style.visibility = "hidden"; setImageLoaded(true); }}
             className={`w-full h-full object-cover group-hover/img:scale-105 transition-all duration-700 ease-out relative z-10 ${
               imageLoaded ? "opacity-100" : "opacity-0"
             } ${matchingHiddenWord && !isContentRevealed ? "blur-2xl scale-110" : ""}`}
@@ -482,7 +483,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
 
       {/* 3. DISH & RESTAURANT HEADLINE */}
       <div className="cursor-pointer mb-2" onClick={() => setIsDetailedViewOpen(true)}>
-        <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white hover:text-orange-500 dark:hover:text-orange-400 transition-colors tracking-tight line-clamp-1">
+        <h3 className="me-review-title text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white hover:text-orange-500 dark:hover:text-orange-400 transition-colors tracking-tight line-clamp-1">
           {primaryDishName}
         </h3>
         <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-white/60 mt-0.5">
@@ -520,7 +521,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
         ) : (
           <p 
             onClick={() => setIsDetailedViewOpen(true)}
-            className="text-slate-700 dark:text-white/70 text-xs sm:text-sm leading-relaxed mb-3 line-clamp-3 cursor-pointer font-normal"
+            className="text-slate-700 dark:text-white/70 text-sm leading-relaxed mb-3 line-clamp-3 cursor-pointer font-normal"
           >
             {review.content}
           </p>
@@ -528,7 +529,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
       )}
 
       {/* 5. DECLUTTERED ACTION BAR */}
-      <div className="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-white/10 text-xs">
+      <div className="me-review-actions flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-white/10 text-xs">
         
         {/* Left Actions: Like, Comment, Bookmark */}
         <div className="flex items-center gap-3.5 sm:gap-4">

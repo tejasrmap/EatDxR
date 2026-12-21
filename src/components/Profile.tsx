@@ -282,7 +282,7 @@ export const Profile: React.FC = () => {
     const showBackButton = (!isRootProfileTab || !isOwnProfile) && window.history.length > 1;
 
     return (
-      <div className="max-w-2xl mx-auto px-3.5 sm:px-6 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)] sm:pt-4 pb-28 elite-motion-safe">
+      <div className="me-profile max-w-2xl mx-auto px-1 sm:px-6 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)] sm:pt-4 pb-28 elite-motion-safe">
         {/* Instagram Single Profile Top Bar: Back (if deep/other user) + Username + Actions */}
         <div className="flex items-center justify-between py-2 mb-3 border-b border-white/[0.06]">
           <div className="flex items-center gap-2 min-w-0">
@@ -334,7 +334,7 @@ export const Profile: React.FC = () => {
       </div>
 
       {/* 1. Instagram Profile Header Row (Avatar + 4 Balanced Stats) */}
-      <div className="flex items-center gap-4 sm:gap-6 mb-3">
+      <div className="me-profile-stats flex items-center gap-4 sm:gap-6 mb-4">
         {/* Left: Avatar with Instagram gradient ring */}
         <div className="relative shrink-0 select-none">
           <div className="p-[2.5px] bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 rounded-full shadow-lg">
@@ -373,7 +373,7 @@ export const Profile: React.FC = () => {
         </div>
 
         {/* Right: Instagram 4-Column Balanced Stats (Uniform Heights, No Wrapping) */}
-        <div className="flex-1 grid grid-cols-4 gap-1 text-center py-1 select-none">
+        <div className="flex-1 min-w-0 grid grid-cols-4 gap-1 text-center py-1 select-none">
           <div 
             onClick={() => { triggerHaptic(); setActiveTab("profile"); }} 
             className="cursor-pointer active:scale-95 transition-transform"
@@ -427,7 +427,7 @@ export const Profile: React.FC = () => {
       <div className="space-y-1.5 mb-3 text-left">
         {/* Full Name & Verification */}
         <div className="flex items-center gap-1.5 flex-wrap">
-          <h1 className="text-sm sm:text-base font-black text-white tracking-tight">
+          <h1 className="me-editorial text-2xl text-white tracking-tight">
             {user.displayName}
           </h1>
           {currentUser?.uid === user.uid && currentUser.emailVerified ? (
@@ -481,12 +481,12 @@ export const Profile: React.FC = () => {
       </div>
 
       {/* 3. Instagram Action Buttons Row (Balanced Heights & Consistent Styling) */}
-      <div className="flex items-center gap-2 mb-3.5">
+      <div className="me-profile-actions flex flex-wrap items-center gap-2 mb-4">
         {currentUser?.uid === user.uid ? (
           <>
             <button
               onClick={() => { triggerHaptic(); setIsEditModalOpen(true); }}
-              className="flex-1 h-9 px-3 bg-zinc-900 hover:bg-zinc-800 active:scale-[0.98] border border-white/10 rounded-xl text-xs font-bold text-white text-center transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+              className="flex-1 min-h-11 px-3 bg-zinc-900 hover:bg-zinc-800 active:scale-[0.98] border border-white/10 rounded-xl text-xs font-bold text-white text-center transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
             >
               <Edit3 size={13} />
               <span>Edit profile</span>
@@ -494,7 +494,7 @@ export const Profile: React.FC = () => {
 
             <button
               onClick={shareProfile}
-              className="flex-1 h-9 px-3 bg-zinc-900 hover:bg-zinc-800 active:scale-[0.98] border border-white/10 rounded-xl text-xs font-bold text-white text-center transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+              className="flex-1 min-h-11 px-3 bg-zinc-900 hover:bg-zinc-800 active:scale-[0.98] border border-white/10 rounded-xl text-xs font-bold text-white text-center transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
             >
               <Share2 size={13} />
               <span>Share profile</span>
@@ -503,7 +503,7 @@ export const Profile: React.FC = () => {
             <Link
               to={getAppUrl('/wrapped')}
               onClick={() => triggerHaptic()}
-              className="h-9 px-3.5 bg-gradient-to-r from-orange-500/15 to-amber-500/15 hover:from-orange-500/25 hover:to-amber-500/25 border border-orange-500/30 rounded-xl text-xs font-bold text-orange-400 flex items-center justify-center gap-1.5 shrink-0 transition-all active:scale-[0.98] shadow-sm"
+              className="min-h-11 px-3.5 bg-gradient-to-r from-orange-500/15 to-amber-500/15 hover:from-orange-500/25 hover:to-amber-500/25 border border-orange-500/30 rounded-xl text-xs font-bold text-orange-400 flex items-center justify-center gap-1.5 shrink-0 transition-all active:scale-[0.98] shadow-sm"
             >
               <Sparkles size={13} />
               <span>Wrapped</span>
@@ -514,7 +514,7 @@ export const Profile: React.FC = () => {
             <button
               onClick={() => { triggerHaptic(); toggleFollow(); }}
               disabled={isUpdatingFollow}
-              className={`flex-1 h-9 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 active:scale-[0.98] cursor-pointer shadow-sm ${
+              className={`flex-1 min-h-11 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 active:scale-[0.98] cursor-pointer shadow-sm ${
                 isFollowing
                   ? "bg-zinc-900 text-white border border-white/10 hover:bg-zinc-800"
                   : "bg-gradient-to-r from-orange-500 to-amber-400 hover:brightness-110 text-black font-black shadow-md"
@@ -528,7 +528,7 @@ export const Profile: React.FC = () => {
                 triggerHaptic();
                 window.dispatchEvent(new CustomEvent('madeater_open_chat', { detail: { critic: user } }));
               }}
-              className="flex-1 h-9 px-3 bg-zinc-900 hover:bg-zinc-800 active:scale-[0.98] border border-white/10 rounded-xl text-xs font-bold text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+              className="flex-1 min-h-11 px-3 bg-zinc-900 hover:bg-zinc-800 active:scale-[0.98] border border-white/10 rounded-xl text-xs font-bold text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
               title={`Message ${user.displayName}`}
             >
               <MessageSquare size={13} className="text-orange-400" />
@@ -572,7 +572,7 @@ export const Profile: React.FC = () => {
       )}
 
       {/* 4. Refined Balanced Segmented Tab Navigation (4 Columns, Perfectly Uniform) */}
-      <div className="sticky top-0 z-30 bg-black/95 backdrop-blur-2xl border-b border-white/[0.08] -mx-3.5 sm:-mx-6 px-3.5 sm:px-6 py-2 mb-4 select-none">
+      <div className="me-profile-tabs sticky top-0 z-30 bg-black/95 border-b border-white/[0.08] -mx-1 sm:-mx-6 px-1 sm:px-6 py-2 mb-4 select-none">
         <div className="grid grid-cols-4 gap-1 sm:gap-1.5 max-w-xl mx-auto p-1 bg-white/[0.03] border border-white/[0.06] rounded-2xl shadow-sm">
           {[
             { id: "profile", label: "Logs", icon: Grid },
@@ -590,7 +590,7 @@ export const Profile: React.FC = () => {
                     ? "text-white font-bold" 
                     : "text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.03] font-medium"
                 }`}
-                title={tab.label}
+                title={tab.label} aria-pressed={isActive}
               >
                 <tab.icon size={15} className={isActive ? "text-orange-400 stroke-[2.2]" : "stroke-[1.6]"} />
                 <span className="text-xs font-bold tracking-tight whitespace-nowrap">{tab.label}</span>

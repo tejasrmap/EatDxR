@@ -100,7 +100,7 @@ export function FoodLists() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white py-6 sm:py-12 md:py-16 px-3.5 sm:px-6 max-w-7xl mx-auto">
+    <div className="me-directory min-h-screen bg-black text-white py-6 sm:py-12 md:py-16 px-3.5 sm:px-6 max-w-7xl mx-auto">
       
       {/* Header */}
       <div className="flex flex-col items-center text-center mb-8 sm:mb-12">

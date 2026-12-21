@@ -225,7 +225,7 @@ export const Restaurant: React.FC = () => {
   const headerOpacity = Math.min(1, scrollY / 200);
 
   return (
-    <div className="min-h-screen bg-black text-white pb-24 selection:bg-orange-500 selection:text-black">
+    <div className="me-detail min-h-screen bg-black text-white pb-24 selection:bg-orange-500 selection:text-black">
       
       {/* Top Context & Action Bar (Clean in-flow header for website mode) */}
       {!isAppMode && (
@@ -275,7 +275,7 @@ export const Restaurant: React.FC = () => {
       )}
 
       {/* Cinematic Hero */}
-      <section className="relative h-[48vh] sm:h-[55vh] max-w-7xl mx-auto px-4 sm:px-8 mt-2">
+      <section className="relative h-[42dvh] sm:h-[55vh] max-w-7xl mx-auto px-4 sm:px-8 mt-2">
         <div className="relative w-full h-full rounded-3xl sm:rounded-[2.5rem] overflow-hidden border border-white/15 shadow-2xl bg-zinc-950">
           <motion.img 
             initial={{ scale: 1.08 }}

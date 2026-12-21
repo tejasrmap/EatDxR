@@ -605,7 +605,7 @@ export function FoodMap() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white pt-20 sm:pt-24 pb-24 md:pb-12 px-3 sm:px-6 max-w-7xl mx-auto flex flex-col">
+    <div className="me-directory min-h-screen bg-black text-white pt-20 sm:pt-24 pb-24 md:pb-12 px-3 sm:px-6 max-w-7xl mx-auto flex flex-col">
       
       {/* Top Header & Geospatial Bar (Only for Web view) */}
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-5">

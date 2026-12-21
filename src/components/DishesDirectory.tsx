@@ -2,18 +2,21 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getDishes } from "../services/supabaseService";
 import { DishEntity } from "../types";
-import { Star, Utensils, Search, Flame, ArrowRight, Trophy } from "lucide-react";
+import { Star, Utensils, Search, Flame, ArrowRight, Trophy, MapPin, Users, Bookmark, Navigation } from "lucide-react";
 import { useAppUrl } from "../hooks/useAppUrl";
 import { triggerHaptic } from "../services/nativeService";
 
 export function DishesDirectory() {
-  const { getAppUrl } = useAppUrl();
+  const { getAppUrl, isAppMode } = useAppUrl();
   const [dishes, setDishes] = useState<DishEntity[]>([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [selectedCuisine, setSelectedCuisine] = useState("All");
 
   useEffect(() => {
-    getDishes(50).then(setDishes).catch(() => {});
+    let active = true;
+    getDishes(50).then(items => { if (active) setDishes(items); }).catch(() => {}).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
   const cuisines = ["All", "Hyderabadi / Mughlai", "South Indian", "Seafood / Konkan", "Beverage / Heritage", "Andhra"];
@@ -26,17 +29,21 @@ export function DishesDirectory() {
   });
 
   return (
-    <div className="min-h-screen bg-black text-white pt-2 sm:pt-6 pb-20 sm:pb-16 px-3.5 sm:px-6 max-w-7xl mx-auto">
+    <div className="me-directory min-h-screen bg-black text-white pt-2 sm:pt-6 pb-20 sm:pb-16 px-3.5 sm:px-6 max-w-7xl mx-auto">
       
+      {isAppMode && <div className="mb-6 pt-4">
+        <h1 className="me-editorial text-4xl mb-3">Explore</h1>
+        <div className="me-discovery-grid grid grid-cols-3 gap-2">
+          {[{path:"/restaurants", label:"Restaurants", Icon:Utensils}, {path:"/map", label:"Food radar", Icon:MapPin}, {path:"/critics", label:"Critics", Icon:Users}, {path:"/lists", label:"Guides", Icon:Bookmark}, {path:"/trails", label:"Food trails", Icon:Navigation}, {path:"/journal", label:"Diary", Icon:Trophy}].map(({path,label,Icon}) => <Link className="me-discovery-tile" key={path} to={getAppUrl(path)} onClick={() => triggerHaptic()}><Icon size={20}/><span>{label}</span></Link>)}
+        </div>
+      </div>}
       {/* Compact Header */}
       <div className="flex flex-col items-center text-center mb-4 sm:mb-8">
         <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-[10px] font-black uppercase tracking-widest mb-1.5">
           <Utensils size={11} />
           <span>The Dish Graph</span>
         </div>
-        <h1 className="text-xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight mb-1">
-          Signature Dishes
-        </h1>
+        <h2 className="me-editorial text-2xl sm:text-3xl mb-1">Signature dishes</h2>
         <p className="text-white/50 text-[11px] sm:text-xs font-serif italic max-w-lg px-2">
           Madeater rates individual dishes—not just venues. Discover where to eat the finest biryanis, dosas, and seafood.
         </p>
@@ -46,10 +53,10 @@ export function DishesDirectory() {
           <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/30" />
           <input 
             type="text"
-            placeholder="Search dish, flavor, or spice level..."
+            aria-label="Search dishes" placeholder="Search dishes, flavours..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-zinc-900 border border-white/10 rounded-full pl-9 pr-4 py-2 sm:py-2.5 text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-orange-500 transition-colors"
+            className="w-full bg-zinc-900 border border-white/10 rounded-2xl pl-9 pr-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-orange-500 transition-colors"
           />
         </div>
 
@@ -59,8 +66,9 @@ export function DishesDirectory() {
             {cuisines.map(c => (
               <button
                 key={c}
+                aria-pressed={selectedCuisine === c}
                 onClick={() => { triggerHaptic(); setSelectedCuisine(c); }}
-                className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all border shrink-0 active:scale-95 touch-manipulation ${
+                className={`me-cuisine-chip px-3 py-2 rounded-full text-xs font-semibold transition-all border shrink-0 active:scale-95 touch-manipulation ${
                   selectedCuisine === c
                     ? "bg-white text-black border-white font-black shadow-md"
                     : "bg-zinc-900/80 text-white/60 border-white/10 hover:border-white/30 hover:text-white"
@@ -73,6 +81,7 @@ export function DishesDirectory() {
         </div>
       </div>
 
+      {loading ? <p role="status" className="py-10 text-center me-muted">Loading dishes…</p> : filteredDishes.length === 0 ? <p className="py-10 text-center me-muted">No dishes found. Try a different search or cuisine.</p> : null}
       {/* Dish Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
         {filteredDishes.map((dish) => (
@@ -80,14 +89,16 @@ export function DishesDirectory() {
             key={dish.id}
             to={getAppUrl(`/dish/${dish.id}`)}
             onClick={() => triggerHaptic()}
-            className="group rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/80 border border-white/10 hover:border-orange-500/40 p-3.5 sm:p-4 transition-all flex flex-col justify-between shadow-xl active:scale-[0.98] touch-manipulation"
+            className="me-discovery-card group rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/80 border border-white/10 hover:border-orange-500/40 p-3.5 sm:p-4 transition-all flex flex-col justify-between shadow-xl active:scale-[0.98] touch-manipulation"
           >
             <div>
               <div className="relative aspect-[16/10] rounded-xl overflow-hidden mb-3 border border-white/10">
+                <div className="me-photo-fallback absolute inset-0 flex items-center justify-center" aria-hidden="true"><Utensils size={32} strokeWidth={1.25}/></div>
                 <img 
                   src={dish.image} 
                   alt={dish.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                  className="relative w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
+                  onLoad={(event) => { event.currentTarget.style.visibility = "visible"; }}
                   loading="lazy"
                   decoding="async"
                 />

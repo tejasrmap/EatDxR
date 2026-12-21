@@ -68,7 +68,7 @@ export function YearInFood() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white pt-24 pb-36 px-6 max-w-4xl mx-auto flex flex-col items-center">
+    <div className="me-directory min-h-screen bg-black text-white pt-24 pb-36 px-6 max-w-4xl mx-auto flex flex-col items-center">
       
       {/* Top Header */}
       <div className="w-full flex items-center justify-between mb-8">

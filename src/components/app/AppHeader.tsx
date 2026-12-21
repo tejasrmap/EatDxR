@@ -17,9 +17,10 @@ interface AppHeaderProps {
   onCityChange?: (city: string) => void;
   showBack?: boolean;
   title?: string;
+  hideBar?: boolean;
 }
 
-export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = false, title }: AppHeaderProps) {
+export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = false, title, hideBar = false }: AppHeaderProps) {
   const { user, dishdUser } = useAuth();
   const routerLocation = useLocation();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -58,8 +59,8 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
 
   return (
     <>
-      <header className="sticky top-0 left-0 right-0 z-40 bg-zinc-950/95 border-b border-white/10 pt-[env(safe-area-inset-top,0px)]">
-        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-13 sm:h-14 flex items-center justify-between gap-3">
+      {!hideBar && <header className="me-header sticky top-0 left-0 right-0 z-40">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
           
           {/* Left: Back button OR App Brand */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -87,10 +88,10 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
                 <Link 
                   to="/app" 
                   onClick={() => triggerHaptic()} 
-                  className="flex items-baseline tracking-tighter shrink-0"
+                  className="me-wordmark flex items-baseline tracking-tighter shrink-0" aria-label="Madeater home"
                 >
-                  <span className="font-black text-white text-base sm:text-lg tracking-tight uppercase">MAD</span>
-                  <span className="font-black text-orange-500 text-base sm:text-lg tracking-tight uppercase">EATER</span>
+                  <span className="font-black text-white text-lg sm:text-xl tracking-tight uppercase">MAD</span>
+                  <span className="font-black text-orange-500 text-lg sm:text-xl tracking-tight uppercase">EATER</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-orange-500 ml-0.5" />
                 </Link>
               </div>
@@ -111,7 +112,7 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
             >
               <Search size={14} className="text-orange-400 shrink-0" />
               <span className="truncate">Search dishes, spots...</span>
-              <span className="ml-auto text-[9px] font-mono bg-white/10 px-1.5 py-0.5 rounded text-white/40">⌘K</span>
+
             </button>
 
             {/* AI Food Assistant Button (Shown on tablets and desktop; mobile accesses via Search / Profile) */}
@@ -126,8 +127,8 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
             {/* Mobile Search Icon */}
             <button
               onClick={() => { triggerHaptic(); setIsSearchOpen(true); }}
-              className="md:hidden w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/80 hover:text-white active:scale-95 transition-all shrink-0 cursor-pointer"
-              title="Search"
+              className="md:hidden me-icon-button rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/80 hover:text-white active:scale-95 transition-all shrink-0 cursor-pointer"
+              title="Search" aria-label="Search"
             >
               <Search size={15} />
             </button>
@@ -138,7 +139,7 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
                 triggerHaptic(); 
                 setIsNotificationsOpen(true);
               }}
-              className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white active:scale-90 transition-all shrink-0 cursor-pointer shadow-sm group"
+              className="relative me-icon-button rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white active:scale-90 transition-all shrink-0 cursor-pointer shadow-sm group"
               title="Notifications & Activity"
               aria-label="Notifications"
             >
@@ -154,7 +155,7 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
                 triggerHaptic(); 
                 setIsDMOpen(true);
               }}
-              className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white active:scale-90 transition-all shrink-0 cursor-pointer shadow-sm group"
+              className="relative me-icon-button rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white active:scale-90 transition-all shrink-0 cursor-pointer shadow-sm group"
               title="Foodie Direct Messages"
               aria-label="Direct Messages"
             >
@@ -167,7 +168,7 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
           </div>
 
         </div>
-      </header>
+      </header>}
 
       <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
       <AIFoodAssistant isOpen={isAIOpen} onClose={() => setIsAIOpen(false)} />

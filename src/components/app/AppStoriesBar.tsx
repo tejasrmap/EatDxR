@@ -105,7 +105,7 @@ export function AppStoriesBar({ onLogClick, cravings: propCravings }: AppStories
   const allStories: StoryItem[] = [...userStories, ...communityStories];
 
   return (
-    <div className="w-full overflow-x-auto scrollbar-hide py-3.5 px-3 sm:px-4 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-zinc-950/70 backdrop-blur-md shadow-sm dark:shadow-xl mb-3 sm:mb-4 snap-x snap-mandatory">
+    <div className="me-stories w-full overflow-x-auto scrollbar-hide py-3 px-1 mb-2 snap-x snap-mandatory">
       <div className="flex items-start gap-3.5 sm:gap-4 w-max">
         
         {/* Your Story / Story Creator Trigger */}
