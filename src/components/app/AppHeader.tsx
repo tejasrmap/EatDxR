@@ -60,7 +60,7 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
   return (
     <>
       {!hideBar && <header className="me-header sticky top-0 left-0 right-0 z-40">
-        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
           
           {/* Left: Back button OR App Brand */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -90,9 +90,7 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
                   onClick={() => triggerHaptic()} 
                   className="me-wordmark flex items-baseline tracking-tighter shrink-0" aria-label="Madeater home"
                 >
-                  <span className="font-black text-white text-lg sm:text-xl tracking-tight uppercase">MAD</span>
-                  <span className="font-black text-orange-500 text-lg sm:text-xl tracking-tight uppercase">EATER</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-orange-500 ml-0.5" />
+                  <span className="me-brand-name">madeater</span><span className="me-brand-dot">.</span>
                 </Link>
               </div>
             )}
@@ -130,7 +128,7 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
               className="md:hidden me-icon-button rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/80 hover:text-white active:scale-95 transition-all shrink-0 cursor-pointer"
               title="Search" aria-label="Search"
             >
-              <Search size={15} />
+              <Search size={21} strokeWidth={1.65} />
             </button>
 
             {/* Instagram Heart Activity Bar */}
@@ -143,9 +141,9 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
               title="Notifications & Activity"
               aria-label="Notifications"
             >
-              <Heart size={18} className="stroke-[2.2] group-hover:text-rose-400 group-hover:fill-rose-500/20 transition-colors" />
+              <Heart size={21} className="stroke-[1.65] group-hover:text-rose-400 group-hover:fill-rose-500/20 transition-colors" />
               {unreadNotifs > 0 && (
-                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-rose-500 border border-[#09090b] animate-pulse" />
+                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-rose-500 border border-[#09090b]" />
               )}
             </button>
 
@@ -159,9 +157,9 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
               title="Foodie Direct Messages"
               aria-label="Direct Messages"
             >
-              <Send size={16} className="stroke-[2.2] group-hover:text-orange-400 -translate-x-0.5 translate-y-0.5 transition-colors" />
+              <Send size={20} className="stroke-[1.65] group-hover:text-orange-400 -translate-x-0.5 translate-y-0.5 transition-colors" />
               {unreadDMs > 0 && (
-                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500 border border-[#09090b] animate-pulse" />
+                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500 border border-[#09090b]" />
               )}
             </button>
 

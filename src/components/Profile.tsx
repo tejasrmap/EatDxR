@@ -573,7 +573,7 @@ export const Profile: React.FC = () => {
 
       {/* 4. Refined Balanced Segmented Tab Navigation (4 Columns, Perfectly Uniform) */}
       <div className="me-profile-tabs sticky top-0 z-30 bg-black/95 border-b border-white/[0.08] -mx-1 sm:-mx-6 px-1 sm:px-6 py-2 mb-4 select-none">
-        <div className="grid grid-cols-4 gap-1 sm:gap-1.5 max-w-xl mx-auto p-1 bg-white/[0.03] border border-white/[0.06] rounded-2xl shadow-sm">
+        <div className="me-profile-segment grid grid-cols-4 gap-1 sm:gap-1.5 max-w-xl mx-auto">
           {[
             { id: "profile", label: "Logs", icon: Grid },
             { id: "taste", label: "Taste", icon: Sparkles },
@@ -597,7 +597,7 @@ export const Profile: React.FC = () => {
                 {isActive && (
                   <motion.div
                     layoutId="profileActiveTabPill"
-                    className="absolute inset-0 bg-white/[0.08] border border-white/[0.12] rounded-xl -z-10 shadow-sm"
+                    className="me-profile-indicator absolute bottom-0 left-1 right-1"
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
                   />
                 )}

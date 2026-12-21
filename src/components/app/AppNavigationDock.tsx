@@ -64,7 +64,7 @@ export function AppNavigationDock() {
   return (
     <>
       <nav aria-label="Main navigation" className="me-dock-wrap fixed bottom-0 left-0 right-0 z-50 pointer-events-none lg:hidden">
-        <div className="max-w-md mx-auto px-3">
+        <div className="max-w-lg mx-auto px-3">
           <div className="me-dock w-full pointer-events-auto flex items-center justify-between relative select-none touch-manipulation">
             
             {/* 1. Home Feed */}
@@ -75,12 +75,12 @@ export function AppNavigationDock() {
                 isFeedActive ? 'me-tab-active' : 'me-tab-inactive'
               }`}
             >
-              <Home size={20} className={isFeedActive ? 'fill-orange-400/20 stroke-[2.5]' : 'stroke-[1.75]'} />
+              <Home size={22} className={isFeedActive ? 'stroke-[2.2]' : 'stroke-[1.65]'} />
               <span className="me-dock-label">Feed</span>
               {isFeedActive && (
                 <motion.div 
                   layoutId="dockActiveDot"
-                  className="w-1 h-1 rounded-full bg-orange-500 absolute -bottom-0.5 shadow-[0_0_6px_rgba(249,115,22,1)]"
+                  className="me-active-dot absolute"
                 />
               )}
             </Link>
@@ -94,14 +94,14 @@ export function AppNavigationDock() {
               }`}
             >
               <div className="relative">
-                <Clapperboard size={20} className={isCravingsActive ? 'fill-orange-400/20 stroke-[2.5]' : 'stroke-[1.75]'} />
+                <Clapperboard size={22} className={isCravingsActive ? 'stroke-[2.2]' : 'stroke-[1.65]'} />
 
               </div>
               <span className="me-dock-label">Cravings</span>
               {isCravingsActive && (
                 <motion.div 
                   layoutId="dockActiveDot"
-                  className="w-1 h-1 rounded-full bg-orange-500 absolute -bottom-0.5 shadow-[0_0_6px_rgba(249,115,22,1)]"
+                  className="me-active-dot absolute"
                 />
               )}
             </Link>
@@ -118,10 +118,10 @@ export function AppNavigationDock() {
                   }
                   setShowActionMenu(!showActionMenu);
                 }}
-                className="me-create rounded-2xl flex items-center justify-center cursor-pointer"
+                className="me-create rounded-xl flex items-center justify-center cursor-pointer"
                 title="Create or Log" aria-label="Create or log" aria-expanded={showActionMenu}
               >
-                <Plus size={26} className={`transition-transform duration-300 stroke-[3] ${showActionMenu ? 'rotate-45' : ''}`} />
+                <Plus size={25} className={`transition-transform duration-300 stroke-[1.8] ${showActionMenu ? 'rotate-45' : ''}`} />
               </motion.button>
             </div>
 
@@ -133,12 +133,12 @@ export function AppNavigationDock() {
                 isExploreActive ? 'me-tab-active' : 'me-tab-inactive'
               }`}
             >
-              <Compass size={20} className={isExploreActive ? 'fill-orange-400/20 stroke-[2.5]' : 'stroke-[1.75]'} />
+              <Compass size={22} className={isExploreActive ? 'stroke-[2.2]' : 'stroke-[1.65]'} />
               <span className="me-dock-label">Explore</span>
               {isExploreActive && (
                 <motion.div 
                   layoutId="dockActiveDot"
-                  className="w-1 h-1 rounded-full bg-orange-500 absolute -bottom-0.5 shadow-[0_0_6px_rgba(249,115,22,1)]"
+                  className="me-active-dot absolute"
                 />
               )}
             </Link>
@@ -159,7 +159,7 @@ export function AppNavigationDock() {
             >
               {currentPhoto ? (
                 <div className={`w-5.5 h-5.5 rounded-full p-0.5 border transition-all ${
-                  isProfileActive ? 'border-orange-400 shadow-[0_0_8px_rgba(249,115,22,0.5)]' : 'border-white/30'
+                  isProfileActive ? 'border-current' : 'border-white/30'
                 }`}>
                   <img 
                     src={currentPhoto} 
@@ -173,13 +173,13 @@ export function AppNavigationDock() {
                   />
                 </div>
               ) : (
-                <User size={20} className={isProfileActive ? 'fill-orange-400/20 stroke-[2.5]' : 'stroke-[1.75]'} />
+                <User size={22} className={isProfileActive ? 'stroke-[2.2]' : 'stroke-[1.65]'} />
               )}
               <span className="me-dock-label">Profile</span>
               {isProfileActive && (
                 <motion.div 
                   layoutId="dockActiveDot"
-                  className="w-1 h-1 rounded-full bg-orange-500 absolute -bottom-0.5 shadow-[0_0_6px_rgba(249,115,22,1)]"
+                  className="me-active-dot absolute"
                 />
               )}
             </button>
@@ -216,7 +216,7 @@ export function AppNavigationDock() {
                     setIsLogModalOpen(true);
                     setShowActionMenu(false);
                   }}
-                  className="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 active:scale-98 transition-all text-left group cursor-pointer"
+                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
                 >
                   <div className="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center shrink-0">
                     <Plus size={20} strokeWidth={2.5} />
@@ -234,7 +234,7 @@ export function AppNavigationDock() {
                     setIsCravingModalOpen(true);
                     setShowActionMenu(false);
                   }}
-                  className="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 active:scale-98 transition-all text-left group cursor-pointer"
+                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
                 >
                   <div className="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
                     <Video size={20} />
@@ -252,7 +252,7 @@ export function AppNavigationDock() {
                     setIsMatcherOpen(true);
                     setShowActionMenu(false);
                   }}
-                  className="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 active:scale-98 transition-all text-left group cursor-pointer"
+                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
                 >
                   <div className="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center shrink-0">
                     <Flame size={20} />
@@ -270,7 +270,7 @@ export function AppNavigationDock() {
                     navigate('/app/trails');
                     setShowActionMenu(false);
                   }}
-                  className="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 active:scale-98 transition-all text-left group cursor-pointer"
+                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
                 >
                   <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
                     <Navigation size={20} />
@@ -288,7 +288,7 @@ export function AppNavigationDock() {
                     navigate('/app/lists');
                     setShowActionMenu(false);
                   }}
-                  className="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 active:scale-98 transition-all text-left group cursor-pointer"
+                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
                 >
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
                     <Bookmark size={20} />
@@ -306,7 +306,7 @@ export function AppNavigationDock() {
                     setIsQuizOpen(true);
                     setShowActionMenu(false);
                   }}
-                  className="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 active:scale-98 transition-all text-left group cursor-pointer"
+                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
                 >
                   <div className="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
                     <Dna size={20} />

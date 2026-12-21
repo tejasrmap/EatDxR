@@ -158,18 +158,17 @@ export function CustomAppHome() {
         {/* ========================================================================= */}
         {/* 1. CENTER FEED (Stories, Filter Pills, and Review Cards Stream)           */}
         {/* ========================================================================= */}
-        <section className="me-feed w-full max-w-[620px] mx-auto min-w-0 space-y-4">
+        <section className="me-feed w-full max-w-[620px] mx-auto min-w-0 space-y-3">
 
           <div className="me-feed-heading flex items-end justify-between gap-4">
-            <h1 className="me-editorial text-4xl leading-tight">Your feed</h1>
-            <Link to="/app/explore" className="me-discover-link shrink-0" aria-label="Explore food"><Compass size={21} /></Link>
+            <h1 className="me-editorial text-3xl leading-tight">Your feed</h1>
           </div>
           {/* Stories Tray */}
           <AppStoriesBar onLogClick={() => setIsCravingModalOpen(true)} cravings={reviews} />
 
           {/* Fluid Spring Feed Tabs */}
           <div className="me-feed-tabs sticky top-16 z-30 py-2">
-            <div className="me-segment flex items-center gap-1 w-full p-1 rounded-2xl">
+            <div className="me-segment flex items-center gap-1 w-full">
               {FEED_TABS.map((tab) => {
                 const isActive = feedTab === tab.id;
                 return (
@@ -185,7 +184,7 @@ export function CustomAppHome() {
                     {isActive && (
                       <motion.div
                         layoutId="feedTabPill"
-                        className="me-selected absolute inset-0 rounded-xl z-0"
+                        className="me-selected absolute bottom-0 left-3 right-3 z-0"
                         transition={{ type: "spring", stiffness: 450, damping: 35 }}
                       />
                     )}
@@ -213,19 +212,16 @@ export function CustomAppHome() {
                   <ReviewCardSkeleton />
                 </div>
               ) : displayedReviews.length === 0 ? (
-                <div className="me-review py-10 text-center text-white/50 space-y-4 p-6">
-                  <div className="w-12 h-12 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 flex items-center justify-center mx-auto">
-                    <Sparkles size={22} />
-                  </div>
-                  <p className="text-base font-black text-white">No reviews found in this view.</p>
+                <div className="me-empty py-16 px-5 text-center space-y-3">
+                  <p className="me-editorial text-xl">No reviews yet</p>
                   <p className="text-xs text-white/40 max-w-sm mx-auto">
-                    Be the first food critic to log an experience or switch filter tabs to discover more.
+                    Log a meal or switch feeds to discover more.
                   </p>
                   <button
                     onClick={() => setIsLogModalOpen(true)}
                     className="me-primary px-6 py-3 rounded-full font-semibold text-sm cursor-pointer"
                   >
-                    Log A Meal Now
+                    Log a meal
                   </button>
                 </div>
               ) : (

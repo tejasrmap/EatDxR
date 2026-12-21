@@ -43,3 +43,16 @@ This branch does not migrate the database or build/sign/publish an APK.
   Android bundle only after QA. Do not merge or deploy this draft until approved.
 
 No new backend credentials, packages or database changes are required.
+
+## Premium minimalist refinement
+
+The follow-up review direction replaces the rich cinematic styling with restrained, mostly monochrome visual design. The user can retain either light or dark mode; neither existing saved preference nor authentication is changed.
+
+- Lowercase wordmark with a single muted terracotta dot; neutral contrast-led actions and selection.
+- Flat bottom navigation with thin divider, clear labels, and a compact contrasting create button; removed glass glow and decorative active fills.
+- Feed with a single divider selection and edge-to-edge-within-content review photographs, simplified story rings, no ornamental review card shadows.
+- Explore as a two-column text directory and photo-led, two-column dish layout on mobile, with scores and cuisine labels below the photographs.
+- Simplified Cravings chrome, profile tabs, creation action rows and sign-in sheet. Functional ratings, filtering, actions, links and auth handlers remain.
+- App-scoped neutral buttons, typography, surfaces and reduced shadow weight across directory and detail screens. Some original feature-specific visual treatments remain to preserve functional states.
+
+Refinement QA: TypeScript and production Vite build pass. Isolated Chromium rechecked all 24 route/viewport combinations (320, 390, 768 px; eight routes), including a populated review fixture: no detected document overflow, clipped navigation/discovery controls, error-boundary screen or page errors. Light mode, search and the create-to-sign-in gate were rechecked at 390 px. The app still has a large-chunk build warning and requires live-account and physical Android checks before releasing.

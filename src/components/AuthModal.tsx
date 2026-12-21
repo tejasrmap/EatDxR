@@ -312,18 +312,13 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
           transition={{ type: "spring", damping: 30, stiffness: 380 }}
           className="me-auth-sheet relative w-full max-w-md bg-[#0f0f13] border-t sm:border border-white/15 rounded-t-[32px] sm:rounded-3xl px-6 pt-3 pb-8 sm:p-8 shadow-2xl z-10 text-white overflow-hidden max-h-[92dvh] overflow-y-auto scrollbar-hide pointer-events-auto"
         >
-          {/* Subtle ambient top glow */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-20 bg-gradient-to-b from-orange-500/15 via-orange-500/5 to-transparent blur-2xl pointer-events-none" />
 
           {/* Drag handle for mobile sheet */}
           <div className="w-12 h-1.5 rounded-full bg-white/20 mx-auto mt-1 mb-5 sm:hidden" />
 
           {/* Top Bar with Badge & Close Button */}
           <div className="flex items-center justify-between mb-4">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/25 text-orange-400 text-[10px] font-black uppercase tracking-widest">
-              <Sparkles size={11} />
-              <span>Madeater Critic Pass</span>
-            </div>
+            <span className="me-brand-name">madeater<span className="me-brand-dot">.</span></span>
 
             <button
               onClick={() => { triggerHaptic(); onClose(); }}

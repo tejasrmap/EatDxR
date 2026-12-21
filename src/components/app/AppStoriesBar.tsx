@@ -120,8 +120,8 @@ export function AppStoriesBar({ onLogClick, cravings: propCravings }: AppStories
           >
             <div className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-full p-0.5 transition-all ${
               hasUserStory 
-                ? "bg-gradient-to-tr from-amber-400 via-orange-500 to-rose-500 shadow-[0_0_16px_rgba(249,115,22,0.6)] animate-pulse" 
-                : "bg-gradient-to-tr from-orange-500/60 via-amber-400/50 to-rose-500/60 shadow-md group-hover:shadow-[0_0_16px_rgba(249,115,22,0.45)]"
+                ? "me-story-ring"
+                : "me-story-ring me-story-ring-empty"
             }`}>
               <div className="w-full h-full rounded-full overflow-hidden border-2 border-white dark:border-zinc-950 bg-slate-100 dark:bg-zinc-900 relative flex items-center justify-center">
                 {hasUserStory && userStories[0]?.mediaUrl ? (
@@ -142,8 +142,8 @@ export function AppStoriesBar({ onLogClick, cravings: propCravings }: AppStories
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                   />
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-orange-50 to-amber-100/70 dark:from-zinc-900 dark:to-zinc-800 flex items-center justify-center text-orange-500 dark:text-orange-400">
-                    <Plus size={24} strokeWidth={2.8} className="text-orange-500 dark:text-orange-400 group-hover:scale-110 transition-transform" />
+                  <div className="w-full h-full me-story-placeholder flex items-center justify-center text-orange-500 dark:text-orange-400">
+                    <Plus size={23} strokeWidth={1.6} className="me-story-plus group-hover:scale-110 transition-transform" />
                   </div>
                 )}
               </div>
@@ -152,7 +152,7 @@ export function AppStoriesBar({ onLogClick, cravings: propCravings }: AppStories
               <button
                 type="button"
                 onClick={handleAddStoryPlusClick}
-                className="absolute bottom-0 right-0 w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white flex items-center justify-center font-black text-[11px] shadow-md border-2 border-white dark:border-zinc-950 cursor-pointer hover:scale-110 active:scale-90 transition-transform"
+                className="absolute bottom-0 right-0 w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-full me-story-add text-white flex items-center justify-center font-black text-[11px] shadow-md border-2 border-white dark:border-zinc-950 cursor-pointer hover:scale-110 active:scale-90 transition-transform"
                 title="Create Food Story"
               >
                 <Plus size={10} strokeWidth={3.5} />
@@ -184,7 +184,7 @@ export function AppStoriesBar({ onLogClick, cravings: propCravings }: AppStories
                 }}
                 className="flex flex-col items-center gap-1.5 group text-center cursor-pointer block"
               >
-                <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full p-0.5 bg-gradient-to-tr from-orange-500 via-amber-400 to-rose-500 shadow-md group-hover:shadow-[0_0_16px_rgba(249,115,22,0.45)] transition-all">
+                <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full p-0.5 me-story-ring transition-all">
                   <div className="w-full h-full rounded-full overflow-hidden border-2 border-white dark:border-zinc-950 bg-slate-100 dark:bg-zinc-900 relative">
                     {!isLoaded && (
                       <div className="absolute inset-0 skeleton-shimmer" />
