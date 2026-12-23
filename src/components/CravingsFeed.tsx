@@ -60,14 +60,14 @@ export function CravingsFeed() {
   });
 
   return (
-    <div className="h-[100dvh] w-full bg-black text-white relative flex flex-col items-center justify-start overflow-hidden select-none">
+    <div className="me-reels h-[100dvh] w-full bg-black text-white relative flex flex-col items-center justify-start overflow-hidden select-none">
       
       {/* Top Floating Control Bar (Translucent Glass, positioned below notch) */}
       <div className="absolute top-[calc(env(safe-area-inset-top,0px)+0.75rem)] inset-x-0 z-40 w-full max-w-md lg:max-w-xl mx-auto px-3 flex flex-col items-center gap-1.5 pointer-events-none">
-        <div className="w-full flex items-center justify-between pointer-events-auto bg-black/55 backdrop-blur-xl border border-white/15 px-3.5 py-1.5 rounded-full shadow-2xl">
+        <div className="me-cravings-top w-full flex items-center justify-between pointer-events-auto px-3.5 py-2">
           <div className="flex items-center gap-2">
-            <Flame size={15} className="text-orange-500 fill-orange-500 animate-pulse" />
-            <span className="text-[11px] font-black uppercase tracking-widest text-white">Cravings</span>
+
+            <span className="text-xl me-editorial text-white">Cravings</span>
           </div>
 
           <button
@@ -75,7 +75,7 @@ export function CravingsFeed() {
               triggerHaptic();
               user ? setIsUploadOpen(true) : login();
             }}
-            className="flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-black text-[10px] font-black uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all shadow-md shadow-orange-500/25 cursor-pointer"
+            className="me-primary flex items-center gap-1 px-3 py-2 rounded-full text-xs font-semibold cursor-pointer"
           >
             <Plus size={13} strokeWidth={3} />
             <span>Post Reel</span>
@@ -87,11 +87,12 @@ export function CravingsFeed() {
           {CATEGORIES.map(cat => (
             <button
               key={cat.label}
+              aria-pressed={selectedCategory === cat.label}
               onClick={() => {
                 triggerHaptic();
                 setSelectedCategory(cat.label);
               }}
-              className={`px-3 py-1 rounded-full text-[10px] font-bold whitespace-nowrap transition-all border shrink-0 active:scale-95 cursor-pointer ${
+              className={`me-reel-filter px-3 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all border shrink-0 active:scale-95 cursor-pointer ${
                 selectedCategory === cat.label
                   ? "bg-white text-black border-white shadow-lg font-black"
                   : "bg-black/55 backdrop-blur-xl text-white/75 border-white/10 hover:border-white/30 hover:text-white"
@@ -110,7 +111,7 @@ export function CravingsFeed() {
           <p className="text-xs uppercase tracking-widest font-black text-white/40">Loading Cravings...</p>
         </div>
       ) : filteredCravings.length > 0 ? (
-        <div className="w-full max-w-md lg:max-w-[420px] mx-auto h-[100dvh] snap-y snap-mandatory overflow-y-scroll no-scrollbar select-none relative shadow-2xl">
+        <div className="w-full max-w-md lg:max-w-[420px] mx-auto h-full snap-y snap-mandatory overflow-y-scroll no-scrollbar select-none relative shadow-2xl">
           {filteredCravings.map((craving) => (
             <CravingCard 
               key={craving.id} 
@@ -121,10 +122,8 @@ export function CravingsFeed() {
         </div>
       ) : (
         <div className="flex-1 w-full max-w-md mx-auto flex flex-col items-center justify-center text-center px-6 py-12">
-          <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-orange-500/20 to-rose-500/20 border border-orange-500/30 flex items-center justify-center text-orange-400 mb-4 shadow-xl">
-            <Flame size={32} />
-          </div>
-          <h3 className="text-lg font-bold text-white mb-1.5">No Cravings Yet</h3>
+
+          <h3 className="text-lg font-bold text-white mb-1.5">No cravings yet</h3>
           <p className="text-xs text-white/50 mb-6 max-w-xs">
             {selectedCategory === "All Cravings" 
               ? "Be the very first to capture and share a crave-worthy food reel!"
@@ -145,9 +144,9 @@ export function CravingsFeed() {
                 if (!user) login();
                 else setIsUploadOpen(true);
               }}
-              className="px-6 py-3 rounded-full bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black text-xs uppercase tracking-wider shadow-xl shadow-orange-500/25 active:scale-95 transition-all cursor-pointer"
+              className="me-primary px-6 py-3 rounded-full font-semibold text-sm cursor-pointer"
             >
-              + Post First Craving
+              Post a craving
             </button>
           </div>
         </div>

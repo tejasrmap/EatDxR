@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState, createContext, useContext, ReactNode, ErrorInfo, Component } from "react";
+import React, { useEffect, useState, createContext, useContext, ReactNode, ErrorInfo, Component, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { AdminSeed } from "./components/AdminSeed";
@@ -34,19 +34,19 @@ import { AppLayout } from "./components/app/AppLayout";
 import { CustomAppHome } from "./pages/CustomAppHome";
 
 // Shared Madeater Feature Views
-import { CravingsFeed } from "./components/CravingsFeed";
-import { DishesDirectory } from "./components/DishesDirectory";
-import { DishPage } from "./components/DishPage";
-import { FoodLists } from "./components/FoodLists";
-import { ListDetail } from "./components/ListDetail";
-import { FoodMap } from "./components/FoodMap";
-import { YearInFood } from "./components/YearInFood";
-import { Profile } from "./components/Profile";
-import { Restaurant } from "./components/Restaurant";
-import { Restaurants } from "./components/Restaurants";
-import { Critics } from "./components/Critics";
-import { Journal } from "./components/Journal";
-import { FoodTrails } from "./components/FoodTrails";
+const CravingsFeed = lazy(() => import("./components/CravingsFeed").then(module => ({ default: module.CravingsFeed })));
+const DishesDirectory = lazy(() => import("./components/DishesDirectory").then(module => ({ default: module.DishesDirectory })));
+const DishPage = lazy(() => import("./components/DishPage").then(module => ({ default: module.DishPage })));
+const FoodLists = lazy(() => import("./components/FoodLists").then(module => ({ default: module.FoodLists })));
+const ListDetail = lazy(() => import("./components/ListDetail").then(module => ({ default: module.ListDetail })));
+const FoodMap = lazy(() => import("./components/FoodMap").then(module => ({ default: module.FoodMap })));
+const YearInFood = lazy(() => import("./components/YearInFood").then(module => ({ default: module.YearInFood })));
+const Profile = lazy(() => import("./components/Profile").then(module => ({ default: module.Profile })));
+const Restaurant = lazy(() => import("./components/Restaurant").then(module => ({ default: module.Restaurant })));
+const Restaurants = lazy(() => import("./components/Restaurants").then(module => ({ default: module.Restaurants })));
+const Critics = lazy(() => import("./components/Critics").then(module => ({ default: module.Critics })));
+const Journal = lazy(() => import("./components/Journal").then(module => ({ default: module.Journal })));
+const FoodTrails = lazy(() => import("./components/FoodTrails").then(module => ({ default: module.FoodTrails })));
 import { ApecERPPrivacy } from "./pages/ApecERPPrivacy";
 import { MadeaterPrivacy } from "./pages/MadeaterPrivacy";
 import { AccountDeletion } from "./pages/AccountDeletion";
@@ -422,6 +422,7 @@ export function App() {
           <AuthProvider>
             <MadeaterSplashIntro />
             <NativeBackHandler />
+            <Suspense fallback={<div role="status" className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground gap-3"><div className="h-8 w-8 rounded-full border-2 border-primary border-t-transparent animate-spin" /><span className="text-sm">Loading Madeater…</span></div>}>
             <Routes>
               {/* 1. PUBLIC WEBSITE ROUTES (Wrapped in WebsiteLayout on web, AppLayout on Native APK) */}
               <Route 
@@ -725,6 +726,7 @@ export function App() {
               {/* Fallback */}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
+            </Suspense>
             <Toaster position="bottom-right" />
           </AuthProvider>
         </Router>

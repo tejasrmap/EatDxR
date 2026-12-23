@@ -1,4 +1,5 @@
 import { ReactNode, useState, useEffect } from "react";
+import "./editorial.css";
 import { AppHeader } from "./AppHeader";
 import { AppSidebar } from "./AppSidebar";
 import { AppNavigationDock } from "./AppNavigationDock";
@@ -40,7 +41,7 @@ export function AppLayout({ children }: AppLayoutProps) {
   const isAppHome = routerLocation.pathname === "/app" || routerLocation.pathname === "/app/";
   const isReelsView = routerLocation.pathname === "/app/cravings" || routerLocation.pathname === "/cravings";
   const isMapView = routerLocation.pathname.startsWith("/app/map") || routerLocation.pathname.startsWith("/map");
-  const isFullBleedView = isReelsView || isMapView;
+  const isFullBleedView = isReelsView;
 
   // Check if current page is a deep detail sub-page (e.g. restaurant detail, dish graph, list detail)
   const isDetailPage = 
@@ -79,33 +80,26 @@ export function AppLayout({ children }: AppLayoutProps) {
     routerLocation.pathname.startsWith("/profile");
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-black text-slate-900 dark:text-white relative z-0 flex flex-col justify-between selection:bg-orange-500 selection:text-black overscroll-contain">
-      {/* Background glow */}
-      <div className="aurora-wrapper pointer-events-none opacity-20">
-        <div className="aurora-gradient" />
-      </div>
+    <div className={`madeater-app ${isReelsView ? "me-cinema" : ""} min-h-screen relative z-0 flex flex-col selection:bg-orange-500 selection:text-black`}>
 
       {/* App Header (hidden on full-screen reels and Profile page) */}
-      {!isReelsView && !isProfileView && (
-        <>
-          <AppHeader 
+      <AppHeader
             currentCity={currentCity} 
             onCityChange={(city) => setCurrentCity(city)} 
             showBack={showBack}
             title={pageTitle}
+            hideBar={isReelsView || isProfileView}
           />
-          <EmailVerificationBanner />
-        </>
-      )}
+      {!isReelsView && !isProfileView && <EmailVerificationBanner />}
 
       {/* Main App Container with Persistent Desktop Sidebar */}
-      <div className={`flex-1 w-full ${isMapView ? 'px-0 lg:px-4 max-w-none' : isReelsView ? 'px-0 lg:px-6 max-w-none' : 'max-w-7xl mx-auto px-2 sm:px-4 lg:px-6'} flex gap-4 lg:gap-6 relative`}>
+      <div className={`flex-1 w-full ${isMapView ? 'px-0 lg:px-4 max-w-none' : isReelsView ? 'px-0 lg:px-6 max-w-none' : 'max-w-7xl mx-auto px-4 sm:px-5 lg:px-6'} flex gap-4 lg:gap-6 relative`}>
         {/* Persistent Desktop Sidebar on Laptop (lg+) */}
         <AppSidebar />
 
         {/* Page Content */}
-        <main className={`flex-1 min-w-0 ${isFullBleedView ? 'p-0 m-0' : 'pb-[calc(env(safe-area-inset-bottom,0px)+5.5rem)] lg:pb-12'}`}>
-          <div key={routerLocation.pathname} className={`page-transition w-full ${isFullBleedView ? 'h-full' : ''}`}>
+        <main className={`flex-1 min-w-0 ${isFullBleedView ? 'p-0 m-0' : 'me-page-padding lg:pb-12'}`}>
+          <div key={routerLocation.pathname} className={`me-page w-full ${isFullBleedView ? 'h-full' : ''}`}>
             {children}
           </div>
         </main>

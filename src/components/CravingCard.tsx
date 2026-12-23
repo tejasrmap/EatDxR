@@ -73,7 +73,7 @@ export const CravingCard: React.FC<CravingCardProps> = ({ review, isActive = tru
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsVisible(entry.isIntersecting);
+        setIsVisible(entry.intersectionRatio >= 0.6);
       },
       { threshold: 0.6 }
     );
@@ -205,7 +205,7 @@ export const CravingCard: React.FC<CravingCardProps> = ({ review, isActive = tru
     <div 
       ref={containerRef} 
       onClick={handleMediaTap}
-      className="snap-start snap-always w-full h-[100dvh] bg-black relative flex flex-col justify-between overflow-hidden select-none cursor-pointer"
+      className="me-reel-card snap-start snap-always w-full h-full bg-black relative flex flex-col justify-between overflow-hidden select-none cursor-pointer"
     >
       {/* Video / Background Media */}
       {review.videoUrl ? (
@@ -215,6 +215,7 @@ export const CravingCard: React.FC<CravingCardProps> = ({ review, isActive = tru
             src={review.videoUrl}
             className="absolute inset-0 w-full h-full object-cover"
             loop
+            preload={isVisible ? "auto" : "none"}
             playsInline
             muted={isMuted}
             onTimeUpdate={handleTimeUpdate}
@@ -284,7 +285,7 @@ export const CravingCard: React.FC<CravingCardProps> = ({ review, isActive = tru
       </AnimatePresence>
 
       {/* TOP BAR: Tag Pill & Sound Control (padded below notch, smooth fade in clean mode) */}
-      <div className={`relative z-20 pt-[calc(env(safe-area-inset-top,0px)+5.5rem)] px-4 flex items-center justify-between pointer-events-none transition-all duration-300 ${
+      <div className={`relative z-20 pt-[calc(env(safe-area-inset-top,0px)+7rem)] px-4 flex items-center justify-between pointer-events-none transition-all duration-300 ${
         isCleanMode ? 'opacity-0 -translate-y-2 pointer-events-none' : 'opacity-100 translate-y-0'
       }`}>
         <div className="flex items-center gap-1.5 flex-wrap max-w-[75%] pointer-events-auto">
@@ -316,7 +317,7 @@ export const CravingCard: React.FC<CravingCardProps> = ({ review, isActive = tru
       </div>
 
       {/* BOTTOM CONTENT AREA (Streamlined compact glass layout, padded safely above dock) */}
-      <div className={`relative z-20 pb-[calc(env(safe-area-inset-bottom,0px)+4.75rem)] px-4 space-y-2 max-w-[80%] pointer-events-auto transition-all duration-300 ${
+      <div className={`relative z-20 pb-[calc(env(safe-area-inset-bottom,0px)+6rem)] px-4 space-y-2 max-w-[80%] pointer-events-auto transition-all duration-300 ${
         isCleanMode ? 'opacity-0 translate-y-4 pointer-events-none' : 'opacity-100 translate-y-0'
       }`}>
           
@@ -438,7 +439,7 @@ export const CravingCard: React.FC<CravingCardProps> = ({ review, isActive = tru
         </div>
 
       {/* Floating Side Action Stack (padded above bottom dock) */}
-      <div className={`absolute right-3.5 bottom-[calc(env(safe-area-inset-bottom,0px)+4.75rem)] flex flex-col items-center gap-3 z-30 pointer-events-auto transition-all duration-300 ${
+      <div className={`absolute right-3.5 bottom-[calc(env(safe-area-inset-bottom,0px)+6rem)] flex flex-col items-center gap-3 z-30 pointer-events-auto transition-all duration-300 ${
         isCleanMode ? 'opacity-25 hover:opacity-100' : 'opacity-100'
       }`}>
         {/* Clean Mode Toggle */}

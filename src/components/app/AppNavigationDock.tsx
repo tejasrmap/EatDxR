@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   Home, 
-  MapPin, 
+  Compass,
   Plus, 
   Clapperboard, 
   User, 
@@ -37,13 +37,19 @@ export function AppNavigationDock() {
   const [isQuestsOpen, setIsQuestsOpen] = useState(false);
   const [showActionMenu, setShowActionMenu] = useState(false);
 
+  useEffect(() => { setShowActionMenu(false); }, [location.pathname]);
+  useEffect(() => {
+    if (!showActionMenu) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setShowActionMenu(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [showActionMenu]);
+
   const isFeedActive = 
     location.pathname === '/app' || 
     location.pathname === '/app/';
 
-  const isRadarActive = 
-    location.pathname.startsWith('/app/map') ||
-    location.pathname.startsWith('/map');
+  const isExploreActive = /^\/(?:app\/)?(?:explore|dishes|dish|restaurants|restaurant|map|critics|trails|lists|list|journal)(?:\/|$)/.test(location.pathname);
 
   const isCravingsActive = 
     location.pathname.startsWith('/app/cravings') ||
@@ -57,51 +63,51 @@ export function AppNavigationDock() {
 
   return (
     <>
-      <nav className="fixed bottom-0 left-0 right-0 z-50 pointer-events-none pb-[calc(env(safe-area-inset-bottom,0px)+0.5rem)] lg:hidden">
-        <div className="max-w-sm sm:max-w-md mx-auto px-3 sm:px-4">
-          <div className="w-full bg-zinc-950/90 backdrop-blur-2xl border border-white/12 rounded-full shadow-[0_12px_36px_rgba(0,0,0,0.85)] pointer-events-auto px-1.5 py-1.5 flex items-center justify-between relative select-none touch-manipulation">
+      <nav aria-label="Main navigation" className="me-dock-wrap fixed bottom-0 left-0 right-0 z-50 pointer-events-none lg:hidden">
+        <div className="max-w-lg mx-auto px-3">
+          <div className="me-dock w-full pointer-events-auto flex items-center justify-between relative select-none touch-manipulation">
             
             {/* 1. Home Feed */}
             <Link
-              to="/app"
+              to="/app" aria-current={isFeedActive ? "page" : undefined}
               onClick={() => triggerHaptic()}
-              className={`flex-1 flex flex-col items-center justify-center py-1 rounded-full transition-all active:scale-90 relative ${
-                isFeedActive ? 'text-orange-400' : 'text-white/45 hover:text-white'
+              className={`me-dock-tab flex-1 flex flex-col items-center justify-center rounded-xl transition-colors relative ${
+                isFeedActive ? 'me-tab-active' : 'me-tab-inactive'
               }`}
             >
-              <Home size={20} className={isFeedActive ? 'fill-orange-400/20 stroke-[2.5]' : 'stroke-[1.75]'} />
-              <span className="text-[9px] font-bold tracking-tight mt-0.5">Feed</span>
+              <Home size={22} className={isFeedActive ? 'stroke-[2.2]' : 'stroke-[1.65]'} />
+              <span className="me-dock-label">Feed</span>
               {isFeedActive && (
                 <motion.div 
                   layoutId="dockActiveDot"
-                  className="w-1 h-1 rounded-full bg-orange-500 absolute -bottom-0.5 shadow-[0_0_6px_rgba(249,115,22,1)]"
+                  className="me-active-dot absolute"
                 />
               )}
             </Link>
 
             {/* 2. Cravings (Video Reels) - Slot #2 */}
             <Link
-              to="/app/cravings"
+              to="/app/cravings" aria-current={isCravingsActive ? "page" : undefined}
               onClick={() => triggerHaptic()}
-              className={`flex-1 flex flex-col items-center justify-center py-1 rounded-full transition-all active:scale-90 relative ${
-                isCravingsActive ? 'text-orange-400' : 'text-white/45 hover:text-white'
+              className={`me-dock-tab flex-1 flex flex-col items-center justify-center rounded-xl transition-colors relative ${
+                isCravingsActive ? 'me-tab-active' : 'me-tab-inactive'
               }`}
             >
               <div className="relative">
-                <Clapperboard size={20} className={isCravingsActive ? 'fill-orange-400/20 stroke-[2.5]' : 'stroke-[1.75]'} />
-                <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
+                <Clapperboard size={22} className={isCravingsActive ? 'stroke-[2.2]' : 'stroke-[1.65]'} />
+
               </div>
-              <span className="text-[9px] font-bold tracking-tight mt-0.5">Cravings</span>
+              <span className="me-dock-label">Cravings</span>
               {isCravingsActive && (
                 <motion.div 
                   layoutId="dockActiveDot"
-                  className="w-1 h-1 rounded-full bg-orange-500 absolute -bottom-0.5 shadow-[0_0_6px_rgba(249,115,22,1)]"
+                  className="me-active-dot absolute"
                 />
               )}
             </Link>
 
             {/* 3. CENTER CREATE BUTTON (+) */}
-            <div className="relative -mt-6 px-1 shrink-0">
+            <div className="relative px-1 shrink-0">
               <motion.button
                 whileTap={{ scale: 0.88 }}
                 onClick={() => {
@@ -112,33 +118,33 @@ export function AppNavigationDock() {
                   }
                   setShowActionMenu(!showActionMenu);
                 }}
-                className="w-13 h-13 rounded-full bg-gradient-to-tr from-orange-500 via-amber-400 to-pink-500 text-black flex items-center justify-center shadow-[0_0_24px_rgba(249,115,22,0.45)] border-2 border-black active:shadow-none transition-all cursor-pointer"
-                title="Create or Log"
+                className="me-create rounded-xl flex items-center justify-center cursor-pointer"
+                title="Create or Log" aria-label="Create or log" aria-expanded={showActionMenu}
               >
-                <Plus size={26} className={`transition-transform duration-300 stroke-[3] ${showActionMenu ? 'rotate-45' : ''}`} />
+                <Plus size={25} className={`transition-transform duration-300 stroke-[1.8] ${showActionMenu ? 'rotate-45' : ''}`} />
               </motion.button>
             </div>
 
             {/* 4. Food Radar (Live Map) - Slot #4 */}
             <Link
-              to="/app/map"
+              to="/app/explore" aria-current={isExploreActive ? "page" : undefined}
               onClick={() => triggerHaptic()}
-              className={`flex-1 flex flex-col items-center justify-center py-1 rounded-full transition-all active:scale-90 relative ${
-                isRadarActive ? 'text-orange-400' : 'text-white/45 hover:text-white'
+              className={`me-dock-tab flex-1 flex flex-col items-center justify-center rounded-xl transition-colors relative ${
+                isExploreActive ? 'me-tab-active' : 'me-tab-inactive'
               }`}
             >
-              <MapPin size={20} className={isRadarActive ? 'fill-orange-400/20 stroke-[2.5]' : 'stroke-[1.75]'} />
-              <span className="text-[9px] font-bold tracking-tight mt-0.5">Radar</span>
-              {isRadarActive && (
+              <Compass size={22} className={isExploreActive ? 'stroke-[2.2]' : 'stroke-[1.65]'} />
+              <span className="me-dock-label">Explore</span>
+              {isExploreActive && (
                 <motion.div 
                   layoutId="dockActiveDot"
-                  className="w-1 h-1 rounded-full bg-orange-500 absolute -bottom-0.5 shadow-[0_0_6px_rgba(249,115,22,1)]"
+                  className="me-active-dot absolute"
                 />
               )}
             </Link>
 
             {/* 5. Profile */}
-            <button
+            <button aria-current={isProfileActive ? "page" : undefined}
               onClick={() => {
                 triggerHaptic();
                 if (!user) {
@@ -147,13 +153,13 @@ export function AppNavigationDock() {
                   navigate(profilePath);
                 }
               }}
-              className={`flex-1 flex flex-col items-center justify-center py-1 rounded-full transition-all active:scale-90 cursor-pointer relative ${
-                isProfileActive ? 'text-orange-400' : 'text-white/45 hover:text-white'
+              className={`me-dock-tab flex-1 flex flex-col items-center justify-center rounded-xl transition-colors cursor-pointer relative ${
+                isProfileActive ? 'me-tab-active' : 'me-tab-inactive'
               }`}
             >
               {currentPhoto ? (
                 <div className={`w-5.5 h-5.5 rounded-full p-0.5 border transition-all ${
-                  isProfileActive ? 'border-orange-400 shadow-[0_0_8px_rgba(249,115,22,0.5)]' : 'border-white/30'
+                  isProfileActive ? 'border-current' : 'border-white/30'
                 }`}>
                   <img 
                     src={currentPhoto} 
@@ -167,13 +173,13 @@ export function AppNavigationDock() {
                   />
                 </div>
               ) : (
-                <User size={20} className={isProfileActive ? 'fill-orange-400/20 stroke-[2.5]' : 'stroke-[1.75]'} />
+                <User size={22} className={isProfileActive ? 'stroke-[2.2]' : 'stroke-[1.65]'} />
               )}
-              <span className="text-[9px] font-bold tracking-tight mt-0.5">Profile</span>
+              <span className="me-dock-label">Profile</span>
               {isProfileActive && (
                 <motion.div 
                   layoutId="dockActiveDot"
-                  className="w-1 h-1 rounded-full bg-orange-500 absolute -bottom-0.5 shadow-[0_0_6px_rgba(249,115,22,1)]"
+                  className="me-active-dot absolute"
                 />
               )}
             </button>
@@ -191,16 +197,16 @@ export function AppNavigationDock() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setShowActionMenu(false)}
-              className="fixed inset-0 bg-black/80 backdrop-blur-md z-[200]"
+              className="fixed inset-0 bg-black/70 z-[200]"
             />
             <motion.div
               initial={{ opacity: 0, y: 120, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 120, scale: 0.95 }}
               transition={{ type: 'spring', damping: 26, stiffness: 320 }}
-              className="fixed bottom-24 left-4 right-4 max-w-sm mx-auto bg-zinc-950 border border-white/15 rounded-3xl p-4 shadow-2xl z-[210] text-white"
+              className="me-create-sheet fixed left-3 right-3 max-w-md mx-auto rounded-3xl p-4 z-[210]"
             >
-              <div className="w-10 h-1 bg-white/20 rounded-full mx-auto mb-4" />
+              <div className="flex justify-between items-center mb-3"><h2 className="me-editorial text-2xl">Create & discover</h2><button aria-label="Close creation menu" onClick={() => setShowActionMenu(false)} className="me-icon-button rounded-full text-xl">×</button></div>
               
               <div className="space-y-2">
                 {/* 1. Log an Eat */}
@@ -210,14 +216,14 @@ export function AppNavigationDock() {
                     setIsLogModalOpen(true);
                     setShowActionMenu(false);
                   }}
-                  className="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 active:scale-98 transition-all text-left group cursor-pointer"
+                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
                 >
                   <div className="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center shrink-0">
                     <Plus size={20} strokeWidth={2.5} />
                   </div>
                   <div>
-                    <span className="block text-xs font-black uppercase tracking-wider text-white">Log an Eat / Try</span>
-                    <span className="text-[10px] text-white/50">Save dish review with ratings, notes & photo</span>
+                    <span className="block text-sm font-semibold text-white">Log an Eat / Try</span>
+                    <span className="text-xs text-white/60">Save dish review with ratings, notes & photo</span>
                   </div>
                 </button>
 
@@ -228,14 +234,14 @@ export function AppNavigationDock() {
                     setIsCravingModalOpen(true);
                     setShowActionMenu(false);
                   }}
-                  className="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 active:scale-98 transition-all text-left group cursor-pointer"
+                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
                 >
                   <div className="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
                     <Video size={20} />
                   </div>
                   <div>
-                    <span className="block text-xs font-black uppercase tracking-wider text-white">Post Craving Reel</span>
-                    <span className="text-[10px] text-white/50">Share short vertical food video or bite reaction</span>
+                    <span className="block text-sm font-semibold text-white">Post Craving Reel</span>
+                    <span className="text-xs text-white/60">Share short vertical food video or bite reaction</span>
                   </div>
                 </button>
 
@@ -246,14 +252,14 @@ export function AppNavigationDock() {
                     setIsMatcherOpen(true);
                     setShowActionMenu(false);
                   }}
-                  className="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 active:scale-98 transition-all text-left group cursor-pointer"
+                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
                 >
                   <div className="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center shrink-0">
                     <Flame size={20} />
                   </div>
                   <div>
-                    <span className="block text-xs font-black uppercase tracking-wider text-white">Craving Matcher</span>
-                    <span className="text-[10px] text-white/50">Swipe dishes solo or live with friends</span>
+                    <span className="block text-sm font-semibold text-white">Craving Matcher</span>
+                    <span className="text-xs text-white/60">Swipe dishes solo or live with friends</span>
                   </div>
                 </button>
 
@@ -264,14 +270,14 @@ export function AppNavigationDock() {
                     navigate('/app/trails');
                     setShowActionMenu(false);
                   }}
-                  className="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 active:scale-98 transition-all text-left group cursor-pointer"
+                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
                 >
                   <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
                     <Navigation size={20} />
                   </div>
                   <div>
-                    <span className="block text-xs font-black uppercase tracking-wider text-white">Food Crawls & Trails</span>
-                    <span className="text-[10px] text-white/50">Explore curated multi-stop food itineraries</span>
+                    <span className="block text-sm font-semibold text-white">Food Crawls & Trails</span>
+                    <span className="text-xs text-white/60">Explore curated multi-stop food itineraries</span>
                   </div>
                 </button>
 
@@ -282,14 +288,14 @@ export function AppNavigationDock() {
                     navigate('/app/lists');
                     setShowActionMenu(false);
                   }}
-                  className="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 active:scale-98 transition-all text-left group cursor-pointer"
+                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
                 >
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
                     <Bookmark size={20} />
                   </div>
                   <div>
-                    <span className="block text-xs font-black uppercase tracking-wider text-white">Food Lists & Guides</span>
-                    <span className="text-[10px] text-white/50">Curated bucket lists and saved culinary spots</span>
+                    <span className="block text-sm font-semibold text-white">Food Lists & Guides</span>
+                    <span className="text-xs text-white/60">Curated bucket lists and saved culinary spots</span>
                   </div>
                 </button>
 
@@ -300,14 +306,14 @@ export function AppNavigationDock() {
                     setIsQuizOpen(true);
                     setShowActionMenu(false);
                   }}
-                  className="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-zinc-900/90 hover:bg-zinc-850 border border-white/10 active:scale-98 transition-all text-left group cursor-pointer"
+                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
                 >
                   <div className="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
                     <Dna size={20} />
                   </div>
                   <div>
-                    <span className="block text-xs font-black uppercase tracking-wider text-white">Taste DNA Quiz</span>
-                    <span className="text-[10px] text-white/50">Discover your unique flavor fingerprint</span>
+                    <span className="block text-sm font-semibold text-white">Taste DNA Quiz</span>
+                    <span className="text-xs text-white/60">Discover your unique flavor fingerprint</span>
                   </div>
                 </button>
               </div>

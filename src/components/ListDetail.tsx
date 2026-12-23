@@ -66,7 +66,7 @@ export function ListDetail() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white pt-4 sm:pt-12 pb-24 px-4 sm:px-6 max-w-5xl mx-auto">
+    <div className="me-directory min-h-screen bg-black text-white pt-4 sm:pt-12 pb-24 px-4 sm:px-6 max-w-5xl mx-auto">
       
       {/* Back button & Action controls */}
       <div className="flex items-center justify-between mb-6 sm:mb-8">

@@ -21,12 +21,12 @@ import { motion, AnimatePresence } from "motion/react";
 
 const FEED_TABS = [
   { id: "for-you", label: "For You" },
-  { id: "following", label: "Friends" },
+  { id: "following", label: "Following" },
 ] as const;
 
 function ReviewCardSkeleton() {
   return (
-    <div className="p-4 sm:p-5 mb-4 bg-white dark:bg-zinc-950/60 border border-slate-200/80 dark:border-white/10 rounded-3xl space-y-3.5 shadow-sm dark:shadow-none">
+    <div className="me-review p-4 mb-4 space-y-3.5">
       {/* Top author row skeleton */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -40,7 +40,7 @@ function ReviewCardSkeleton() {
       </div>
 
       {/* Hero image skeleton with exact aspect ratio */}
-      <div className="w-full aspect-[16/10] sm:aspect-[16/9] max-h-72 sm:max-h-96 md:max-h-[420px] rounded-2xl skeleton-shimmer" />
+      <div className="w-full aspect-[4/3] sm:aspect-[16/10] max-h-96 md:max-h-[420px] rounded-2xl skeleton-shimmer" />
 
       {/* Dish & quote skeleton */}
       <div className="space-y-2 pt-1">
@@ -158,33 +158,37 @@ export function CustomAppHome() {
         {/* ========================================================================= */}
         {/* 1. CENTER FEED (Stories, Filter Pills, and Review Cards Stream)           */}
         {/* ========================================================================= */}
-        <section className="w-full max-w-[620px] mx-auto min-w-0 space-y-4">
+        <section className="me-feed w-full max-w-[620px] mx-auto min-w-0 space-y-3">
 
+          <div className="me-feed-heading flex items-end justify-between gap-4">
+            <h1 className="me-editorial text-3xl leading-tight">Your feed</h1>
+          </div>
           {/* Stories Tray */}
           <AppStoriesBar onLogClick={() => setIsCravingModalOpen(true)} cravings={reviews} />
 
           {/* Fluid Spring Feed Tabs */}
-          <div className="sticky top-13 sm:top-14 z-30 bg-slate-50/90 dark:bg-black/85 backdrop-blur-xl py-2 px-0.5">
-            <div className="flex items-center justify-between gap-1 w-full bg-slate-200/70 dark:bg-white/[0.05] p-1.5 rounded-full border border-slate-300/70 dark:border-white/10 shadow-sm dark:shadow-lg">
+          <div className="me-feed-tabs sticky top-16 z-30 py-2">
+            <div className="me-segment flex items-center gap-1 w-full">
               {FEED_TABS.map((tab) => {
                 const isActive = feedTab === tab.id;
                 return (
                   <button
                     key={tab.id}
+                    aria-pressed={isActive}
                     onClick={() => { triggerHaptic(); setFeedTab(tab.id); }}
-                    className={`relative flex-1 py-2 sm:py-2.5 px-3 sm:px-4 rounded-full text-xs font-bold transition-colors cursor-pointer select-none text-center ${isActive
-                        ? "text-slate-950 dark:text-black"
+                    className={`relative flex-1 py-3 px-3 sm:px-4 rounded-xl text-sm font-semibold transition-colors cursor-pointer select-none text-center ${isActive
+                        ? "me-selected-text"
                         : "text-slate-600 hover:text-slate-900 dark:text-white/60 dark:hover:text-white"
                       }`}
                   >
                     {isActive && (
                       <motion.div
                         layoutId="feedTabPill"
-                        className="absolute inset-0 bg-white rounded-full shadow-sm border border-slate-200/90 dark:border-transparent z-0"
+                        className="me-selected absolute bottom-0 left-3 right-3 z-0"
                         transition={{ type: "spring", stiffness: 450, damping: 35 }}
                       />
                     )}
-                    <span className="relative z-10 font-black">{tab.label}</span>
+                    <span className="relative z-10 font-semibold">{tab.label}</span>
                   </button>
                 );
               })}
@@ -208,19 +212,16 @@ export function CustomAppHome() {
                   <ReviewCardSkeleton />
                 </div>
               ) : displayedReviews.length === 0 ? (
-                <div className="py-16 text-center text-white/50 space-y-4 bg-zinc-950/80 border border-white/10 rounded-3xl p-8 shadow-xl">
-                  <div className="w-12 h-12 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 flex items-center justify-center mx-auto">
-                    <Sparkles size={22} />
-                  </div>
-                  <p className="text-base font-black text-white">No reviews found in this view.</p>
+                <div className="me-empty py-16 px-5 text-center space-y-3">
+                  <p className="me-editorial text-xl">No reviews yet</p>
                   <p className="text-xs text-white/40 max-w-sm mx-auto">
-                    Be the first food critic to log an experience or switch filter tabs to discover more.
+                    Log a meal or switch feeds to discover more.
                   </p>
                   <button
                     onClick={() => setIsLogModalOpen(true)}
-                    className="px-6 py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-black font-black text-xs uppercase tracking-wider shadow-lg hover:from-orange-400 hover:to-amber-400 transition-all cursor-pointer active:scale-95"
+                    className="me-primary px-6 py-3 rounded-full font-semibold text-sm cursor-pointer"
                   >
-                    Log A Meal Now
+                    Log a meal
                   </button>
                 </div>
               ) : (
@@ -335,7 +336,7 @@ export function CustomAppHome() {
           {/* 3. Popular Spots Header */}
           <div className="pt-2 border-t border-white/5">
             <div className="flex items-center justify-between pb-2">
-              <span className="text-xs font-bold text-white/60">Popular in Hyderabad</span>
+              <span className="text-xs font-bold text-white/60">Popular restaurants</span>
               <Link to="/app/restaurants" className="text-[11px] font-bold text-white hover:text-white/80 transition-colors">
                 See All
               </Link>

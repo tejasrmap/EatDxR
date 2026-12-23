@@ -15,6 +15,7 @@ import {
   MapPin,
   Bookmark,
   EyeOff,
+  ImageOff,
   Crown
 } from "lucide-react";
 import { useAuth } from "../App";
@@ -312,7 +313,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
   const primaryDishName = review.dishes?.[0]?.name || review.attachedDish || "Special Dish";
 
   return (
-    <div ref={cardRef} className="group p-4 sm:p-5 mb-4 bg-white dark:bg-zinc-950/70 hover:bg-slate-50/80 dark:hover:bg-zinc-950/90 border border-slate-200/80 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 rounded-3xl shadow-sm hover:shadow-md dark:shadow-xl dark:hover:shadow-2xl relative transition-all duration-300">
+    <div ref={cardRef} className="me-review group p-4 sm:p-5 mb-4 bg-white dark:bg-zinc-950/70 hover:bg-slate-50/80 dark:hover:bg-zinc-950/90 border border-slate-200/80 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 rounded-3xl shadow-sm hover:shadow-md dark:shadow-xl dark:hover:shadow-2xl relative transition-all duration-300">
       
       {/* 1. TOP AUTHOR & META ROW */}
       <div className="flex items-center justify-between gap-2 mb-3">
@@ -321,11 +322,14 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
           onClick={(e) => e.stopPropagation()}
           className="flex items-center gap-2.5 min-w-0 group/author"
         >
-          <div className="relative shrink-0">
+          <div className="relative shrink-0 w-9 h-9">
+            <div className="me-avatar-fallback absolute inset-0 rounded-full flex items-center justify-center" aria-hidden="true">{(review.userName || "Critic").trim().slice(0, 1).toUpperCase()}</div>
             <img 
               src={optimizeImage(review.userPhoto, { width: 44 })} 
               alt={review.userName} 
-              className="w-9 h-9 rounded-full border border-slate-200 dark:border-white/15 object-cover group-hover/author:border-orange-500 transition-colors"
+              className="relative w-9 h-9 rounded-full border border-slate-200 dark:border-white/15 object-cover group-hover/author:border-orange-500 transition-colors"
+              onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
+              onLoad={(event) => { event.currentTarget.style.visibility = "visible"; }}
               referrerPolicy="no-referrer"
               loading="lazy"
               decoding="async"
@@ -338,7 +342,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-xs font-bold text-slate-900 dark:text-white group-hover/author:text-orange-500 dark:group-hover/author:text-orange-400 transition-colors truncate leading-tight">
+              <span className="text-sm font-semibold text-slate-900 dark:text-white group-hover/author:text-orange-500 dark:group-hover/author:text-orange-400 transition-colors truncate leading-tight">
                 {review.userName}
               </span>
               {isAuthorVip && (
@@ -366,8 +370,8 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
 
         {/* Rating Badge & Options */}
         <div className="flex items-center gap-2 shrink-0">
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-600 dark:text-amber-400 font-mono font-bold text-xs shadow-sm">
-            <Star size={12} className="fill-amber-500 dark:fill-amber-400 text-amber-500 dark:text-amber-400" />
+          <div className="me-review-rating flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-600 dark:text-amber-400 font-mono font-bold text-xs shadow-sm">
+            <Star size={15} strokeWidth={1.7} className="me-review-star" />
             <span>{review.rating ? Number(review.rating).toFixed(1) : "9.0"}</span>
           </div>
 
@@ -422,8 +426,9 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
             setShowHeartBurst(true);
             setTimeout(() => setShowHeartBurst(false), 800);
           }}
-          className="w-full aspect-[16/10] sm:aspect-[16/9] max-h-72 sm:max-h-96 md:max-h-[420px] bg-slate-100 dark:bg-zinc-900 rounded-2xl border border-slate-200/80 dark:border-white/10 relative overflow-hidden block group/img shadow-sm mb-3 cursor-pointer select-none"
+          className="me-review-media w-full aspect-[4/3] sm:aspect-[16/10] max-h-96 md:max-h-[420px] bg-slate-100 dark:bg-zinc-900 rounded-2xl border border-slate-200/80 dark:border-white/10 relative overflow-hidden block group/img shadow-sm mb-3 cursor-pointer select-none"
         >
+          <div className="me-photo-fallback absolute inset-0 flex items-center justify-center" aria-hidden="true"><ImageOff size={27} strokeWidth={1.4} /></div>
           {/* Shimmer skeleton while image loads */}
           {!imageLoaded && (
             <div className="absolute inset-0 skeleton-shimmer z-0" />
@@ -432,7 +437,8 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
           <img 
             src={optimizeImage(firstImage, { width: dataSaverActive ? 400 : 700, quality: dataSaverActive ? 60 : 85 })} 
             alt={primaryDishName} 
-            onLoad={() => setImageLoaded(true)}
+            onLoad={(event) => { event.currentTarget.style.visibility = "visible"; setImageLoaded(true); }}
+            onError={(event) => { event.currentTarget.style.visibility = "hidden"; setImageLoaded(true); }}
             className={`w-full h-full object-cover group-hover/img:scale-105 transition-all duration-700 ease-out relative z-10 ${
               imageLoaded ? "opacity-100" : "opacity-0"
             } ${matchingHiddenWord && !isContentRevealed ? "blur-2xl scale-110" : ""}`}
@@ -482,7 +488,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
 
       {/* 3. DISH & RESTAURANT HEADLINE */}
       <div className="cursor-pointer mb-2" onClick={() => setIsDetailedViewOpen(true)}>
-        <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white hover:text-orange-500 dark:hover:text-orange-400 transition-colors tracking-tight line-clamp-1">
+        <h3 className="me-review-title text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white hover:text-orange-500 dark:hover:text-orange-400 transition-colors tracking-tight line-clamp-1">
           {primaryDishName}
         </h3>
         <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-white/60 mt-0.5">
@@ -520,7 +526,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
         ) : (
           <p 
             onClick={() => setIsDetailedViewOpen(true)}
-            className="text-slate-700 dark:text-white/70 text-xs sm:text-sm leading-relaxed mb-3 line-clamp-3 cursor-pointer font-normal"
+            className="text-slate-700 dark:text-white/70 text-sm leading-relaxed mb-3 line-clamp-3 cursor-pointer font-normal"
           >
             {review.content}
           </p>
@@ -528,11 +534,11 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
       )}
 
       {/* 5. DECLUTTERED ACTION BAR */}
-      <div className="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-white/10 text-xs">
+      <div className="me-review-actions flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-white/10 text-xs">
         
         {/* Left Actions: Like, Comment, Bookmark */}
         <div className="flex items-center gap-3.5 sm:gap-4">
-          <motion.button 
+          <motion.button aria-label={hasLiked ? "Unlike review" : "Like review"} aria-pressed={hasLiked}
             whileTap={{ scale: 0.8 }}
             onClick={(e) => {
               e.stopPropagation();
@@ -542,7 +548,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
               hasLiked ? 'text-rose-500 font-bold' : 'text-slate-500 hover:text-slate-900 dark:text-white/60 dark:hover:text-white'
             }`}
           >
-            <Heart size={16} className={hasLiked ? "fill-rose-500" : ""} />
+            <Heart size={19} className={hasLiked ? "fill-rose-500" : ""} />
             <span className="text-[11px] font-bold">
               {hideLikeCounts ? (hasLiked ? "Liked" : "") : totalLikes}
             </span>
@@ -558,7 +564,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
               showComments ? 'text-slate-900 dark:text-white font-bold' : 'text-slate-500 hover:text-slate-900 dark:text-white/60 dark:hover:text-white'
             }`}
           >
-            <MessageSquare size={16} className={showComments ? "fill-slate-900 dark:fill-white" : ""} />
+            <MessageSquare size={19} className={showComments ? "fill-slate-900 dark:fill-white" : ""} />
             <span className="text-[11px] font-bold">
               {comments.length > 0 ? comments.length : 'Review'}
             </span>
@@ -577,7 +583,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
             }`}
             title={isBookmarked ? "Saved" : "Save to list"}
           >
-            <Bookmark size={16} className={isBookmarked ? "fill-amber-500" : ""} />
+            <Bookmark size={19} className={isBookmarked ? "fill-amber-500" : ""} />
           </motion.button>
         </div>
 
@@ -589,7 +595,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
               e.stopPropagation();
               setIsStoryModalOpen(true);
             }}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-orange-500/20 via-rose-500/20 to-amber-500/20 hover:from-orange-500/30 hover:to-amber-500/30 border border-orange-500/40 text-orange-500 dark:text-orange-400 font-black text-[10px] uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap shadow-sm"
+            className="me-story-action flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-orange-500/20 via-rose-500/20 to-amber-500/20 hover:from-orange-500/30 hover:to-amber-500/30 border border-orange-500/40 text-orange-500 dark:text-orange-400 font-black text-[10px] uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap shadow-sm"
             title="Open 9:16 Instagram Story Card"
           >
             <Sparkles size={11} className="text-orange-500 dark:text-orange-400" />

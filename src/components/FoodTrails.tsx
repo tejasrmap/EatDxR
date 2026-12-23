@@ -237,7 +237,7 @@ export function FoodTrails() {
   });
 
   return (
-    <div className="min-h-screen bg-black text-white pb-28 sm:pb-32 select-none">
+    <div className="me-directory min-h-screen bg-black text-white pb-28 sm:pb-32 select-none">
       {/* Sleek Minimalist Header */}
       <div className="pt-3 sm:pt-6 pb-2.5 px-3 sm:px-6 max-w-3xl mx-auto">
         <div className="flex items-center justify-between gap-3 mb-2.5">
