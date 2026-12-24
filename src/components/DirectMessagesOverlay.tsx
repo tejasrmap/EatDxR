@@ -465,13 +465,13 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
   );
 
   return createPortal(
-    <div className="fixed inset-0 z-[99999] flex items-center justify-center overflow-hidden pointer-events-auto bg-black select-none">
-      <div className="relative w-full h-full md:max-w-xl md:h-[92vh] md:rounded-3xl bg-[#09090b] text-white border-0 md:border md:border-white/10 shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-200">
+    <div className="me-overlay fixed inset-0 z-[99999] flex items-center justify-center overflow-hidden pointer-events-auto select-none">
+      <div role="dialog" aria-modal="true" aria-label="Messages" className="me-overlay-panel relative w-full h-full md:max-w-xl md:h-[92vh] md:rounded-3xl border-0 md:border md:border-white/10 shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-200">
         
         {/* ========================================================== */}
         {/* HEADER */}
         {/* ========================================================== */}
-        <div className="sticky top-0 z-20 bg-[#09090b]/95 backdrop-blur-xl px-4 py-3.5 border-b border-white/[0.08] flex items-center justify-between">
+        <div className="sticky top-0 z-20 me-overlay-surface backdrop-blur-xl px-4 py-3.5 border-b border-white/[0.08] flex items-center justify-between">
           <div className="flex items-center gap-3 min-w-0">
             <button 
               type="button"
@@ -484,7 +484,7 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
                 }
                 else onClose();
               }} 
-              className="w-10 h-10 -ml-1 rounded-full flex items-center justify-center hover:bg-white/10 active:scale-90 transition-all cursor-pointer text-white"
+              className="w-10 h-10 -ml-1 rounded-full flex items-center justify-center hover:bg-white/10 active:scale-90 transition-all cursor-pointer me-overlay-text"
               title="Back"
               aria-label="Back"
             >
@@ -492,7 +492,7 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
             </button>
 
             {isComposerOpen ? (
-              <h1 className="text-base sm:text-lg font-black tracking-tight text-white truncate">
+              <h1 className="text-base sm:text-lg font-black tracking-tight me-overlay-text truncate">
                 New Foodie Chat
               </h1>
             ) : activeThread ? (
@@ -510,18 +510,18 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
                   className="w-8 h-8 rounded-full object-cover border border-white/15"
                 />
                 <div className="min-w-0">
-                  <h2 className="text-sm font-bold text-white truncate leading-tight">
+                  <h2 className="text-sm font-bold me-overlay-text truncate leading-tight">
                     {activeThread.criticName}
                   </h2>
-                  <p className="text-[11px] text-zinc-400 truncate">
+                  <p className="text-[11px] me-overlay-muted truncate">
                     @{activeThread.criticUsername}
                   </p>
                 </div>
               </div>
             ) : (
-              <h1 className="text-base sm:text-lg font-black tracking-tight text-white truncate flex items-center gap-2">
+              <h1 className="text-base sm:text-lg font-black tracking-tight me-overlay-text truncate flex items-center gap-2">
                 <span>@{dishdUser?.username || user?.displayName?.toLowerCase().replace(/\s+/g, '_') || "critic"}</span>
-                <span className="text-xs font-normal text-zinc-400">· Messages</span>
+                <span className="text-xs font-normal me-overlay-muted">· Messages</span>
               </h1>
             )}
           </div>
@@ -532,7 +532,7 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
                 triggerHaptic();
                 setIsComposerOpen(true);
               }}
-              className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white active:scale-90 transition-all cursor-pointer"
+              className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center me-overlay-text active:scale-90 transition-all cursor-pointer"
               title="New message"
             >
               <SquarePen size={18} />
@@ -542,7 +542,7 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
           {isComposerOpen && (
             <button
               onClick={() => setIsComposerOpen(false)}
-              className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white"
+              className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center me-overlay-muted hover:text-white"
             >
               <X size={18} />
             </button>
@@ -554,12 +554,12 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
         {/* ========================================================== */}
         {!user && (
           <div className="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-4">
-            <div className="w-16 h-16 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 flex items-center justify-center shadow-lg">
+            <div className="w-16 h-16 rounded-full bg-orange-500/10 border border-orange-500/20 me-overlay-accent flex items-center justify-center shadow-lg">
               <MessageSquare size={30} />
             </div>
             <div className="space-y-1.5 max-w-xs">
-              <h3 className="text-lg font-black text-white">Sign In to Message Critics</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
+              <h3 className="text-lg font-black me-overlay-text">Sign In to Message Critics</h3>
+              <p className="text-xs me-overlay-muted leading-relaxed">
                 Direct message verified food critics, ask for insider dining tips, and share noteworthy dishes.
               </p>
             </div>
@@ -568,7 +568,7 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
                 triggerHaptic();
                 openAuthModal();
               }}
-              className="px-6 py-3 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold shadow-lg hover:brightness-110 active:scale-95 transition-all cursor-pointer flex items-center gap-2"
+              className="px-6 py-3 rounded-full me-overlay-primary text-xs font-bold shadow-lg hover:brightness-110 active:scale-95 transition-all cursor-pointer flex items-center gap-2"
             >
               <LogIn size={16} />
               <span>Sign In with Google or Email</span>
@@ -582,25 +582,25 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
         {user && isComposerOpen && (
           <div className="flex-1 overflow-y-auto px-4 py-3 space-y-4 scrollbar-hide">
             <div className="relative">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
+              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 me-overlay-muted pointer-events-none" />
               <input
                 type="text"
                 autoFocus
                 value={composerSearch}
                 onChange={(e) => setComposerSearch(e.target.value)}
                 placeholder="Search food critics by name or username..."
-                className="w-full bg-[#18181b] border border-white/[0.08] rounded-xl pl-10 pr-9 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-orange-500/50 transition-all"
+                className="w-full me-overlay-card border border-white/[0.08] rounded-xl pl-10 pr-9 py-2.5 text-sm me-overlay-text placeholder:text-zinc-500 focus:outline-none focus:border-orange-500/50 transition-all"
               />
             </div>
 
             {/* If searching */}
             {composerSearch.trim() && (
               <div className="space-y-2">
-                <span className="text-xs font-bold text-zinc-400">Search Results</span>
+                <span className="text-xs font-bold me-overlay-muted">Search Results</span>
                 {isSearchingCritics ? (
-                  <div className="py-8 text-center text-xs text-zinc-500">Searching critics...</div>
+                  <div className="py-8 text-center text-xs me-overlay-muted">Searching critics...</div>
                 ) : composerResults.length === 0 ? (
-                  <div className="py-8 text-center text-xs text-zinc-500">No food critics found matching "{composerSearch}"</div>
+                  <div className="py-8 text-center text-xs me-overlay-muted">No food critics found matching "{composerSearch}"</div>
                 ) : (
                   <div className="space-y-1">
                     {composerResults.map((critic) => (
@@ -616,11 +616,11 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
                             className="w-10 h-10 rounded-full object-cover border border-white/10"
                           />
                           <div className="min-w-0">
-                            <p className="text-sm font-bold text-white truncate">{critic.displayName}</p>
-                            <p className="text-xs text-zinc-400 truncate">@{critic.username || "critic"}</p>
+                            <p className="text-sm font-bold me-overlay-text truncate">{critic.displayName}</p>
+                            <p className="text-xs me-overlay-muted truncate">@{critic.username || "critic"}</p>
                           </div>
                         </div>
-                        <span className="text-xs font-bold text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded-full">
+                        <span className="text-xs font-bold me-overlay-accent bg-orange-500/10 px-2.5 py-1 rounded-full">
                           Chat
                         </span>
                       </div>
@@ -633,8 +633,8 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
             {/* Suggested Top Critics */}
             {!composerSearch.trim() && suggestedCritics.length > 0 && (
               <div className="space-y-2 pt-1">
-                <span className="text-xs font-bold text-zinc-400 flex items-center gap-1.5">
-                  <Users size={14} className="text-orange-400" />
+                <span className="text-xs font-bold me-overlay-muted flex items-center gap-1.5">
+                  <Users size={14} className="me-overlay-accent" />
                   <span>Suggested Critics</span>
                 </span>
                 <div className="space-y-1 divide-y divide-white/[0.04]">
@@ -651,11 +651,11 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
                           className="w-10 h-10 rounded-full object-cover border border-white/10"
                         />
                         <div className="min-w-0">
-                          <p className="text-sm font-bold text-white truncate">{critic.displayName}</p>
-                          <p className="text-xs text-zinc-400 truncate">@{critic.username || "critic"}</p>
+                          <p className="text-sm font-bold me-overlay-text truncate">{critic.displayName}</p>
+                          <p className="text-xs me-overlay-muted truncate">@{critic.username || "critic"}</p>
                         </div>
                       </div>
-                      <span className="text-xs font-bold text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded-full">
+                      <span className="text-xs font-bold me-overlay-accent bg-orange-500/10 px-2.5 py-1 rounded-full">
                         Chat
                       </span>
                     </div>
@@ -674,31 +674,31 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
             
             {/* Search */}
             <div className="relative">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
+              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 me-overlay-muted pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search food critics & messages"
-                className="w-full bg-[#18181b] border border-white/[0.08] rounded-xl pl-10 pr-9 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/20 transition-all"
+                className="w-full me-overlay-card border border-white/[0.08] rounded-xl pl-10 pr-9 py-2.5 text-sm me-overlay-text placeholder:text-zinc-500 focus:outline-none focus:border-white/20 transition-all"
               />
             </div>
 
             {/* Section label */}
             <div className="flex items-center justify-between px-1">
-              <span className="text-xs font-bold text-zinc-400">Direct Messages</span>
-              <span className="text-xs text-orange-400 font-medium">Foodie Inquiries</span>
+              <span className="text-xs font-bold me-overlay-muted">Direct Messages</span>
+              <span className="text-xs me-overlay-accent font-medium">Foodie Inquiries</span>
             </div>
 
             {/* Empty State */}
             {filteredThreads.length === 0 && (
-              <div className="py-14 text-center space-y-4 bg-[#141417]/60 border border-white/[0.06] rounded-3xl p-6">
-                <div className="w-12 h-12 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 flex items-center justify-center mx-auto">
+              <div className="py-14 text-center space-y-4 me-overlay-card border border-white/[0.06] rounded-3xl p-6">
+                <div className="w-12 h-12 rounded-full bg-orange-500/10 border border-orange-500/20 me-overlay-accent flex items-center justify-center mx-auto">
                   <MessageSquare size={22} />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm font-bold text-white">No messages yet</p>
-                  <p className="text-xs text-zinc-400 max-w-xs mx-auto">
+                  <p className="text-sm font-bold me-overlay-text">No messages yet</p>
+                  <p className="text-xs me-overlay-muted max-w-xs mx-auto">
                     Start a conversation with verified food critics, ask for dish recommendations, or plan a food crawl!
                   </p>
                 </div>
@@ -707,7 +707,7 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
                     triggerHaptic();
                     setIsComposerOpen(true);
                   }}
-                  className="px-5 py-2.5 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold text-xs rounded-full shadow-lg hover:opacity-90 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-2"
+                  className="px-5 py-2.5 me-overlay-primary font-bold text-xs rounded-full shadow-lg hover:opacity-90 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-2"
                 >
                   <SquarePen size={14} />
                   <span>Start a Chat</span>
@@ -738,17 +738,17 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
 
                       <div className="min-w-0 pr-2">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-white group-hover:text-orange-400 transition-colors truncate">
+                          <span className="text-sm font-bold me-overlay-text group-hover:text-orange-400 transition-colors truncate">
                             {thread.criticName}
                           </span>
                           {thread.lastTimestamp && (
-                            <span className="text-[11px] text-zinc-500 shrink-0">
+                            <span className="text-[11px] me-overlay-muted shrink-0">
                               · {thread.lastTimestamp}
                             </span>
                           )}
                         </div>
                         <p className={`text-xs truncate mt-0.5 ${
-                          thread.unreadCount > 0 ? "font-bold text-white" : "text-zinc-400"
+                          thread.unreadCount > 0 ? "font-bold me-overlay-text" : "me-overlay-muted"
                         }`}>
                           {thread.lastMessage}
                         </p>
@@ -759,7 +759,7 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
                       {thread.unreadCount > 0 ? (
                         <span className="w-2 h-2 rounded-full bg-orange-500" />
                       ) : (
-                        <ChevronRight size={16} className="text-zinc-600 group-hover:text-zinc-300 transition-colors" />
+                        <ChevronRight size={16} className="me-overlay-muted group-hover:text-zinc-300 transition-colors" />
                       )}
                     </div>
                   </div>
@@ -773,13 +773,13 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
         {/* VIEW 2: ACTIVE CONVERSATION CHAT                          */}
         {/* ========================================================== */}
         {user && activeThread && !isComposerOpen && (
-          <div className="flex-1 flex flex-col overflow-hidden bg-[#09090b]">
+          <div className="flex-1 flex flex-col overflow-hidden me-overlay-surface">
             
             {/* Messages Scroll Area */}
             <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 scrollbar-hide">
               {activeThread.messages.length === 0 && (
-                <div className="py-12 text-center text-xs text-zinc-500 space-y-1">
-                  <p className="font-semibold text-zinc-400">Conversation started with {activeThread.criticName}</p>
+                <div className="py-12 text-center text-xs me-overlay-muted space-y-1">
+                  <p className="font-semibold me-overlay-muted">Conversation started with {activeThread.criticName}</p>
                   <p>Send a message or recommend a dish to kick off the discussion!</p>
                 </div>
               )}
@@ -808,7 +808,7 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
                       )}
                       <div className="p-3 space-y-1">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-black text-white truncate">
+                          <span className="text-xs font-black me-overlay-text truncate">
                             {msg.sharedDish.dishName}
                           </span>
                           {msg.sharedDish.rating && (
@@ -817,8 +817,8 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-zinc-400 flex items-center gap-1">
-                          <MapPin size={11} className="text-orange-400" />
+                        <p className="text-[11px] me-overlay-muted flex items-center gap-1">
+                          <MapPin size={11} className="me-overlay-accent" />
                           <span>{msg.sharedDish.restaurantName}</span>
                         </p>
                       </div>
@@ -830,15 +830,15 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
                     <div
                       className={`max-w-[75%] px-4 py-2.5 rounded-2xl text-xs sm:text-sm leading-relaxed ${
                         msg.isMe
-                          ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white rounded-br-sm shadow-md font-medium"
-                          : "bg-[#27272a] text-zinc-100 rounded-bl-sm border border-white/[0.05]"
+                          ? "me-overlay-primary rounded-br-sm shadow-md font-medium"
+                          : "me-overlay-raised me-overlay-text rounded-bl-sm border border-white/[0.05]"
                       }`}
                     >
                       {msg.text}
                     </div>
                   )}
 
-                  <span className="text-[10px] text-zinc-500 px-1 mt-1">
+                  <span className="text-[10px] me-overlay-muted px-1 mt-1">
                     {msg.timestamp}
                   </span>
                 </div>
@@ -848,20 +848,20 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
 
             {/* Shared Dish Attachment Preview */}
             {sharedDish && (
-              <div className="mx-3 mb-2 px-3 py-2 bg-[#18181b] border border-orange-500/30 rounded-xl flex items-center justify-between text-xs animate-in fade-in">
+              <div className="mx-3 mb-2 px-3 py-2 me-overlay-card border border-orange-500/30 rounded-xl flex items-center justify-between text-xs animate-in fade-in">
                 <div className="flex items-center gap-2.5 min-w-0">
                   {sharedDish.image && (
                     <img src={sharedDish.image} alt={sharedDish.dishName} className="w-8 h-8 rounded-lg object-cover border border-white/10" />
                   )}
                   <div className="min-w-0">
-                    <p className="font-bold text-white truncate text-xs">{sharedDish.dishName}</p>
-                    <p className="text-[11px] text-zinc-400 truncate">{sharedDish.restaurantName}</p>
+                    <p className="font-bold me-overlay-text truncate text-xs">{sharedDish.dishName}</p>
+                    <p className="text-[11px] me-overlay-muted truncate">{sharedDish.restaurantName}</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSharedDish(undefined)}
-                  className="p-1 text-zinc-400 hover:text-white rounded-full hover:bg-white/10 transition-colors"
+                  className="p-1 me-overlay-muted hover:text-white rounded-full hover:bg-white/10 transition-colors"
                   title="Remove dish attachment"
                 >
                   <X size={14} />
@@ -870,11 +870,11 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
             )}
 
             {/* Input Bar */}
-            <div className="p-3 border-t border-white/[0.08] bg-[#09090b]/95 backdrop-blur-md flex items-center gap-2">
+            <div className="p-3 border-t border-white/[0.08] me-overlay-surface backdrop-blur-md flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => toast.info("Attach dish or review directly from restaurant cards")}
-                className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors cursor-pointer shrink-0"
+                className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center me-overlay-muted hover:text-white transition-colors cursor-pointer shrink-0"
               >
                 <ImageIcon size={18} />
               </button>
@@ -885,7 +885,7 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
                 onChange={(e) => setInputText(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
                 placeholder={`Message ${activeThread.criticName}...`}
-                className="flex-1 bg-[#18181b] border border-white/[0.08] rounded-full px-4 py-2.5 text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/20 transition-all"
+                className="flex-1 me-overlay-card border border-white/[0.08] rounded-full px-4 py-2.5 text-xs sm:text-sm me-overlay-text placeholder:text-zinc-500 focus:outline-none focus:border-white/20 transition-all"
               />
 
               <button
@@ -894,8 +894,8 @@ export const DirectMessagesOverlay: React.FC<DirectMessagesOverlayProps> = ({
                 disabled={!inputText.trim() && !sharedDish}
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition-all shrink-0 ${
                   (inputText.trim() || sharedDish)
-                    ? "bg-orange-500 text-white active:scale-90 shadow-md cursor-pointer" 
-                    : "text-zinc-600 pointer-events-none"
+                    ? "me-overlay-primary active:scale-90 shadow-md cursor-pointer" 
+                    : "me-overlay-muted pointer-events-none"
                 }`}
               >
                 <Send size={16} />

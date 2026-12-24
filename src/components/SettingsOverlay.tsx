@@ -407,7 +407,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
       items: [
         { 
           label: "Saved", 
-          icon: <Bookmark size={20} className="text-zinc-200" />, 
+          icon: <Bookmark size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             onClose();
@@ -416,7 +416,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: "Archive", 
-          icon: <History size={20} className="text-zinc-200" />, 
+          icon: <History size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             onClose();
@@ -425,7 +425,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: "Your activity", 
-          icon: <Activity size={20} className="text-zinc-200" />, 
+          icon: <Activity size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             onClose();
@@ -434,7 +434,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: "Taste DNA & Quests", 
-          icon: <Dna size={20} className="text-orange-400" />, 
+          icon: <Dna size={20} className="me-overlay-accent" />, 
           action: () => {
             triggerHaptic();
             onClose();
@@ -444,7 +444,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         { 
           label: "Notifications", 
           value: notifConfig.pauseAll ? "Paused" : "Active",
-          icon: notifConfig.pauseAll ? <BellOff size={20} className="text-zinc-400" /> : <Bell size={20} className="text-zinc-200" />, 
+          icon: notifConfig.pauseAll ? <BellOff size={20} className="me-overlay-muted" /> : <Bell size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             setActiveSubView("notifications");
@@ -452,7 +452,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: "Time management", 
-          icon: <Clock size={20} className="text-zinc-200" />, 
+          icon: <Clock size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("Dining log reminders and active screen limits configured.");
@@ -466,7 +466,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         { 
           label: "Account privacy", 
           value: isPrivate ? "Private" : "Public",
-          icon: <Lock size={20} className="text-zinc-200" />, 
+          icon: <Lock size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             setActiveSubView("account_privacy");
@@ -483,7 +483,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: "Crossposting", 
-          icon: <Layers size={20} className="text-zinc-200" />, 
+          icon: <Layers size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("Auto-sharing to external Instagram & Twitter accounts.");
@@ -492,7 +492,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         { 
           label: "Blocked", 
           value: "0",
-          icon: <Ban size={20} className="text-zinc-200" />, 
+          icon: <Ban size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("0 blocked critics.");
@@ -500,7 +500,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: "Story, live and location", 
-          icon: <Radio size={20} className="text-zinc-200" />, 
+          icon: <Radio size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("Food stories & live location broadcasting.");
@@ -508,7 +508,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: "Activity in Friends feed", 
-          icon: <Users size={20} className="text-zinc-200" />, 
+          icon: <Users size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("Friends feed activity sharing is enabled.");
@@ -521,7 +521,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
       items: [
         { 
           label: "Messages and story replies", 
-          icon: <MessageCircle size={20} className="text-zinc-200" />, 
+          icon: <MessageCircle size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("Direct foodie conversations & inquiries.");
@@ -529,7 +529,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: "Tags and mentions", 
-          icon: <AtSign size={20} className="text-zinc-200" />, 
+          icon: <AtSign size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("Allowing tags and mentions from everyone.");
@@ -537,7 +537,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: "Comments", 
-          icon: <MessageSquare size={20} className="text-zinc-200" />, 
+          icon: <MessageSquare size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("Comments enabled on all food reviews & cravings.");
@@ -545,7 +545,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: "Sharing", 
-          icon: <Share2 size={20} className="text-zinc-200" />, 
+          icon: <Share2 size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("Public resharing of dishes & food lists permitted.");
@@ -554,7 +554,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         { 
           label: "Restricted", 
           value: "0",
-          icon: <UserX size={20} className="text-zinc-200" />, 
+          icon: <UserX size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("0 restricted accounts.");
@@ -563,7 +563,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         { 
           label: "Limit interactions", 
           value: "Off",
-          icon: <SlidersHorizontal size={20} className="text-zinc-200" />, 
+          icon: <SlidersHorizontal size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("Interaction limits are turned Off.");
@@ -572,7 +572,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         { 
           label: "Hidden Words", 
           value: `${hiddenWords.length} Filtered`,
-          icon: <Type size={20} className="text-zinc-200" />, 
+          icon: <Type size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             setActiveSubView("hidden_words");
@@ -586,7 +586,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         { 
           label: "Favorites", 
           value: "0",
-          icon: <Star size={20} className="text-zinc-200" />, 
+          icon: <Star size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("Favorites list currently empty.");
@@ -595,7 +595,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         { 
           label: "Muted accounts", 
           value: "0",
-          icon: <VolumeX size={20} className="text-zinc-200" />, 
+          icon: <VolumeX size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("0 muted accounts.");
@@ -604,7 +604,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         { 
           label: "Content preferences", 
           value: `${contentPrefs.spiceTolerance} · ${contentPrefs.dietary?.length || 0} Rules`,
-          icon: <Sliders size={20} className="text-zinc-200" />, 
+          icon: <Sliders size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             setActiveSubView("content_preferences");
@@ -613,7 +613,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         { 
           label: "Like and share counts", 
           value: hideLikeCounts ? "Hidden" : "Visible",
-          icon: <Heart size={20} className="text-zinc-200" />, 
+          icon: <Heart size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             setActiveSubView("like_counts");
@@ -627,7 +627,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         { 
           label: "Device permissions", 
           value: "3 Active",
-          icon: <Smartphone size={20} className="text-zinc-200" />, 
+          icon: <Smartphone size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             setActiveSubView("device_permissions");
@@ -635,7 +635,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: "Archiving and downloading", 
-          icon: <Download size={20} className="text-zinc-200" />, 
+          icon: <Download size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("High-res photos & menus auto-cached locally.");
@@ -643,7 +643,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: "Accessibility", 
-          icon: <Accessibility size={20} className="text-zinc-200" />, 
+          icon: <Accessibility size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("Screen reader labels, haptics, and high-contrast support.");
@@ -652,7 +652,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         { 
           label: "Language and sound", 
           value: "English (US)",
-          icon: <Volume2 size={20} className="text-zinc-200" />, 
+          icon: <Volume2 size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("Default language: English (US)");
@@ -661,7 +661,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         { 
           label: "Data usage and media quality", 
           value: dataSaver ? "Data Saver" : "Full HD",
-          icon: <BarChart2 size={20} className="text-zinc-200" />, 
+          icon: <BarChart2 size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             setActiveSubView("data_saver");
@@ -670,7 +670,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         { 
           label: "Appearance & Theme", 
           value: theme === 'dark' ? "Dark Mode" : theme === 'light' ? "Light Mode" : "System",
-          icon: theme === 'dark' ? <Moon size={20} className="text-amber-400" /> : <Sun size={20} className="text-orange-500" />, 
+          icon: theme === 'dark' ? <Moon size={20} className="text-amber-400" /> : <Sun size={20} className="me-overlay-accent" />, 
           action: () => {
             triggerHaptic();
             const nextTheme = theme === 'dark' ? 'light' : theme === 'light' ? 'system' : 'dark';
@@ -685,7 +685,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
       items: [
         { 
           label: "Supervision for Teen Accounts", 
-          icon: <Shield size={20} className="text-zinc-200" />, 
+          icon: <Shield size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             toast.info("Family Center and dining supervision tools.");
@@ -712,7 +712,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
       items: [
         { 
           label: "Help & Support", 
-          icon: <HelpCircle size={20} className="text-zinc-200" />, 
+          icon: <HelpCircle size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             window.open("mailto:support@madeater.in", "_blank");
@@ -720,7 +720,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: "Privacy Policy", 
-          icon: <ShieldCheck size={20} className="text-zinc-200" />, 
+          icon: <ShieldCheck size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             window.open("/privacy", "_blank");
@@ -728,7 +728,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: "Terms of Service", 
-          icon: <FileText size={20} className="text-zinc-200" />, 
+          icon: <FileText size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             window.open("/privacy", "_blank");
@@ -741,7 +741,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
       items: [
         { 
           label: "Add or Switch Account", 
-          icon: <UserPlus size={20} className="text-zinc-200" />, 
+          icon: <UserPlus size={20} className="me-overlay-text" />, 
           action: () => {
             triggerHaptic();
             onClose();
@@ -750,7 +750,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: `Log out @${username}`, 
-          icon: <LogOut size={20} className="text-rose-500" />, 
+          icon: <LogOut size={20} className="me-overlay-danger" />, 
           action: () => {
             triggerHaptic();
             logout();
@@ -760,7 +760,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         },
         { 
           label: "Delete Account & Purge Data", 
-          icon: <Trash2 size={20} className="text-rose-500/80" />, 
+          icon: <Trash2 size={20} className="me-overlay-danger" />, 
           action: () => {
             triggerHaptic();
             onClose();
@@ -789,13 +789,13 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
   );
 
   return createPortal(
-    <div className="fixed inset-0 z-[99999] flex items-center justify-center overflow-hidden pointer-events-auto bg-black select-none">
-      <div className="relative w-full h-full md:max-w-xl md:h-[92vh] md:rounded-3xl bg-[#09090b] text-white border-0 md:border md:border-white/10 shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-200">
+    <div className="me-overlay fixed inset-0 z-[99999] flex items-center justify-center overflow-hidden pointer-events-auto select-none">
+      <div role="dialog" aria-modal="true" aria-label="Settings and activity" className="me-overlay-panel relative w-full h-full md:max-w-xl md:h-[92vh] md:rounded-3xl border-0 md:border md:border-white/10 shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-200">
         
         {/* ============================================================ */}
         {/* TOP HEADER BAR */}
         {/* ============================================================ */}
-        <div className="sticky top-0 z-20 bg-[#09090b]/95 backdrop-blur-xl px-4 py-3.5 border-b border-white/[0.08] flex items-center gap-4">
+        <div className="sticky top-0 z-20 me-overlay-surface backdrop-blur-xl px-4 py-3.5 border-b border-white/[0.08] flex items-center gap-4">
           <button 
             type="button"
             onClick={() => {
@@ -806,14 +806,14 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                 onClose();
               }
             }} 
-            className="w-10 h-10 -ml-1 rounded-full flex items-center justify-center hover:bg-white/10 active:scale-90 transition-all cursor-pointer text-white"
+            className="w-10 h-10 -ml-1 rounded-full flex items-center justify-center hover:bg-white/10 active:scale-90 transition-all cursor-pointer me-overlay-text"
             title="Back"
             aria-label="Back"
           >
             <ArrowLeft size={22} className="stroke-[2.2]" />
           </button>
           
-          <h1 className="text-base sm:text-lg font-bold tracking-tight text-white flex-1 truncate">
+          <h1 className="text-base sm:text-lg font-bold tracking-tight me-overlay-text flex-1 truncate">
             {activeSubView === "account_privacy" && "Account privacy"}
             {activeSubView === "close_friends" && "Close Friends"}
             {activeSubView === "notifications" && "Notifications"}
@@ -832,10 +832,10 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         {/* ============================================================ */}
         {activeSubView === "account_privacy" && (
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-6 scrollbar-hide">
-            <div className="p-4 rounded-2xl bg-[#18181b] border border-white/[0.08] flex items-center justify-between">
+            <div className="p-4 rounded-2xl me-overlay-card border border-white/[0.08] flex items-center justify-between">
               <div className="pr-4 space-y-1">
-                <span className="text-sm font-bold text-white block">Private account</span>
-                <span className="text-xs text-zinc-400 block">
+                <span className="text-sm font-bold me-overlay-text block">Private account</span>
+                <span className="text-xs me-overlay-muted block">
                   {isPrivate ? "Only approved followers can see your reviews & cravings." : "Anyone on or off Madeater can see your reviews."}
                 </span>
               </div>
@@ -852,12 +852,12 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
               </button>
             </div>
 
-            <div className="space-y-4 px-1 text-xs text-zinc-400 leading-relaxed">
+            <div className="space-y-4 px-1 text-xs me-overlay-muted leading-relaxed">
               <p>
-                <strong className="text-white">When your account is public:</strong> Your profile, ratings, dish reviews, and dining trails can be seen by anyone on Madeater or shared via web link. People can follow you instantly.
+                <strong className="me-overlay-text">When your account is public:</strong> Your profile, ratings, dish reviews, and dining trails can be seen by anyone on Madeater or shared via web link. People can follow you instantly.
               </p>
               <p>
-                <strong className="text-white">When your account is private:</strong> Only food critics you approve can follow you and view your dining logs, cravings, and food diary.
+                <strong className="me-overlay-text">When your account is private:</strong> Only food critics you approve can follow you and view your dining logs, cravings, and food diary.
               </p>
             </div>
           </div>
@@ -868,24 +868,24 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         {/* ============================================================ */}
         {activeSubView === "close_friends" && (
           <div className="flex-1 overflow-y-auto px-4 py-4 flex flex-col space-y-4 scrollbar-hide">
-            <p className="text-xs text-zinc-400 px-1 leading-relaxed">
+            <p className="text-xs me-overlay-muted px-1 leading-relaxed">
               We don't send notifications when you edit your Close Friends list. Share secret foodie spots and private reviews only with this circle.
             </p>
 
             <div className="relative">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
+              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 me-overlay-muted pointer-events-none" />
               <input
                 type="text"
                 value={friendSearch}
                 onChange={(e) => setFriendSearch(e.target.value)}
                 placeholder="Search food critics"
-                className="w-full bg-[#18181b] border border-white/[0.08] rounded-xl pl-10 pr-9 py-2 text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+                className="w-full me-overlay-card border border-white/[0.08] rounded-xl pl-10 pr-9 py-2 text-sm me-overlay-text placeholder:text-zinc-500 focus:outline-none"
               />
             </div>
 
             <div className="flex items-center justify-between px-1 text-xs">
-              <span className="text-zinc-400">
-                <strong className="text-orange-400 font-bold">{closeFriends.length}</strong> critics selected
+              <span className="me-overlay-muted">
+                <strong className="me-overlay-accent font-bold">{closeFriends.length}</strong> critics selected
               </span>
               {closeFriends.length > 0 && (
                 <button
@@ -896,7 +896,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                     localStorage.setItem("madeater_close_friends", JSON.stringify([]));
                     toast.info("Cleared Close Friends list");
                   }}
-                  className="text-zinc-400 hover:text-white cursor-pointer font-medium"
+                  className="me-overlay-muted hover:text-white cursor-pointer font-medium"
                 >
                   Clear all
                 </button>
@@ -919,14 +919,14 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                         className="w-10 h-10 rounded-full object-cover border border-white/10"
                       />
                       <div className="text-left">
-                        <p className="text-sm font-bold text-white">{critic.name}</p>
-                        <p className="text-xs text-zinc-400">@{critic.username}</p>
+                        <p className="text-sm font-bold me-overlay-text">{critic.name}</p>
+                        <p className="text-xs me-overlay-muted">@{critic.username}</p>
                       </div>
                     </div>
 
                     <div className={`w-6 h-6 rounded-full border flex items-center justify-center transition-all ${
                       isSelected 
-                        ? "bg-orange-500 border-orange-500 text-white" 
+                        ? "me-overlay-primary border-orange-500" 
                         : "border-zinc-600 bg-transparent"
                     }`}>
                       {isSelected && <Check size={14} strokeWidth={3} />}
@@ -936,7 +936,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
               })}
             </div>
 
-            <div className="pt-2 sticky bottom-0 bg-[#09090b]">
+            <div className="pt-2 sticky bottom-0 me-overlay-surface">
               <button
                 type="button"
                 onClick={() => {
@@ -944,7 +944,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                   toast.success(`Close Friends list saved (${closeFriends.length} critics)`);
                   setActiveSubView(null);
                 }}
-                className="w-full py-3 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-lg active:scale-[0.98] transition-all cursor-pointer"
+                className="w-full py-3 rounded-2xl me-overlay-primary font-bold text-sm shadow-lg active:scale-[0.98] transition-all cursor-pointer"
               >
                 Done
               </button>
@@ -959,10 +959,10 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-6 scrollbar-hide">
 
 
-            <div className="p-4 rounded-2xl bg-[#18181b] border border-white/[0.08] flex items-center justify-between">
+            <div className="p-4 rounded-2xl me-overlay-card border border-white/[0.08] flex items-center justify-between">
               <div className="pr-4">
-                <span className="text-sm font-bold text-white block">Pause all</span>
-                <span className="text-xs text-zinc-400 block">Temporarily silence all push alerts</span>
+                <span className="text-sm font-bold me-overlay-text block">Pause all</span>
+                <span className="text-xs me-overlay-muted block">Temporarily silence all push alerts</span>
               </div>
               <button
                 type="button"
@@ -978,13 +978,13 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
             </div>
 
             <div className="space-y-1">
-              <h3 className="text-xs font-bold text-zinc-400 px-1 mb-2">Dishes, Reviews & Comments</h3>
+              <h3 className="text-xs font-bold me-overlay-muted px-1 mb-2">Dishes, Reviews & Comments</h3>
               
-              <div className="p-3 rounded-2xl bg-[#18181b]/70 border border-white/[0.06] space-y-4">
+              <div className="p-3 rounded-2xl me-overlay-card border border-white/[0.06] space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-sm font-medium text-white block">Likes on your reviews</span>
-                    <span className="text-[11px] text-zinc-400">When someone likes your ratings</span>
+                    <span className="text-sm font-medium me-overlay-text block">Likes on your reviews</span>
+                    <span className="text-[11px] me-overlay-muted">When someone likes your ratings</span>
                   </div>
                   <input
                     type="checkbox"
@@ -996,8 +996,8 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
 
                 <div className="flex items-center justify-between border-t border-white/[0.05] pt-3">
                   <div>
-                    <span className="text-sm font-medium text-white block">Comments and replies</span>
-                    <span className="text-[11px] text-zinc-400">When someone comments on your dish</span>
+                    <span className="text-sm font-medium me-overlay-text block">Comments and replies</span>
+                    <span className="text-[11px] me-overlay-muted">When someone comments on your dish</span>
                   </div>
                   <input
                     type="checkbox"
@@ -1009,8 +1009,8 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
 
                 <div className="flex items-center justify-between border-t border-white/[0.05] pt-3">
                   <div>
-                    <span className="text-sm font-medium text-white block">New followers</span>
-                    <span className="text-[11px] text-zinc-400">When a food critic follows you</span>
+                    <span className="text-sm font-medium me-overlay-text block">New followers</span>
+                    <span className="text-[11px] me-overlay-muted">When a food critic follows you</span>
                   </div>
                   <input
                     type="checkbox"
@@ -1023,13 +1023,13 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
             </div>
 
             <div className="space-y-1">
-              <h3 className="text-xs font-bold text-zinc-400 px-1 mb-2">Food Radar & Reminders</h3>
+              <h3 className="text-xs font-bold me-overlay-muted px-1 mb-2">Food Radar & Reminders</h3>
               
-              <div className="p-3 rounded-2xl bg-[#18181b]/70 border border-white/[0.06] space-y-4">
+              <div className="p-3 rounded-2xl me-overlay-card border border-white/[0.06] space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-sm font-medium text-white block">Trending nearby dining drops</span>
-                    <span className="text-[11px] text-zinc-400">Hot spots trending near your city</span>
+                    <span className="text-sm font-medium me-overlay-text block">Trending nearby dining drops</span>
+                    <span className="text-[11px] me-overlay-muted">Hot spots trending near your city</span>
                   </div>
                   <input
                     type="checkbox"
@@ -1041,8 +1041,8 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
 
                 <div className="flex items-center justify-between border-t border-white/[0.05] pt-3">
                   <div>
-                    <span className="text-sm font-medium text-white block">Daily meal journal reminders</span>
-                    <span className="text-[11px] text-zinc-400">Evening reminder to log what you ate</span>
+                    <span className="text-sm font-medium me-overlay-text block">Daily meal journal reminders</span>
+                    <span className="text-[11px] me-overlay-muted">Evening reminder to log what you ate</span>
                   </div>
                   <input
                     type="checkbox"
@@ -1061,10 +1061,10 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         {/* ============================================================ */}
         {activeSubView === "like_counts" && (
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-6 scrollbar-hide">
-            <div className="p-4 rounded-2xl bg-[#18181b] border border-white/[0.08] flex items-center justify-between">
+            <div className="p-4 rounded-2xl me-overlay-card border border-white/[0.08] flex items-center justify-between">
               <div className="pr-4 space-y-1">
-                <span className="text-sm font-bold text-white block">Hide like and view counts</span>
-                <span className="text-xs text-zinc-400 block">
+                <span className="text-sm font-bold me-overlay-text block">Hide like and view counts</span>
+                <span className="text-xs me-overlay-muted block">
                   {hideLikeCounts ? "Numeric counts are hidden across all feeds." : "Numeric counts are visible."}
                 </span>
               </div>
@@ -1081,7 +1081,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
               </button>
             </div>
 
-            <div className="space-y-4 px-1 text-xs text-zinc-400 leading-relaxed">
+            <div className="space-y-4 px-1 text-xs me-overlay-muted leading-relaxed">
               <p>
                 On Madeater, you won't see the total number of likes and views on reviews and cravings from other accounts.
               </p>
@@ -1098,7 +1098,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         {activeSubView === "content_preferences" && (
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-6 scrollbar-hide">
             <div className="space-y-2">
-              <h3 className="text-xs font-bold text-zinc-400 px-1">Dietary Lifestyle Rules</h3>
+              <h3 className="text-xs font-bold me-overlay-muted px-1">Dietary Lifestyle Rules</h3>
               <div className="flex flex-wrap gap-2">
                 {["Vegetarian", "Non-Veg", "Halal", "Vegan", "Jain", "Gluten-Free"].map(rule => {
                   const isChecked = contentPrefs.dietary?.includes(rule);
@@ -1109,8 +1109,8 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                       onClick={() => handleToggleDietary(rule)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-semibold tracking-tight transition-all cursor-pointer flex items-center gap-1.5 ${
                         isChecked 
-                          ? "bg-orange-500 text-white shadow-sm" 
-                          : "bg-[#18181b] text-zinc-400 border border-white/[0.08] hover:text-white"
+                          ? "me-overlay-primary shadow-sm" 
+                          : "me-overlay-card me-overlay-muted border border-white/[0.08] hover:text-white"
                       }`}
                     >
                       {isChecked && <Check size={12} strokeWidth={3} />}
@@ -1122,7 +1122,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-xs font-bold text-zinc-400 px-1">Spice Tolerance</h3>
+              <h3 className="text-xs font-bold me-overlay-muted px-1">Spice Tolerance</h3>
               <div className="grid grid-cols-2 gap-2">
                 {[
                   { level: "Mild", icon: "🌿", desc: "Gentle aromatic spices, zero chili burn" },
@@ -1137,17 +1137,17 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                       onClick={() => handleSelectSpice(item.level)}
                       className={`p-3 rounded-2xl border cursor-pointer transition-all ${
                         isSelected 
-                          ? "bg-gradient-to-b from-orange-500/20 to-orange-500/5 border-orange-500 text-white" 
-                          : "bg-[#18181b] border-white/[0.08] text-zinc-400 hover:text-white"
+                          ? "bg-gradient-to-b from-orange-500/20 to-orange-500/5 border-orange-500 me-overlay-text" 
+                          : "me-overlay-card border-white/[0.08] me-overlay-muted hover:text-white"
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-sm font-bold text-white flex items-center gap-1.5">
+                        <span className="text-sm font-bold me-overlay-text flex items-center gap-1.5">
                           <span>{item.icon}</span> {item.level}
                         </span>
-                        {isSelected && <CheckCircle2 size={16} className="text-orange-400" />}
+                        {isSelected && <CheckCircle2 size={16} className="me-overlay-accent" />}
                       </div>
-                      <p className="text-[11px] text-zinc-400 leading-snug">{item.desc}</p>
+                      <p className="text-[11px] me-overlay-muted leading-snug">{item.desc}</p>
                     </div>
                   );
                 })}
@@ -1155,7 +1155,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-xs font-bold text-zinc-400 px-1">Preferred Regional Cuisines</h3>
+              <h3 className="text-xs font-bold me-overlay-muted px-1">Preferred Regional Cuisines</h3>
               <div className="flex flex-wrap gap-2">
                 {[
                   "Biryani & Hyderabadi", 
@@ -1175,8 +1175,8 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                       onClick={() => handleToggleCuisine(cuisine)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-medium tracking-tight transition-all cursor-pointer flex items-center gap-1.5 ${
                         isChecked 
-                          ? "bg-white text-black font-bold shadow-sm" 
-                          : "bg-[#18181b] text-zinc-400 border border-white/[0.08] hover:text-white"
+                          ? "me-overlay-primary font-bold shadow-sm" 
+                          : "me-overlay-card me-overlay-muted border border-white/[0.08] hover:text-white"
                       }`}
                     >
                       {isChecked && <Check size={12} strokeWidth={3} />}
@@ -1194,62 +1194,62 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         {/* ============================================================ */}
         {activeSubView === "device_permissions" && (
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 scrollbar-hide">
-            <p className="text-xs text-zinc-400 px-1 leading-relaxed">
+            <p className="text-xs me-overlay-muted px-1 leading-relaxed">
               Madeater requires device access to capture photos, pinpoint food stalls on the map, and notify you of dining drops.
             </p>
 
-            <div className="p-4 rounded-2xl bg-[#18181b] border border-white/[0.08] flex items-center justify-between">
+            <div className="p-4 rounded-2xl me-overlay-card border border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400">
+                <div className="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center me-overlay-accent">
                   <Camera size={20} />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">Camera & Photos</h4>
-                  <p className="text-xs text-zinc-400">Snap meal photos & scan QR menus</p>
+                  <h4 className="text-sm font-bold me-overlay-text">Camera & Photos</h4>
+                  <p className="text-xs me-overlay-muted">Snap meal photos & scan QR menus</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handleRequestCamera}
-                className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-all cursor-pointer active:scale-95"
+                className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold me-overlay-text transition-all cursor-pointer active:scale-95"
               >
                 Test
               </button>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#18181b] border border-white/[0.08] flex items-center justify-between">
+            <div className="p-4 rounded-2xl me-overlay-card border border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
                   <MapPin size={20} />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">GPS Precise Location</h4>
-                  <p className="text-xs text-zinc-400">Discover nearby stalls & accurate geo-pins</p>
+                  <h4 className="text-sm font-bold me-overlay-text">GPS Precise Location</h4>
+                  <p className="text-xs me-overlay-muted">Discover nearby stalls & accurate geo-pins</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handleRequestLocation}
-                className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-all cursor-pointer active:scale-95"
+                className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold me-overlay-text transition-all cursor-pointer active:scale-95"
               >
                 Test
               </button>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#18181b] border border-white/[0.08] flex items-center justify-between">
+            <div className="p-4 rounded-2xl me-overlay-card border border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">
                   <Bell size={20} />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">Push Notifications</h4>
-                  <p className="text-xs text-zinc-400">Critic comments, likes, and meal reminders</p>
+                  <h4 className="text-sm font-bold me-overlay-text">Push Notifications</h4>
+                  <p className="text-xs me-overlay-muted">Critic comments, likes, and meal reminders</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handleRequestPush}
-                className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-all cursor-pointer active:scale-95"
+                className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold me-overlay-text transition-all cursor-pointer active:scale-95"
               >
                 Test
               </button>
@@ -1262,10 +1262,10 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         {/* ============================================================ */}
         {activeSubView === "data_saver" && (
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-6 scrollbar-hide">
-            <div className="p-4 rounded-2xl bg-[#18181b] border border-white/[0.08] flex items-center justify-between">
+            <div className="p-4 rounded-2xl me-overlay-card border border-white/[0.08] flex items-center justify-between">
               <div className="pr-4 space-y-1">
-                <span className="text-sm font-bold text-white block">Data Saver Mode</span>
-                <span className="text-xs text-zinc-400 block">
+                <span className="text-sm font-bold me-overlay-text block">Data Saver Mode</span>
+                <span className="text-xs me-overlay-muted block">
                   {dataSaver ? "Compresses high-res food photos by 70% to save cellular data." : "Streaming full-resolution 4K food media."}
                 </span>
               </div>
@@ -1283,8 +1283,8 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-xs font-bold text-zinc-400 px-1">Upload at highest quality</h3>
-              <div className="p-4 rounded-2xl bg-[#18181b] border border-white/[0.08] space-y-1 text-xs text-zinc-300">
+              <h3 className="text-xs font-bold me-overlay-muted px-1">Upload at highest quality</h3>
+              <div className="p-4 rounded-2xl me-overlay-card border border-white/[0.08] space-y-1 text-xs me-overlay-muted">
                 <p>Always upload high-resolution food review photography even if upload takes longer.</p>
                 <span className="text-emerald-400 font-bold block pt-1">Active</span>
               </div>
@@ -1297,7 +1297,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         {/* ============================================================ */}
         {activeSubView === "hidden_words" && (
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 scrollbar-hide">
-            <p className="text-xs text-zinc-400 px-1 leading-relaxed">
+            <p className="text-xs me-overlay-muted px-1 leading-relaxed">
               Hide reviews and cravings that contain words or ingredients you don't want to see (allergens, specific meats, or offensive remarks).
             </p>
 
@@ -1307,30 +1307,30 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                 value={newWordInput}
                 onChange={(e) => setNewWordInput(e.target.value)}
                 placeholder="Add keyword (e.g. Peanuts, Pork)..."
-                className="flex-1 bg-[#18181b] border border-white/[0.08] rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:outline-none"
+                className="flex-1 me-overlay-card border border-white/[0.08] rounded-xl px-4 py-2.5 text-xs me-overlay-text placeholder:text-zinc-500 focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={!newWordInput.trim()}
-                className="px-4 py-2.5 rounded-xl bg-orange-500 text-white text-xs font-bold cursor-pointer disabled:opacity-40"
+                className="px-4 py-2.5 rounded-xl me-overlay-primary text-xs font-bold cursor-pointer disabled:opacity-40"
               >
                 Add
               </button>
             </form>
 
             <div className="space-y-2 pt-2">
-              <h3 className="text-xs font-bold text-zinc-400 px-1">Active Filtered Words</h3>
+              <h3 className="text-xs font-bold me-overlay-muted px-1">Active Filtered Words</h3>
               <div className="flex flex-wrap gap-2">
                 {hiddenWords.map(word => (
                   <span
                     key={word}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-800 text-zinc-200 border border-white/10 text-xs font-medium"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-800 me-overlay-text border border-white/10 text-xs font-medium"
                   >
                     <span>{word}</span>
                     <button
                       type="button"
                       onClick={() => handleRemoveHiddenWord(word)}
-                      className="text-zinc-400 hover:text-white cursor-pointer"
+                      className="me-overlay-muted hover:text-white cursor-pointer"
                     >
                       <X size={12} />
                     </button>
@@ -1352,7 +1352,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                 <Crown size={28} />
               </div>
               <div>
-                <h3 className="text-xl font-black text-white tracking-tight">Madeater Plus</h3>
+                <h3 className="text-xl font-black me-overlay-text tracking-tight">Madeater Plus</h3>
                 <p className="text-xs text-amber-300 font-semibold">The Ultimate VIP Food Critic Pass</p>
               </div>
 
@@ -1360,7 +1360,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                 <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold border ${
                   isVip 
                     ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" 
-                    : "bg-white/10 text-zinc-300 border-white/10"
+                    : "bg-white/10 me-overlay-muted border-white/10"
                 }`}>
                   {isVip ? "✓ VIP Status Active" : "30-Day Free Trial Available"}
                 </span>
@@ -1369,37 +1369,37 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
 
             {/* Perks list */}
             <div className="space-y-3">
-              <h4 className="text-xs font-bold text-zinc-400 px-1">Exclusive VIP Privileges</h4>
-              <div className="p-4 rounded-2xl bg-[#18181b] border border-white/[0.08] space-y-3.5 text-xs">
+              <h4 className="text-xs font-bold me-overlay-muted px-1">Exclusive VIP Privileges</h4>
+              <div className="p-4 rounded-2xl me-overlay-card border border-white/[0.08] space-y-3.5 text-xs">
                 <div className="flex items-center gap-3">
                   <span className="text-base">⭐</span>
                   <div>
-                    <span className="font-bold text-white block">Verified Gold Critic Badge</span>
-                    <span className="text-zinc-400">Stands out on all reviews and top lists</span>
+                    <span className="font-bold me-overlay-text block">Verified Gold Critic Badge</span>
+                    <span className="me-overlay-muted">Stands out on all reviews and top lists</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <span className="text-base">🤖</span>
                   <div>
-                    <span className="font-bold text-white block">Unlimited Chef AI Assistant</span>
-                    <span className="text-zinc-400">Instant secret dish suggestions & wine pairings</span>
+                    <span className="font-bold me-overlay-text block">Unlimited Chef AI Assistant</span>
+                    <span className="me-overlay-muted">Instant secret dish suggestions & wine pairings</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <span className="text-base">🎟️</span>
                   <div>
-                    <span className="font-bold text-white block">Secret Dining Drops</span>
-                    <span className="text-zinc-400">First access to underground pop-up tastings</span>
+                    <span className="font-bold me-overlay-text block">Secret Dining Drops</span>
+                    <span className="me-overlay-muted">First access to underground pop-up tastings</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <span className="text-base">🚫</span>
                   <div>
-                    <span className="font-bold text-white block">100% Ad-Free Experience</span>
-                    <span className="text-zinc-400">Zero sponsored interruption in your feed</span>
+                    <span className="font-bold me-overlay-text block">100% Ad-Free Experience</span>
+                    <span className="me-overlay-muted">Zero sponsored interruption in your feed</span>
                   </div>
                 </div>
               </div>
@@ -1412,7 +1412,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                 onClick={handleToggleVip}
                 className={`w-full py-3.5 rounded-2xl font-black text-sm shadow-xl transition-all cursor-pointer active:scale-[0.98] ${
                   isVip 
-                    ? "bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/15" 
+                    ? "bg-zinc-800 hover:bg-zinc-700 me-overlay-text border border-white/15" 
                     : "bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-black shadow-orange-500/20"
                 }`}
               >
@@ -1429,19 +1429,20 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
           <div className="flex-1 overflow-y-auto px-4 py-3 space-y-6 scrollbar-hide">
             
             <div className="relative">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
+              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 me-overlay-muted pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search"
-                className="w-full bg-[#18181b] border border-white/[0.08] rounded-xl pl-10 pr-9 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/20 transition-all"
+                placeholder="Search settings"
+                aria-label="Search settings"
+                className="w-full me-overlay-card border border-white/[0.08] rounded-xl pl-10 pr-9 py-2.5 text-sm me-overlay-text placeholder:text-zinc-500 focus:outline-none focus:border-white/20 transition-all"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-0.5 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 me-overlay-muted hover:text-white p-0.5 cursor-pointer"
                 >
                   <X size={15} />
                 </button>
@@ -1451,8 +1452,8 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
             {!searchQuery && (
               <div className="space-y-2">
                 <div className="flex items-center justify-between px-1">
-                  <span className="text-[11px] font-bold text-zinc-400">Your account</span>
-                  <div className="flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-orange-400">
+                  <span className="text-xs font-semibold me-overlay-muted">Your account</span>
+                  <div className="flex items-center gap-1 text-[11px] font-black uppercase tracking-wider me-overlay-accent">
                     <span>MADEATER</span>
                   </div>
                 </div>
@@ -1462,7 +1463,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                     triggerHaptic();
                     onEditProfile ? onEditProfile() : onClose();
                   }}
-                  className="p-4 rounded-2xl bg-[#18181b]/90 hover:bg-[#18181b] border border-white/[0.08] transition-all cursor-pointer group active:scale-[0.99] space-y-2"
+                  className="p-4 rounded-2xl me-overlay-card me-overlay-card-hover border border-white/[0.08] transition-all cursor-pointer group active:scale-[0.99] space-y-2"
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">
@@ -1473,24 +1474,24 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                           className="w-11 h-11 rounded-full object-cover border border-white/15" 
                         />
                       ) : (
-                        <div className="w-11 h-11 rounded-full bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-orange-400">
+                        <div className="w-11 h-11 rounded-full bg-orange-500/20 border border-orange-500/30 flex items-center justify-center me-overlay-accent">
                           <User size={22} />
                         </div>
                       )}
                       <div className="min-w-0">
-                        <h4 className="text-sm font-bold text-white group-hover:text-orange-400 transition-colors truncate">
+                        <h4 className="text-sm font-bold me-overlay-text group-hover:text-orange-400 transition-colors truncate">
                           Accounts Center
                         </h4>
-                        <p className="text-xs text-zinc-400 truncate">
+                        <p className="text-xs me-overlay-muted truncate">
                           @{username}
                         </p>
                       </div>
                     </div>
 
-                    <ChevronRight size={18} className="text-zinc-500 group-hover:text-white transition-colors shrink-0 mt-2" />
+                    <ChevronRight size={18} className="me-overlay-muted group-hover:text-white transition-colors shrink-0 mt-2" />
                   </div>
 
-                  <p className="text-[11px] text-zinc-400 leading-relaxed pt-1">
+                  <p className="text-[11px] me-overlay-muted leading-relaxed pt-1">
                     Password, security, personal dining details, taste profile, and connected experiences
                   </p>
                 </div>
@@ -1499,7 +1500,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
 
             {filteredSections.map((section, sidx) => (
               <div key={sidx} className="space-y-1">
-                <h3 className="px-1 text-[11px] font-bold text-zinc-400 mb-1">
+                <h3 className="px-1 text-xs font-semibold me-overlay-muted mb-1">
                   {section.title}
                 </h3>
 
@@ -1512,16 +1513,16 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                         triggerHaptic();
                         item.action();
                       }}
-                      className="w-full flex items-center justify-between py-3.5 px-1 hover:bg-white/[0.03] rounded-xl transition-all group active:bg-white/[0.06] cursor-pointer text-left"
+                      className="me-settings-row w-full flex items-center justify-between py-3 px-2 rounded-xl transition-all group active:bg-white/[0.06] cursor-pointer text-left"
                     >
                       <div className="flex items-center gap-3.5 min-w-0">
-                        <div className="w-6 flex items-center justify-center shrink-0">
+                        <div className="me-settings-icon w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
                           {item.icon}
                         </div>
-                        <span className={`text-sm font-normal tracking-tight truncate ${
+                        <span className={`text-sm font-medium tracking-tight truncate ${
                           item.isDestructive 
-                            ? 'text-rose-500 font-medium' 
-                            : 'text-zinc-100 group-hover:text-white'
+                            ? 'me-overlay-danger font-medium' 
+                            : 'me-overlay-text group-hover:text-white'
                         }`}>
                           {item.label}
                         </span>
@@ -1529,12 +1530,12 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
 
                       <div className="flex items-center gap-2 shrink-0">
                         {item.value && (
-                          <span className="text-xs text-zinc-400 font-normal">
+                          <span className="text-xs me-overlay-muted font-normal">
                             {item.value}
                           </span>
                         )}
                         {!item.isDestructive && (
-                          <ChevronRight size={16} className="text-zinc-600 group-hover:text-zinc-300 transition-colors" />
+                          <ChevronRight size={16} className="me-overlay-muted group-hover:text-zinc-300 transition-colors" />
                         )}
                       </div>
                     </button>
@@ -1544,8 +1545,8 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
             ))}
 
             <div className="pt-4 pb-8 text-center space-y-1 select-none border-t border-white/[0.06]">
-              <p className="text-[10px] uppercase tracking-[0.3em] font-black text-zinc-500">Madeater v1.1.7</p>
-              <p className="text-[10px] text-zinc-600">The Social Network for Food</p>
+              <p className="text-[10px] uppercase tracking-[0.3em] font-black me-overlay-muted">Madeater v1.1.7</p>
+              <p className="text-[10px] me-overlay-muted">The Social Network for Food</p>
             </div>
 
           </div>

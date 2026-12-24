@@ -681,3 +681,88 @@ input[type="range"].slider-green::-moz-range-progress {
   backface-visibility: hidden;
   perspective: 1000px;
 }
+
+/* Theme-aware portal UI. Portals mount under body, outside the app layout.
+   Do not apply these surface styles to full-screen media or photo overlays. */
+.me-overlay {
+  --overlay-canvas: #24272b;
+  --overlay-card: #30343a;
+  --overlay-raised: #383d43;
+  --overlay-text: #f9f6f2;
+  --overlay-muted: #b0b4b9;
+  --overlay-line: #45494e;
+  --overlay-accent: #ff996e;
+  --overlay-accent-ink: #23150e;
+  --overlay-icon: #3b4146;
+  --overlay-icon-ink: #f9f6f2;
+  background: rgba(15, 23, 42, .52);
+  color: var(--overlay-text);
+}
+html.light .me-overlay {
+  --overlay-canvas: #fffaf4;
+  --overlay-card: #ffffff;
+  --overlay-raised: #f4efe9;
+  --overlay-text: #242525;
+  --overlay-muted: #595b58;
+  --overlay-line: #e5ded7;
+  --overlay-accent: #b53b16;
+  --overlay-accent-ink: #ffffff;
+  --overlay-icon: #fce6dc;
+  --overlay-icon-ink: #963b20;
+}
+.me-overlay .me-overlay-panel,
+.me-overlay .me-overlay-surface {
+  background-color: var(--overlay-canvas);
+  color: var(--overlay-text);
+  border-color: var(--overlay-line);
+}
+.me-overlay .me-overlay-panel {
+  min-height: 0;
+  max-height: 100dvh;
+}
+.me-overlay .me-overlay-card {
+  background-color: var(--overlay-card);
+  border-color: var(--overlay-line);
+}
+.me-overlay .me-overlay-raised,
+.me-overlay .me-overlay-card-hover:hover,
+.me-overlay .me-settings-row:hover {
+  background-color: var(--overlay-raised);
+}
+.me-overlay .me-overlay-text { color: var(--overlay-text); }
+.me-overlay .me-overlay-muted { color: var(--overlay-muted); }
+.me-overlay .me-overlay-primary {
+  background-color: var(--overlay-accent);
+  color: var(--overlay-accent-ink);
+}
+.me-overlay .me-overlay-primary:hover { filter: brightness(.94); }
+.me-overlay .me-settings-icon {
+  background-color: var(--overlay-icon);
+  color: var(--overlay-icon-ink);
+}
+.me-overlay .me-settings-icon svg { color: inherit !important; }
+.me-overlay .me-settings-row:focus-visible,
+.me-overlay button:focus-visible,
+.me-overlay input:focus-visible {
+  outline: 2px solid var(--overlay-accent);
+  outline-offset: 2px;
+}
+html.light .me-overlay input:not([type=checkbox]):not([type=radio]):not([type=range]),
+html.light .me-overlay textarea {
+  background-color: var(--overlay-card) !important;
+  color: var(--overlay-text) !important;
+  border-color: var(--overlay-line) !important;
+}
+/* The controls are themed independently from the story media preview. */
+.me-themed-control-surface { background-color: #24272b; }
+html.light .me-themed-control-surface { background-color: #ffffff; }
+@media (max-width: 767px) {
+  .me-overlay .me-overlay-panel {
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+.me-overlay .me-overlay-accent { color: var(--overlay-accent); }
+.me-overlay .me-overlay-danger { color: #fb7185; }
+html.light .me-overlay .me-overlay-danger { color: #b91c36; }
