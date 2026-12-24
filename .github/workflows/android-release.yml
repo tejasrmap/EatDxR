@@ -37,6 +37,7 @@ jobs:
       - name: Sync current UI
         run: |
           npm run build
+          node scripts/verify-mobile-ui.mjs
           npx cap sync android
           node scripts/verify-android-assets.mjs
       - name: Build optimized unsigned bundle

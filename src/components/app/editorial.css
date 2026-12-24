@@ -470,3 +470,117 @@ html.madeater-android .me-dock-wrap {
 html.madeater-android .madeater-native-shell { --me-dock-space:calc(5.5rem + var(--me-safe-bottom)); }
 html.madeater-android .me-auth-sheet { padding-bottom:max(2rem,var(--me-safe-bottom)); }
 html.madeater-android #app-community-feed { scroll-margin-top:calc(5rem + var(--me-safe-top)); }
+
+/* Mobile usability pass: the dock is a solid control surface, not a transparent
+   navigation element. The legacy global light nav rule uses !important. */
+.madeater-native-shell {
+  --me-header-height: 4rem;
+  --me-dock-height: 4.5rem;
+  --me-dock-space: calc(var(--me-dock-height) + var(--me-safe-bottom));
+}
+html.madeater-android .madeater-native-shell {
+  --me-dock-space: calc(var(--me-dock-height) + var(--me-safe-bottom));
+}
+.madeater-native-shell .me-dock-wrap,
+html.light .madeater-native-shell .me-dock-wrap {
+  background: var(--me-surface) !important;
+  pointer-events: auto;
+  padding-bottom: var(--me-safe-bottom);
+}
+.madeater-native-shell .me-dock {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  height: var(--me-dock-height);
+  padding: .3rem 0;
+  gap: .15rem;
+}
+.madeater-native-shell .me-dock-tab,
+.madeater-native-shell .me-create-trigger {
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .2rem;
+  padding: .15rem 0;
+  border-radius: .8rem;
+}
+.madeater-native-shell .me-create-trigger { width: 100%; height: 100%; }
+.madeater-native-shell .me-create-slot .me-create { width: 2.25rem; height: 2.25rem; }
+.madeater-native-shell .me-dock-label,
+.madeater-native-shell .me-create-label {
+  font-size: clamp(.625rem, 2.7vw, .72rem);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.madeater-native-shell .me-header-inner { height: var(--me-header-height); }
+.madeater-native-shell .me-feed-tabs { top: var(--me-header-height); }
+html.madeater-android .madeater-native-shell .me-feed-tabs {
+  top: calc(var(--me-header-height) + var(--me-safe-top));
+}
+.madeater-native-shell #app-community-feed { scroll-margin-top: calc(var(--me-header-height) + var(--me-safe-top) + .5rem); }
+.madeater-native-shell .me-page-padding { padding-bottom: calc(var(--me-dock-space) + 1rem); }
+@media (min-width:1024px) {
+  .madeater-native-shell .me-page-padding { padding-bottom: 3rem; }
+}
+@media (max-width:639px) {
+  .madeater-native-shell { --me-header-height: 3.5rem; }
+  .madeater-native-shell .me-app-hero .me-hero-inner { gap: .75rem; padding: .9rem; }
+  .me-app-hero .me-hero-copy h1 { font-size: clamp(1.65rem, 6.3vw, 2.25rem); }
+  .me-app-hero .me-hero-copy > p { margin: .5rem 0 .65rem; font-size: .83rem; line-height: 1.45; }
+  .me-app-hero .me-home-search { min-height: 2.75rem; padding: .55rem .65rem; margin-bottom: .65rem; font-size: .78rem; gap: .5rem; }
+  .me-app-hero .me-hero-actions { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .me-app-hero .me-hero-actions > * { min-width:0; min-height:2.75rem; padding:.55rem .35rem; font-size:.75rem; white-space:normal; line-height:1.25; }
+  .me-app-hero .me-hero-photo { aspect-ratio:3.2; }
+  .madeater-native-shell .me-discover-section { padding-top:.35rem; }
+  .madeater-native-shell .me-shortcut { min-height:5.8rem; gap:.45rem; padding:.65rem; }
+  .madeater-native-shell .me-shortcut-icon { width:2rem; height:2rem; border-radius:.65rem; }
+  .madeater-native-shell .me-shortcut-icon svg { width:19px; height:19px; }
+}
+@media (max-width:359px) {
+  .madeater-native-shell .me-header-inner { gap: .25rem; padding-inline:.4rem; }
+  .madeater-native-shell .me-header .me-wordmark .me-brand-name,
+  .madeater-native-shell .me-header .me-wordmark .me-brand-dot { font-size:1.05rem; }
+}
+
+/* Auth is a focused, scrollable sheet; the visual viewport follows the keyboard. */
+.me-auth-layer {
+  inset: var(--me-auth-top, 0px) 0 auto;
+  height: var(--me-auth-height, 100dvh);
+  padding-top: max(.5rem, var(--me-safe-top));
+  padding-inline: var(--me-safe-left) var(--me-safe-right);
+}
+.me-auth-layer .me-auth-backdrop,
+html.light .me-auth-layer .me-auth-backdrop { background: rgb(15 23 42 / 52%) !important; }
+.me-auth-layer .me-auth-sheet {
+  max-height: 100%;
+  overscroll-behavior: contain;
+  scroll-padding-block: 1rem;
+  outline: none;
+}
+.me-auth-layer .me-auth-sheet .me-auth-close { width:44px; height:44px; }
+.me-auth-sheet .me-auth-tabs,
+html.light .me-auth-sheet .me-auth-tabs { background:var(--me-raised) !important; border-color:var(--me-line) !important; }
+.me-auth-sheet .me-auth-tabs button { min-height:44px; color:var(--me-muted) !important; }
+.me-auth-sheet .me-auth-tabs button[aria-pressed=true] { background:var(--me-surface) !important; color:var(--me-accent) !important; box-shadow:none !important; }
+.me-auth-sheet input,
+html.light .me-auth-sheet input { background:var(--me-surface) !important; color:var(--me-text) !important; }
+.me-auth-sheet input::placeholder,
+html.light .me-auth-sheet input::placeholder { color:var(--me-muted) !important; opacity:1; }
+.me-auth-sheet button[class*="text-orange-400"] { color:var(--me-accent) !important; }
+.me-auth-sheet .me-auth-form label { color: var(--me-text) !important; }
+@media (max-width:639px) {
+  .me-auth-layer .me-auth-sheet,
+  html.madeater-android .me-auth-layer .me-auth-sheet { padding: .65rem 1.25rem max(1rem, calc(var(--me-safe-bottom) + .65rem)); border-radius:1.5rem 1.5rem 0 0; }
+  .me-auth-sheet .me-auth-topbar { margin-bottom:.55rem; }
+  .me-auth-sheet .me-auth-heading { margin-bottom:.75rem; }
+  .me-auth-sheet .me-auth-heading h2 { font-size:1.7rem; }
+  .me-auth-sheet .me-auth-heading p { font-size:.82rem; }
+  .me-auth-sheet .me-auth-tabs { margin-bottom:.9rem; padding:.2rem; }
+  .me-auth-sheet .me-auth-form { display:flex; flex-direction:column; gap:.75rem; }
+  .me-auth-sheet .me-auth-form > * { margin-block:0; }
+  .me-auth-sheet .me-auth-footer { margin-top:.85rem; padding-top:.75rem; }
+}

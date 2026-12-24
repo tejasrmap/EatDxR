@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
@@ -55,6 +55,10 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
   const [isCheckingVerification, setIsCheckingVerification] = useState(false);
   const [resetEmailSent, setResetEmailSent] = useState(false);
   const navigate = useNavigate();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
 
   // Handle countdown for resend verification email
   useEffect(() => {
@@ -78,13 +82,46 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
     }
   };
 
-  // Lock background scroll when modal is open
+  // Lock the document, not the body: changing body's overflow creates a new
+  // sticky containing block and shifts the header underneath the modal.
   useEffect(() => {
     if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflowY;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    root.style.overflowY = "hidden";
+    dialogRef.current?.focus({ preventScroll: true });
+    const viewport = window.visualViewport;
+    const updateViewport = () => {
+      const layer = viewportRef.current;
+      if (!layer || !viewport) return;
+      layer.style.setProperty("--me-auth-height", `${viewport.height}px`);
+      layer.style.setProperty("--me-auth-top", `${viewport.offsetTop}px`);
+    };
+    updateViewport();
+    viewport?.addEventListener("resize", updateViewport);
+    viewport?.addEventListener("scroll", updateViewport);
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { event.preventDefault(); closeRef.current(); }
+      if (event.key !== "Tab") return;
+      const elements = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), input:not([disabled]), a[href], select:not([disabled]), textarea:not([disabled])'
+      ) ?? []).filter(el => el.getClientRects().length > 0);
+      if (!elements.length) return;
+      const first = elements[0], last = elements[elements.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    };
+    document.addEventListener("keydown", handleKey);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      root.style.overflowY = previousOverflow;
+      viewport?.removeEventListener("resize", updateViewport);
+      viewport?.removeEventListener("scroll", updateViewport);
+      document.removeEventListener("keydown", handleKey);
+      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
     };
   }, [isOpen]);
 
@@ -294,14 +331,14 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
 
   return createPortal(
     <AnimatePresence>
-      <div className="fixed inset-0 z-[99999] flex items-end sm:items-center justify-center sm:p-4 pointer-events-auto">
+      <div ref={viewportRef} className="me-auth-layer fixed z-[99999] flex items-end sm:items-center justify-center sm:p-4 pointer-events-auto">
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-black/85 cursor-pointer"
+          className="absolute inset-0 me-auth-backdrop bg-black/85 cursor-pointer"
         />
 
         {/* Modal / Bottom Sheet Window */}
@@ -310,20 +347,21 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 50, scale: 0.98 }}
           transition={{ type: "spring", damping: 30, stiffness: 380 }}
+          ref={dialogRef} role="dialog" aria-modal="true" aria-label={authMode === "signup" ? "Create an account" : authMode === "forgot-password" ? "Reset password" : authMode === "verify-email" ? "Verify email" : "Sign in"} tabIndex={-1}
           className="me-auth-sheet relative w-full max-w-md bg-[#0f0f13] border-t sm:border border-white/15 rounded-t-[32px] sm:rounded-3xl px-6 pt-3 pb-8 sm:p-8 shadow-2xl z-10 text-white overflow-hidden max-h-[92dvh] overflow-y-auto scrollbar-hide pointer-events-auto"
         >
 
           {/* Drag handle for mobile sheet */}
-          <div className="w-12 h-1.5 rounded-full bg-white/20 mx-auto mt-1 mb-5 sm:hidden" />
+          <div className="me-auth-handle w-12 h-1 rounded-full bg-white/20 mx-auto mt-1 mb-3 sm:hidden" />
 
           {/* Top Bar with Badge & Close Button */}
-          <div className="flex items-center justify-between mb-4">
+          <div className="me-auth-topbar flex items-center justify-between mb-4">
             <span className="me-brand-name">madeater<span className="me-brand-dot">.</span></span>
 
             <button
               onClick={() => { triggerHaptic(); onClose(); }}
               aria-label="Close"
-              className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all active:scale-90 cursor-pointer"
+              className="me-auth-close w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all active:scale-90 cursor-pointer"
             >
               <X size={16} />
             </button>
@@ -446,13 +484,14 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
               ) : (
                 <form onSubmit={handleForgotPasswordSubmit} className="space-y-4 text-left">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-white/70 mb-1.5">
+                    <label htmlFor="me-reset-email" className="block text-xs font-semibold text-white/70 mb-1.5">
                       Email Address
                     </label>
                     <div className="relative flex items-center h-13 rounded-2xl bg-zinc-900/90 border border-white/10 hover:border-white/20 focus-within:border-orange-500 focus-within:ring-2 focus-within:ring-orange-500/20 transition-all overflow-hidden">
                       <Mail size={18} className="absolute left-4 text-white/40 pointer-events-none z-10" />
                       <input
                         type="email"
+                        id="me-reset-email"
                         name="email"
                         autoComplete="email"
                         autoCapitalize="none"
@@ -496,23 +535,24 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
           ) : (
             <>
               {/* Header Typography */}
-              <div className="mb-4">
+              <div className="me-auth-heading mb-4">
                 <h2 className="me-editorial text-3xl sm:text-4xl text-white">
-                  {authMode === "signin" ? "Welcome Back" : "Join the Critics"}
+                  {authMode === "signin" ? "Welcome back" : "Create your account"}
                 </h2>
                 <p className="text-xs text-white/50 mt-1 leading-relaxed">
                   {authMode === "signin" 
-                    ? "Sign in to access your gastronomic profile, reviews, and taste DNA." 
-                    : "Create your personal critic account to review dishes, curate lists, and verify your profile."}
+                    ? "Sign in to share reviews, save favorites and discover food." 
+                    : "Join the community to share reviews and save your favorite dishes."}
                 </p>
               </div>
 
               {/* Modern Segmented Tab Switcher */}
-              <div className="grid grid-cols-2 p-1.5 bg-zinc-900/90 rounded-2xl border border-white/10 mb-5">
+              <div className="me-auth-tabs grid grid-cols-2 p-1.5 bg-zinc-900/90 rounded-2xl border border-white/10 mb-5">
                 <button
                   type="button"
                   onClick={() => { triggerHaptic(); setAuthMode("signin"); setErrorMessage(null); }}
-                  className={`py-2.5 text-xs font-black uppercase tracking-wider rounded-xl transition-all cursor-pointer ${
+                  aria-pressed={authMode === "signin"}
+                  className={`py-2.5 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
                     authMode === "signin"
                       ? "bg-white text-black shadow-md"
                       : "text-white/50 hover:text-white"
@@ -523,7 +563,8 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
                 <button
                   type="button"
                   onClick={() => { triggerHaptic(); setAuthMode("signup"); setErrorMessage(null); }}
-                  className={`py-2.5 text-xs font-black uppercase tracking-wider rounded-xl transition-all cursor-pointer ${
+                  aria-pressed={authMode === "signup"}
+                  className={`py-2.5 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
                     authMode === "signup"
                       ? "bg-white text-black shadow-md"
                       : "text-white/50 hover:text-white"
@@ -542,16 +583,17 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
               )}
 
               {/* Auth Form with Generous Touch Targets */}
-              <form onSubmit={handleEmailAuth} className="space-y-4">
+              <form onSubmit={handleEmailAuth} className="me-auth-form space-y-4">
                 {authMode === "signup" && (
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-white/70 mb-1.5">
+                    <label htmlFor="me-auth-name" className="block text-xs font-semibold text-white/70 mb-1.5">
                       Full Name
                     </label>
                     <div className="relative flex items-center h-13 rounded-2xl bg-zinc-900/90 border border-white/10 hover:border-white/20 focus-within:border-orange-500 focus-within:ring-2 focus-within:ring-orange-500/20 transition-all overflow-hidden">
                       <User size={18} className="absolute left-4 text-white/40 pointer-events-none z-10" />
                       <input
                         type="text"
+                        id="me-auth-name"
                         name="name"
                         autoComplete="name"
                         spellCheck={false}
@@ -566,7 +608,7 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
                 )}
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-white/70 mb-1.5">
+                  <label htmlFor="me-auth-email" className="block text-xs font-semibold text-white/70 mb-1.5">
                     {authMode === "signin" ? "Email, Username, or Critic ID" : "Email Address"}
                   </label>
                   <div className="relative flex items-center h-13 rounded-2xl bg-zinc-900/90 border border-white/10 hover:border-white/20 focus-within:border-orange-500 focus-within:ring-2 focus-within:ring-orange-500/20 transition-all overflow-hidden">
@@ -577,12 +619,13 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
                     )}
                     <input
                       type={authMode === "signup" ? "email" : "text"}
+                      id="me-auth-email"
                       name="email"
                       autoComplete={authMode === "signup" ? "email" : "username"}
                       autoCapitalize="none"
                       spellCheck={false}
                       required
-                      placeholder={authMode === "signin" ? "e.g. teja_g or you@gmail.com" : "yourname@gmail.com"}
+                      placeholder={authMode === "signin" ? "Email, username or critic ID" : "yourname@gmail.com"}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="w-full h-full bg-zinc-900/90 rounded-2xl pl-12 pr-4 text-sm text-white placeholder:text-white/30 focus:outline-none font-medium z-0"
@@ -592,7 +635,7 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-white/70">
+                    <label htmlFor="me-auth-password" className="block text-xs font-semibold text-white/70">
                       Password
                     </label>
                     {authMode === "signin" && (
@@ -614,10 +657,11 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
                     <Lock size={18} className="absolute left-4 text-white/40 pointer-events-none z-10" />
                     <input
                       type={showPassword ? "text" : "password"}
+                      id="me-auth-password"
                       name="password"
                       autoComplete={authMode === "signup" ? "new-password" : "current-password"}
                       required
-                      placeholder="At least 6 characters"
+                      placeholder={authMode === "signup" ? "At least 6 characters" : "Enter your password"}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       className="w-full h-full bg-zinc-900/90 rounded-2xl pl-12 pr-12 text-sm text-white placeholder:text-white/30 focus:outline-none font-medium z-0"
@@ -680,7 +724,7 @@ export function AuthModal({ isOpen, onClose, redirectUrl, onRedirectDone }: Auth
               )}
 
               {/* Footer Prompt */}
-              <div className="mt-6 pt-4 border-t border-white/10 text-center">
+              <div className="me-auth-footer mt-6 pt-4 border-t border-white/10 text-center">
                 {authMode === "signin" ? (
                   <p className="text-xs text-white/50">
                     New to Madeater?{" "}
