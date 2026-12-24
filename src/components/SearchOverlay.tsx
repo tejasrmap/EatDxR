@@ -111,7 +111,7 @@ export const SearchOverlay: React.FC<SearchOverlayProps> = ({ isOpen, onClose })
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[400] flex items-start justify-center pt-[calc(env(safe-area-inset-top,0px)+12px)] sm:pt-20 px-2.5 sm:px-4">
+        <div className="fixed inset-0 z-[400] flex items-start justify-center pt-[calc(var(--me-safe-top)+12px)] sm:pt-20 px-2.5 sm:px-4">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

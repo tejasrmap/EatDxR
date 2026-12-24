@@ -445,7 +445,7 @@ export function LogMealModal({ isOpen, onClose, existingReview, initialRestauran
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="relative w-full h-full md:h-auto md:max-h-[90vh] md:max-w-lg bg-background border-none md:border border-border rounded-none md:rounded-[2rem] shadow-2xl flex flex-col overflow-hidden"
+            className="me-safe-full-panel relative w-full h-full md:h-auto md:max-h-[90vh] md:max-w-lg bg-background border-none md:border border-border rounded-none md:rounded-[2rem] shadow-2xl flex flex-col overflow-hidden"
           >
             {/* Elite Progress Micro-Bar */}
             {isUploading && (

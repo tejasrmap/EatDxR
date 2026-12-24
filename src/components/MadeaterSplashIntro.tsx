@@ -27,7 +27,7 @@ export function MadeaterSplashIntro({ onComplete, duration = 1100 }: MadeaterSpl
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           className="me-splash fixed inset-0 z-[99999] flex items-center justify-center select-none pointer-events-auto"
-          style={{ paddingTop: "env(safe-area-inset-top, 0px)", paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+          style={{ paddingTop: "var(--me-safe-top)", paddingBottom: "var(--me-safe-bottom)" }}
           role="status" aria-label="Loading Madeater"
         >
           <motion.div initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} className="font-display font-bold text-4xl sm:text-5xl tracking-tight uppercase">

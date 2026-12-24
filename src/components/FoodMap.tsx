@@ -491,7 +491,7 @@ export function FoodMap() {
         )}
 
         {/* Floating Bottom Card / Status Pill (Positioned right above bottom navigation dock) */}
-        <div className="absolute bottom-[calc(env(safe-area-inset-bottom,0px)+4.8rem)] inset-x-3 max-w-md mx-auto z-[1000] pointer-events-none">
+        <div className="absolute bottom-[calc(var(--me-safe-bottom)+4.8rem)] inset-x-3 max-w-md mx-auto z-[1000] pointer-events-none">
           {activeSpot ? (
             <div className="pointer-events-auto bg-zinc-950/95 backdrop-blur-2xl border border-white/15 rounded-2xl sm:rounded-3xl p-3 sm:p-3.5 shadow-[0_16px_40px_rgba(0,0,0,0.9)] animate-in fade-in slide-in-from-bottom-3 duration-200">
               {/* Top Row: Thumbnail + Info + Close (X) Button */}

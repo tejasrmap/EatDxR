@@ -213,7 +213,7 @@ export const StoryViewerModal: React.FC<StoryViewerModalProps> = ({
     <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/95 select-none backdrop-blur-md">
       {/* 9:16 Mobile Phone Canvas */}
       <div 
-        className="relative w-full h-full md:max-w-md md:h-[90vh] md:rounded-3xl bg-black overflow-hidden shadow-2xl flex flex-col justify-between border-0 md:border md:border-white/10 animate-in zoom-in-95 duration-150"
+        className="me-safe-full-panel me-safe-media-panel relative w-full h-full md:max-w-md md:h-[90vh] md:rounded-3xl bg-black overflow-hidden shadow-2xl flex flex-col justify-between border-0 md:border md:border-white/10 animate-in zoom-in-95 duration-150"
         onMouseDown={() => setIsPaused(true)}
         onMouseUp={() => setIsPaused(false)}
         onTouchStart={() => setIsPaused(true)}
