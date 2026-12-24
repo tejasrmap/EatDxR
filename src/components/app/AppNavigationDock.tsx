@@ -76,7 +76,7 @@ export function AppNavigationDock() {
               }`}
             >
               <Home size={22} className={isFeedActive ? 'stroke-[2.2]' : 'stroke-[1.65]'} />
-              <span className="me-dock-label">Feed</span>
+              <span className="me-dock-label">Home</span>
               {isFeedActive && (
                 <motion.div 
                   layoutId="dockActiveDot"
@@ -107,7 +107,7 @@ export function AppNavigationDock() {
             </Link>
 
             {/* 3. CENTER CREATE BUTTON (+) */}
-            <div className="relative px-1 shrink-0">
+            <div className="me-create-slot relative flex flex-col items-center justify-center px-1 shrink-0">
               <motion.button
                 whileTap={{ scale: 0.88 }}
                 onClick={() => {
@@ -123,6 +123,7 @@ export function AppNavigationDock() {
               >
                 <Plus size={25} className={`transition-transform duration-300 stroke-[1.8] ${showActionMenu ? 'rotate-45' : ''}`} />
               </motion.button>
+              <span className="me-create-label" aria-hidden="true">Create</span>
             </div>
 
             {/* 4. Food Radar (Live Map) - Slot #4 */}
@@ -134,7 +135,7 @@ export function AppNavigationDock() {
               }`}
             >
               <Compass size={22} className={isExploreActive ? 'stroke-[2.2]' : 'stroke-[1.65]'} />
-              <span className="me-dock-label">Explore</span>
+              <span className="me-dock-label">Discover</span>
               {isExploreActive && (
                 <motion.div 
                   layoutId="dockActiveDot"

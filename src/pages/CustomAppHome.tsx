@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../App";
 import { Review, Restaurant, User } from "../types";
+import { Hero } from "../components/Hero";
 import { DiscoverShortcuts } from "../components/DiscoverShortcuts";
 import { ReviewCard } from "../components/ReviewCard";
 import { AppStoriesBar } from "../components/app/AppStoriesBar";
@@ -161,22 +162,14 @@ export function CustomAppHome() {
         {/* ========================================================================= */}
         <section className="me-feed w-full max-w-[680px] mx-auto min-w-0 space-y-3">
 
-          <div className="me-home-welcome">
-            <div className="me-welcome-heading">
-              <h1 className="me-editorial">Good food.<br />Great discoveries.</h1>
-              <p>Find dishes, share meals and discover your next favorite.</p>
-            </div>
-            <button type="button" className="me-home-search" onClick={() => setIsSearchOpen(true)}>
-              <Search size={21} aria-hidden="true" /><span>Search dishes, restaurants or critics</span>
-            </button>
-          </div>
+          <Hero app onOpenSearch={() => setIsSearchOpen(true)} />
           <DiscoverShortcuts app />
           <div className="me-section-heading mt-5"><h2>Food stories</h2></div>
           {/* Stories Tray */}
           <AppStoriesBar onLogClick={() => setIsCravingModalOpen(true)} cravings={reviews} />
 
           {/* Fluid Spring Feed Tabs */}
-          <div className="me-feed-tabs sticky top-16 z-30 py-2">
+          <div id="app-community-feed" className="me-feed-tabs sticky top-16 z-30 py-2">
             <div className="me-section-heading mb-2"><h2>Community feed</h2></div>
             <div className="me-segment flex items-center gap-1 w-full">
               {FEED_TABS.map((tab) => {

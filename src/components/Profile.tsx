@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "motion/react";
 
 import { Review, User, Restaurant } from "../types";
 import { useAuth } from "../App";
-import { Star, Loader2, MapPin, Calendar, Edit2, Grid, List as ListIcon, Clock, MessageSquare, Heart, Settings, Plus, Edit3, Share2, UtensilsCrossed, Sparkles, ListOrdered, ShieldCheck, Award, Layers, Camera, CheckCircle2, Lock, Menu, TrendingUp, ChevronRight, ChevronLeft, Flame, Play, Film, Video } from "lucide-react";
+import { Star, Loader2, MapPin, Calendar, Edit2, Grid, List as ListIcon, Clock, MessageSquare, Heart, Settings, Plus, Edit3, Share2, UtensilsCrossed, Sparkles, ListOrdered, ShieldCheck, Award, Layers, Camera, CheckCircle2, Lock, Menu, TrendingUp, ChevronRight, ChevronLeft, Flame, Play, Film, Video, Sun, Moon } from "lucide-react";
 import { toast } from "sonner";
 import { FollowListModal } from "./FollowListModal";
 import { EditProfileModal } from "./EditProfileModal";
@@ -17,6 +17,7 @@ import { TasteDNAView } from "./TasteDNAView";
 import { useAppUrl } from "../hooks/useAppUrl";
 import { triggerHaptic, isNative } from "../services/nativeService";
 import { uploadMedia, upsertProfile, getProfile, getFollowers, getUserReviews, getUserCravings, toggleFollow as toggleFollowUser, getRestaurantById } from "../services/supabaseService";
+import { useTheme } from "./ThemeProvider";
 import { getShareUrl } from "../utils/shareUrl";
 
 export const Profile: React.FC = () => {
@@ -25,6 +26,7 @@ export const Profile: React.FC = () => {
   const location = useLocation();
   const { user: currentUser, dishdUser } = useAuth();
   const { getAppUrl } = useAppUrl();
+  const { theme, setTheme } = useTheme();
   const [user, setUser] = useState<User | null>(null);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [cravings, setCravings] = useState<Review[]>([]);
@@ -112,12 +114,12 @@ export const Profile: React.FC = () => {
 
   const shareProfile = async () => {
     triggerHaptic();
-    const profilePath = identifier 
-      ? `/app/profile/${identifier}` 
-      : user?.username 
-      ? `/app/profile/${user.username}` 
-      : user?.uid 
-      ? `/app/profile/${user.uid}` 
+    const profilePath = identifier
+      ? `/app/profile/${identifier}`
+      : user?.username
+      ? `/app/profile/${user.username}`
+      : user?.uid
+      ? `/app/profile/${user.uid}`
       : window.location.pathname;
     const url = getShareUrl(profilePath);
 
@@ -284,7 +286,7 @@ export const Profile: React.FC = () => {
     return (
       <div className="me-profile max-w-2xl mx-auto px-1 sm:px-6 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)] sm:pt-4 pb-28 elite-motion-safe">
         {/* Instagram Single Profile Top Bar: Back (if deep/other user) + Username + Actions */}
-        <div className="flex items-center justify-between py-2 mb-3 border-b border-white/[0.06]">
+        <div className="me-profile-toolbar flex items-center justify-between py-2 mb-3">
           <div className="flex items-center gap-2 min-w-0">
             {showBackButton && (
               <button
@@ -307,10 +309,17 @@ export const Profile: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
+          {isOwnProfile && (
+            <button type="button" className="me-profile-icon" title="Switch appearance"
+              aria-label="Switch between light and dark theme"
+              onClick={() => setTheme(document.documentElement.classList.contains("dark") ? "light" : "dark")}>
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+          )}
           {/* Share Profile button */}
           <button
             onClick={shareProfile}
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/80 hover:text-white active:scale-95 transition-all cursor-pointer"
+            className="me-profile-icon"
             title="Share Profile"
           >
             <Share2 size={15} />
@@ -323,7 +332,7 @@ export const Profile: React.FC = () => {
                 triggerHaptic();
                 setIsSettingsOpen(true);
               }}
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white active:scale-90 transition-all cursor-pointer shadow-sm"
+              className="me-profile-icon"
               title="Settings and activity"
               aria-label="Settings and activity"
             >
@@ -333,16 +342,16 @@ export const Profile: React.FC = () => {
         </div>
       </div>
 
-      {/* 1. Instagram Profile Header Row (Avatar + 4 Balanced Stats) */}
-      <div className="me-profile-stats flex items-center gap-4 sm:gap-6 mb-4">
+      <section className="me-profile-overview" aria-label="Profile overview">
+        <div className="me-profile-identity-row">
         {/* Left: Avatar with Instagram gradient ring */}
         <div className="relative shrink-0 select-none">
-          <div className="p-[2.5px] bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 rounded-full shadow-lg">
-            <div className="p-0.5 bg-black rounded-full">
+          <div className="me-profile-avatar-frame">
+            <div className="p-0.5 rounded-full">
               <img
                 src={user.photoURL || `https://ui-avatars.com/api/?name=${user.displayName}&background=random`}
                 alt={user.displayName}
-                className="w-20 h-20 sm:w-22 sm:h-22 rounded-full object-cover cursor-pointer hover:opacity-90 transition-opacity"
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover cursor-pointer hover:opacity-90 transition-opacity"
                 referrerPolicy="no-referrer"
                 loading="lazy"
                 onClick={() => currentUser?.uid === user.uid && profileFileInputRef.current?.click()}
@@ -359,7 +368,7 @@ export const Profile: React.FC = () => {
           {currentUser?.uid === user.uid && (
             <button
               onClick={() => profileFileInputRef.current?.click()}
-              className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-orange-500 text-black border-2 border-black flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer"
+              className="me-primary absolute bottom-0 right-0 w-7 h-7 rounded-full border-2 border-white flex items-center justify-center shadow-md active:scale-90 transition-transform cursor-pointer"
               title="Change avatar"
             >
               <Plus size={13} strokeWidth={3} />
@@ -372,62 +381,11 @@ export const Profile: React.FC = () => {
           )}
         </div>
 
-        {/* Right: Instagram 4-Column Balanced Stats (Uniform Heights, No Wrapping) */}
-        <div className="flex-1 min-w-0 grid grid-cols-4 gap-1 text-center py-1 select-none">
-          <div 
-            onClick={() => { triggerHaptic(); setActiveTab("profile"); }} 
-            className="cursor-pointer active:scale-95 transition-transform"
-          >
-            <span className="text-base sm:text-lg font-black text-white tracking-tight block leading-tight">
-              {allPosts.length}
-            </span>
-            <span className="text-[10px] sm:text-xs text-zinc-400 font-semibold tracking-tight block mt-0.5 whitespace-nowrap">
-              Posts
-            </span>
-          </div>
-
-          <div 
-            onClick={() => { triggerHaptic(); setFollowModalType("followers"); }} 
-            className="cursor-pointer active:scale-95 transition-transform group/stat"
-          >
-            <span className="text-base sm:text-lg font-black text-white group-hover/stat:text-orange-400 tracking-tight block leading-tight transition-colors">
-              {followerCount}
-            </span>
-            <span className="text-[10px] sm:text-xs text-zinc-400 font-semibold tracking-tight block mt-0.5 whitespace-nowrap">
-              Followers
-            </span>
-          </div>
-
-          <div 
-            onClick={() => { triggerHaptic(); setFollowModalType("following"); }} 
-            className="cursor-pointer active:scale-95 transition-transform group/stat"
-          >
-            <span className="text-base sm:text-lg font-black text-white group-hover/stat:text-orange-400 tracking-tight block leading-tight transition-colors">
-              {user.stats?.followingList?.length || user.stats?.following || 0}
-            </span>
-            <span className="text-[10px] sm:text-xs text-zinc-400 font-semibold tracking-tight block mt-0.5 whitespace-nowrap">
-              Following
-            </span>
-          </div>
-
-          <div className="active:scale-95 transition-transform">
-            <span className="text-base sm:text-lg font-black text-orange-400 tracking-tight block leading-tight">
-              {reviews.length > 0 
-                ? (reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length).toFixed(1) 
-                : "0.0"}
-            </span>
-            <span className="text-[10px] sm:text-xs text-zinc-400 font-semibold tracking-tight block mt-0.5 whitespace-nowrap">
-              Rating
-            </span>
-          </div>
-        </div>
-      </div>
-
       {/* 2. Identity & Bio Section */}
-      <div className="space-y-1.5 mb-3 text-left">
+      <div className="me-profile-identity min-w-0 space-y-2 text-left">
         {/* Full Name & Verification */}
         <div className="flex items-center gap-1.5 flex-wrap">
-          <h1 className="me-editorial text-2xl text-white tracking-tight">
+          <h1 className="me-editorial text-xl sm:text-2xl tracking-tight">
             {user.displayName}
           </h1>
           {currentUser?.uid === user.uid && currentUser.emailVerified ? (
@@ -444,20 +402,20 @@ export const Profile: React.FC = () => {
         </div>
 
         {/* Critic Credibility Badge */}
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-[10px] font-black uppercase tracking-wider text-orange-400">
-          <Award size={11} className="text-orange-400" />
+        <div className="me-profile-credibility inline-flex items-center flex-wrap gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold">
+          <Award size={11} />
           <span>{user.criticLevel || "Food Critic"}</span>
-          <span className="text-white/40">•</span>
-          <span className="text-white/90">{user.credibilityScore || 94}/100 Credibility</span>
+          <span>•</span>
+          <span>{user.credibilityScore ?? "—"}/100 Credibility</span>
         </div>
 
         {/* Bio */}
         {user.bio ? (
-          <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed whitespace-pre-line pt-0.5">
+          <p className="me-muted text-sm font-normal leading-relaxed whitespace-pre-line pt-0.5">
             {user.bio}
           </p>
         ) : (
-          <p className="text-xs text-zinc-500 font-normal italic pt-0.5">
+          <p className="me-muted text-xs font-normal pt-0.5">
             Culinary critic & taste explorer documenting noteworthy dishes 🍷
           </p>
         )}
@@ -480,13 +438,63 @@ export const Profile: React.FC = () => {
         </div>
       </div>
 
+        </div>
+        {/* Right: Instagram 4-Column Balanced Stats (Uniform Heights, No Wrapping) */}
+        <div className="me-profile-stats-grid grid grid-cols-4 gap-2 text-center select-none">
+          <div
+            onClick={() => { triggerHaptic(); setActiveTab("profile"); }}
+            role="button" tabIndex={0} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActiveTab("profile"); } }} className="me-profile-stat me-tone-peach cursor-pointer active:scale-95 transition-transform"
+          >
+            <span className="text-base sm:text-lg font-black text-white tracking-tight block leading-tight">
+              {allPosts.length}
+            </span>
+            <span className="text-[10px] sm:text-xs text-zinc-400 font-semibold tracking-tight block mt-0.5 whitespace-nowrap">
+              Posts
+            </span>
+          </div>
+
+          <div
+            onClick={() => { triggerHaptic(); setFollowModalType("followers"); }}
+            role="button" tabIndex={0} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFollowModalType("followers"); } }} className="me-profile-stat me-tone-mint cursor-pointer active:scale-95 transition-transform group/stat"
+          >
+            <span className="text-base sm:text-lg font-black text-white group-hover/stat:text-orange-400 tracking-tight block leading-tight transition-colors">
+              {followerCount}
+            </span>
+            <span className="text-[10px] sm:text-xs text-zinc-400 font-semibold tracking-tight block mt-0.5 whitespace-nowrap">
+              Followers
+            </span>
+          </div>
+
+          <div
+            onClick={() => { triggerHaptic(); setFollowModalType("following"); }}
+            role="button" tabIndex={0} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFollowModalType("following"); } }} className="me-profile-stat me-tone-lilac cursor-pointer active:scale-95 transition-transform group/stat"
+          >
+            <span className="text-base sm:text-lg font-black text-white group-hover/stat:text-orange-400 tracking-tight block leading-tight transition-colors">
+              {user.stats?.followingList?.length || user.stats?.following || 0}
+            </span>
+            <span className="text-[10px] sm:text-xs text-zinc-400 font-semibold tracking-tight block mt-0.5 whitespace-nowrap">
+              Following
+            </span>
+          </div>
+
+          <div className="me-profile-stat me-tone-gold">
+            <span className="text-base sm:text-lg font-black text-orange-400 tracking-tight block leading-tight">
+              {reviews.length > 0
+                ? (reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length).toFixed(1)
+                : "0.0"}
+            </span>
+            <span className="text-[10px] sm:text-xs text-zinc-400 font-semibold tracking-tight block mt-0.5 whitespace-nowrap">
+              Rating
+            </span>
+          </div>
+        </div>
       {/* 3. Instagram Action Buttons Row (Balanced Heights & Consistent Styling) */}
-      <div className="me-profile-actions flex flex-wrap items-center gap-2 mb-4">
+      <div className="me-profile-actions grid gap-2">
         {currentUser?.uid === user.uid ? (
           <>
             <button
               onClick={() => { triggerHaptic(); setIsEditModalOpen(true); }}
-              className="flex-1 min-h-11 px-3 bg-zinc-900 hover:bg-zinc-800 active:scale-[0.98] border border-white/10 rounded-xl text-xs font-bold text-white text-center transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+              className="me-secondary min-h-11 px-2 rounded-xl text-xs font-semibold text-center flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Edit3 size={13} />
               <span>Edit profile</span>
@@ -494,7 +502,7 @@ export const Profile: React.FC = () => {
 
             <button
               onClick={shareProfile}
-              className="flex-1 min-h-11 px-3 bg-zinc-900 hover:bg-zinc-800 active:scale-[0.98] border border-white/10 rounded-xl text-xs font-bold text-white text-center transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+              className="me-secondary min-h-11 px-2 rounded-xl text-xs font-semibold text-center flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Share2 size={13} />
               <span>Share profile</span>
@@ -503,7 +511,7 @@ export const Profile: React.FC = () => {
             <Link
               to={getAppUrl('/wrapped')}
               onClick={() => triggerHaptic()}
-              className="min-h-11 px-3.5 bg-gradient-to-r from-orange-500/15 to-amber-500/15 hover:from-orange-500/25 hover:to-amber-500/25 border border-orange-500/30 rounded-xl text-xs font-bold text-orange-400 flex items-center justify-center gap-1.5 shrink-0 transition-all active:scale-[0.98] shadow-sm"
+              className="me-profile-wrapped min-h-11 px-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5"
             >
               <Sparkles size={13} />
               <span>Wrapped</span>
@@ -517,7 +525,7 @@ export const Profile: React.FC = () => {
               className={`flex-1 min-h-11 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 active:scale-[0.98] cursor-pointer shadow-sm ${
                 isFollowing
                   ? "bg-zinc-900 text-white border border-white/10 hover:bg-zinc-800"
-                  : "bg-gradient-to-r from-orange-500 to-amber-400 hover:brightness-110 text-black font-black shadow-md"
+                  : "me-primary"
               }`}
             >
               {isFollowing ? "Following" : "Follow"}
@@ -546,6 +554,8 @@ export const Profile: React.FC = () => {
         )}
       </div>
 
+      </section>
+
       {/* Instagram Professional Dashboard Card */}
       {currentUser?.uid === user.uid && (
         <div
@@ -553,7 +563,7 @@ export const Profile: React.FC = () => {
             triggerHaptic();
             setIsInsightsOpen(true);
           }}
-          className="mb-3.5 p-3 rounded-xl bg-[#18181b] hover:bg-[#202024] border border-white/[0.08] cursor-pointer transition-all active:scale-[0.99] flex items-center justify-between group shadow-sm"
+          className="me-profile-insights mb-4 p-4 rounded-2xl cursor-pointer flex items-center justify-between group"
         >
           <div className="space-y-0.5">
             <div className="flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-orange-400 transition-colors">
@@ -561,7 +571,7 @@ export const Profile: React.FC = () => {
               <span>Professional Dashboard</span>
             </div>
             <p className="text-[11px] text-zinc-400">
-              <strong className="text-white">1,482</strong> critic impressions in the last 30 days
+              Review your activity and insights
             </p>
           </div>
           <div className="flex items-center gap-1 text-xs text-orange-400 font-semibold">
@@ -586,8 +596,8 @@ export const Profile: React.FC = () => {
                 key={tab.id}
                 onClick={() => { triggerHaptic(); setActiveTab(tab.id as any); }}
                 className={`py-2 px-1 sm:px-2 rounded-xl flex items-center justify-center gap-1.5 relative transition-all cursor-pointer ${
-                  isActive 
-                    ? "text-white font-bold" 
+                  isActive
+                    ? "text-white font-bold"
                     : "text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.03] font-medium"
                 }`}
                 title={tab.label} aria-pressed={isActive}
@@ -621,7 +631,7 @@ export const Profile: React.FC = () => {
           >
             {/* Instagram Sub-Filter Pills */}
             {allPosts.length > 0 && (
-              <div className="flex items-center justify-center gap-1.5 overflow-x-auto scrollbar-hide py-1">
+              <div className="me-profile-filter flex items-center justify-start gap-2 overflow-x-auto scrollbar-hide py-1">
                 {[
                   { id: "all", label: `All (${allPosts.length})`, icon: Grid },
                   { id: "reviews", label: `Logs (${reviews.length})`, icon: UtensilsCrossed },
@@ -632,8 +642,9 @@ export const Profile: React.FC = () => {
                   return (
                     <button
                       key={filter.id}
+                      aria-pressed={isSelected}
                       onClick={() => { triggerHaptic(); setMediaSubFilter(filter.id as any); }}
-                      className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                      className={`me-filter-chip flex-none px-3 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                         isSelected
                           ? "bg-orange-500 text-black shadow-md font-black"
                           : "bg-white/5 hover:bg-white/10 text-zinc-400 border border-white/10"
@@ -648,7 +659,7 @@ export const Profile: React.FC = () => {
             )}
 
             {displayedPosts.length > 0 ? (
-              <div className="grid grid-cols-3 gap-0.5 sm:gap-1">
+              <div className="me-profile-gallery grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {displayedPosts.map((post, i) => {
                   const allImages = post.dishes?.filter(d => d.image).map(d => d.image) || [];
                   const firstImage = allImages[0];
@@ -662,7 +673,7 @@ export const Profile: React.FC = () => {
                       animate={{ opacity: 1 }}
                       transition={{ delay: Math.min(i * 0.02, 0.2) }}
                       onClick={() => { triggerHaptic(); setSelectedReview(post); }}
-                      className="aspect-square bg-zinc-900 relative group overflow-hidden cursor-pointer active:scale-[0.98] transition-transform select-none rounded-none sm:rounded-md"
+                      className="me-profile-post aspect-square relative group overflow-hidden cursor-pointer active:scale-[0.98] transition-transform select-none rounded-xl"
                     >
                       {firstImage ? (
                         <img
@@ -674,7 +685,7 @@ export const Profile: React.FC = () => {
                         />
                       ) : hasVideo ? (
                         <div className="w-full h-full relative bg-zinc-950 flex flex-col items-center justify-center p-2 text-center overflow-hidden">
-                          <video src={post.videoUrl} className="w-full h-full object-cover opacity-60 pointer-events-none" />
+                          <video src={post.videoUrl} preload="metadata" muted playsInline className="w-full h-full object-cover opacity-60 pointer-events-none" />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 flex flex-col items-center justify-center p-2">
                             <Film size={22} className="text-orange-400 mb-1 drop-shadow-md" />
                             <span className="text-[10px] font-bold text-white line-clamp-1 px-1">
@@ -850,7 +861,7 @@ export const Profile: React.FC = () => {
               <h3 className="font-bold uppercase tracking-wider text-xs text-zinc-400">Curated Food Collections</h3>
               <Link to={getAppUrl("/lists")} onClick={() => triggerHaptic()} className="text-xs text-orange-400 hover:text-orange-300 font-bold uppercase tracking-wider">Explore Community Lists →</Link>
             </div>
-            
+
             <div className="p-8 text-center rounded-2xl bg-zinc-900/40 border border-white/5 space-y-2">
               <p className="text-xs text-zinc-400">No curated collections created yet.</p>
               <Link to={getAppUrl("/lists")} onClick={() => triggerHaptic()} className="text-xs text-orange-400 hover:text-orange-300 font-bold inline-block">
@@ -878,16 +889,16 @@ export const Profile: React.FC = () => {
         user={user}
       />
 
-      <DiaryEntryModal 
+      <DiaryEntryModal
         isOpen={selectedReview !== null}
         onClose={() => setSelectedReview(null)}
         review={selectedReview}
       />
 
-      <SettingsOverlay 
-        isOpen={isSettingsOpen} 
-        onClose={() => setIsSettingsOpen(false)} 
-        onEditProfile={() => setIsEditModalOpen(true)} 
+      <SettingsOverlay
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
+        onEditProfile={() => setIsEditModalOpen(true)}
       />
 
       <CriticInsightsModal

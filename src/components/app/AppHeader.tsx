@@ -88,7 +88,7 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
                 <Link 
                   to="/app" 
                   onClick={() => triggerHaptic()} 
-                  className="me-wordmark flex items-baseline tracking-tighter shrink-0" aria-label="Madeater home"
+                  className="me-wordmark logo-text flex items-baseline tracking-tighter shrink-0" aria-label="Madeater home"
                 >
                   <span className="me-brand-name">madeater</span><span className="me-brand-dot">.</span>
                 </Link>
