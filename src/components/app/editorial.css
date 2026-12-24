@@ -337,3 +337,89 @@ html.light .madeater-app .me-review, html.light .madeater-app .me-discovery-card
   .me-web-nav .me-brand-name, .me-web-nav .me-brand-dot { font-size:1.25rem; }
   .me-web-nav .me-icon-button { width:2.25rem; }
 }
+
+/* Website-to-app parity: the web hero is rendered by the same React component. */
+.madeater-native-shell .me-app-hero { padding: .7rem 0 0; max-width: none; }
+.me-app-hero .me-hero-inner { padding:1.2rem; gap:1rem; border-radius:1.25rem; }
+.me-app-hero .me-hero-copy h1 { font-size:clamp(1.9rem,6.4vw,3.2rem); line-height:1.05; }
+.me-app-hero .me-hero-copy > p { font-size:.875rem; margin:.65rem 0 .85rem; line-height:1.55; }
+.me-app-hero .me-home-search { margin:0 0 .85rem; background:var(--me-surface); border-color:var(--me-line); }
+.me-app-hero .me-hero-actions { gap:.5rem; }
+.me-app-hero .me-hero-actions > * { min-height:2.75rem; padding:.65rem .85rem; font-size:.78rem; }
+.me-app-hero .me-hero-photo { aspect-ratio:1.5; }
+@media(max-width:639px) {
+ .me-app-hero .me-hero-inner { grid-template-columns:1fr; padding:1rem; }
+ .me-app-hero .me-hero-photo { aspect-ratio:2.5; }
+ .me-app-hero .me-hero-copy h1 { letter-spacing:-.045em; }
+ .me-app-hero .me-hero-actions > * { flex:1; white-space:nowrap; justify-content:center; text-align:center; }
+}
+#app-community-feed { scroll-margin-top:5rem; }
+.madeater-native-shell .me-dock-wrap { border-top:1px solid var(--me-line); background:var(--me-surface); box-shadow:0 -4px 20px #2623200a; }
+.madeater-native-shell .me-dock { padding:.45rem .05rem .45rem; gap:.2rem; }
+.madeater-native-shell .me-dock-tab { min-height:3.1rem; }
+.me-create-slot { min-height:3.15rem; gap:.2rem; }
+.me-create-slot .me-create { width:2rem; height:2rem; border-radius:.65rem; box-shadow:none; }
+.me-create-slot .me-create svg { width:1.35rem; height:1.35rem; }
+.me-create-label { color:var(--me-accent); font-size:.66rem; line-height:1.2; font-weight:650; }
+.madeater-native-shell .me-active-dot { display:none; }
+.madeater-native-shell .me-tab-active { background:var(--me-peach); color:var(--me-peach-ink); }
+.me-header .me-wordmark .me-brand-name { text-transform:uppercase; font-family:var(--font-display); letter-spacing:-.045em; font-weight:750; font-size:1.45rem; }
+.me-header .me-wordmark .me-brand-dot { font-size:1.45rem; }
+.madeater-native-shell .me-stories { background:var(--me-surface); border:1px solid var(--me-line); border-radius:1rem; padding:.45rem .6rem; }
+.madeater-native-shell .me-segment button[aria-pressed=true] { background:var(--me-peach); color:var(--me-peach-ink); }
+.madeater-native-shell .me-segment .me-selected { background:transparent; }
+.madeater-native-shell .me-review { border-radius:1rem; padding:1rem; }
+.madeater-native-shell .me-review .me-review-rating { background:var(--me-gold) !important; color:var(--me-gold-ink) !important; border-radius:.6rem; padding:.35rem .55rem; font-weight:700; }
+.madeater-native-shell .me-review-rating svg { color:var(--me-gold-ink); }
+.madeater-native-shell .me-review .me-story-action { background:var(--me-lilac) !important; color:var(--me-lilac-ink) !important; border-radius:.65rem; padding:.5rem .65rem; }
+.madeater-native-shell .me-review-actions { padding-top:.5rem; border-top:1px solid var(--me-line); }
+
+/* Shared profile uses the same warm surfaces, action buttons and pastel tiles as discovery. */
+.me-profile-toolbar { border-bottom:1px solid var(--me-line); gap:.4rem; }
+.me-profile-toolbar h2 { color:var(--me-text); font-weight:650; font-size:1rem; }
+.me-profile-icon { display:inline-flex; align-items:center; justify-content:center; flex:none; width:2.5rem; height:2.5rem; border:1px solid var(--me-line); border-radius:.8rem; background:var(--me-surface); color:var(--me-text); cursor:pointer; }
+.me-profile-overview { background:var(--me-surface); border:1px solid var(--me-line); border-radius:1.4rem; padding:1rem; margin-bottom:1rem; }
+.me-profile-identity-row { display:flex; align-items:flex-start; gap:.95rem; }
+.me-profile-avatar-frame { border:2px solid var(--me-accent); background:var(--me-peach); padding:2px; border-radius:50%; }
+.me-profile-identity { flex:1; }
+.me-profile-identity h1 { color:var(--me-text); word-break:break-word; font-weight:700; }
+.me-profile-credibility { background:var(--me-peach); color:var(--me-peach-ink); line-height:1.4; }
+.me-profile-identity [title="Email Verified"] { background:var(--me-mint); color:var(--me-mint-ink); border-color:transparent; }
+.me-profile-identity [title="Email Verified"] svg { color:var(--me-mint-ink); }
+.me-profile-stat { min-width:0; padding:.85rem .25rem; background:var(--tile-bg); color:var(--tile-ink); border-radius:.85rem; }
+.me-profile-stat span { color:var(--tile-ink) !important; white-space:normal; overflow-wrap:break-word; }
+.me-profile-stat span:first-child { font-weight:750; font-size:1.2rem; }
+.me-profile-stat span:last-child { font-weight:550; font-size:.68rem; margin-top:.2rem; }
+.me-profile-stats-grid { margin:1rem 0; }
+.me-profile-actions { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.me-profile-actions > * { min-width:0; overflow-wrap:normal; box-shadow:none !important; }
+.me-profile-actions svg { flex-shrink:0; }
+.me-profile-wrapped { color:var(--me-lilac-ink); background:var(--me-lilac); border:1px solid transparent; }
+.me-profile .me-profile-insights { background:var(--me-mint); color:var(--me-mint-ink); border:1px solid transparent; }
+.me-profile .me-profile-insights :is(div,p,span,svg) { color:var(--me-mint-ink) !important; }
+.me-profile .me-profile-insights p { font-size:.78rem; line-height:1.4; margin-top:.25rem; }
+.me-profile-tabs { border:0; margin-inline:0; padding-inline:0; }
+.me-profile-segment { background:var(--me-surface); border:1px solid var(--me-line); padding:.3rem; border-radius:1rem; }
+.me-profile-segment button { color:var(--me-muted); min-width:0; }
+.me-profile-segment button[aria-pressed=true] { background:var(--me-peach); color:var(--me-peach-ink) !important; }
+.me-profile-segment button[aria-pressed=true] svg { color:var(--me-peach-ink); }
+.me-profile-segment .me-profile-indicator { display:none; }
+.me-profile-post { background:var(--me-raised); border:1px solid var(--me-line); }
+.me-profile-filter { scroll-padding-inline:.1rem; }
+.me-splash { background:#1b1d20; color:#f9f6f2; }
+.me-splash .me-splash-name { color:inherit; }
+.me-splash .me-splash-dot { color:#ff996e; }
+html.light .me-splash { background:#fffaf4; color:#242525; }
+html.light .me-splash .me-splash-dot { color:#b53b16; }
+@media(max-width:350px) {
+ .me-profile-overview { padding:.75rem; }
+ .me-profile-identity-row { gap:.5rem; }
+ .me-profile-stat span:last-child { font-size:.61rem; }
+ .me-profile-stats-grid { gap:.35rem; }
+ .me-profile-actions { gap:.35rem; }
+ .me-profile-actions > * { font-size:.68rem; }
+ .me-profile-actions svg { display:none; }
+ .me-profile-icon { width:2.25rem; height:2.25rem; }
+ .me-app-hero .me-hero-actions > * { font-size:.7rem; padding:.55rem .55rem; }
+ .me-header .me-wordmark .me-brand-name, .me-header .me-wordmark .me-brand-dot { font-size:1.2rem; }
+}

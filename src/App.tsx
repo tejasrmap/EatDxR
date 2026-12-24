@@ -417,7 +417,7 @@ function MyProfileRoute() {
 export function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider defaultTheme="light" storageKey="eatdxr-theme">
+      <ThemeProvider defaultTheme="light" storageKey={isNative ? "madeater-website-theme-v1" : "eatdxr-theme"}>
         <Router>
           <AuthProvider>
             <MadeaterSplashIntro />
