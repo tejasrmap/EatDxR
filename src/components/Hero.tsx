@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Search, MapPin, Loader2 } from "lucide-react";
+import { Search, MapPin, Loader2, Soup } from "lucide-react";
 import { searchRestaurants } from "../services/mapsService";
 import { RestaurantSearchResult } from "../types";
 import { useNavigate, Link } from "react-router-dom";
@@ -11,6 +11,7 @@ export function Hero() {
   const [isLoading, setIsLoading] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const [location, setLocation] = useState<{ lat: number; lng: number } | null>(null);
+  const [photoFailed, setPhotoFailed] = useState(false);
   const [currentCity, setCurrentCity] = useState<string | null>(null);
   const searchRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
@@ -63,19 +64,6 @@ export function Hero() {
     return () => clearTimeout(timer);
   }, [query, location]);
 
-  const cityBackgrounds: Record<string, string> = {
-    "Mumbai": "https://images.unsplash.com/photo-1566552881560-0be862a7c445?auto=format&fit=crop&w=1920&q=80",
-    "Delhi": "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1920&q=80",
-    "Bangalore": "https://images.unsplash.com/photo-1596760407110-2f75d0d2475d?auto=format&fit=crop&w=1920&q=80",
-    "Hyderabad": "https://images.unsplash.com/photo-1524230507669-5ff97982bb5e?auto=format&fit=crop&w=1920&q=80",
-    "Chennai": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1920&q=80",
-    "Kolkata": "https://images.unsplash.com/photo-1558431382-bb7b68c4b5d7?auto=format&fit=crop&w=1920&q=80",
-  };
-
-  const currentBg = currentCity && cityBackgrounds[currentCity] 
-    ? cityBackgrounds[currentCity] 
-    : "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1920&q=80";
-
   const handleGetStarted = () => {
     const element = document.getElementById("popular-meals");
     if (element) {
@@ -84,48 +72,22 @@ export function Hero() {
   };
 
   return (
-    <div className="relative min-h-[72vh] py-16 md:py-24 flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 z-0">
-        <AnimatePresence mode="wait">
-          <motion.img 
-            key={currentBg}
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 0.25, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 1.5, ease: [0.19, 1, 0.22, 1] }}
-            src={currentBg} 
-            alt="Atmospheric restaurant" 
-            className="w-full h-full object-cover"
-            referrerPolicy="no-referrer"
-          />
-        </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/80 to-black" />
-      </div>
-
-      <div className="relative z-10 text-center max-w-5xl px-6 w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.19, 1, 0.22, 1] }}
-        >
-          <span className="font-bold uppercase tracking-[0.25em] text-[11px] mb-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400">
-            Track Every Meal • Discover Iconic Dishes
-          </span>
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white mb-6 uppercase">
-            The Network for <br />
-            <span className="text-white/60 font-serif italic lowercase tracking-normal">food critics &amp; enthusiasts.</span>
-          </h1>
-          
-          <div className="max-w-xl mx-auto mb-6 relative" ref={searchRef}>
+    <section className="me-web-hero">
+      <div className="me-hero-inner">
+        <div className="me-hero-copy">
+          <h1>Good food.<br /><span>Great discoveries.</span></h1>
+          <p>Find signature dishes, discover restaurants, and share food experiences with people who love eating as much as you do.</p>
+          <div className="me-hero-search mb-5 relative" ref={searchRef}>
             <div className="relative group">
               <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40 group-focus-within:text-orange-400 transition-colors duration-300" />
               <input
                 type="text"
+                aria-label="Search food spots"
                 placeholder={currentCity ? `Search food spots in ${currentCity}...` : "Search dishes or spots across India..."}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onFocus={() => query.length >= 1 && setShowResults(true)}
-                className="w-full bg-zinc-900/80 border border-white/15 rounded-2xl py-4 pl-12 pr-12 text-white placeholder:text-white/40 focus:outline-none focus:border-orange-500/80 transition-all shadow-2xl backdrop-blur-2xl font-medium text-sm"
+                className="me-search-field w-full rounded-2xl py-4 pl-12 pr-12 focus:outline-none font-medium text-base"
               />
               {isLoading && (
                 <Loader2 className="absolute right-5 top-1/2 -translate-y-1/2 w-5 h-5 text-orange-400 animate-spin" />
@@ -182,8 +144,8 @@ export function Hero() {
           </div>
 
           {/* Quick trending suggestions */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-8 text-xs text-white/60">
-            <span className="text-[10px] uppercase font-bold tracking-widest text-white/40">Trending:</span>
+          <div className="me-hero-suggestions flex flex-wrap items-center gap-2 mb-6 text-xs text-white/60">
+            <span className="text-[10px] uppercase font-bold tracking-widest text-white/40">Try:</span>
             {["Hyderabadi Biryani", "Butter Dosa", "Irani Chai", "Seafood Thali"].map((item, idx) => (
               <button
                 key={idx}
@@ -195,20 +157,23 @@ export function Hero() {
             ))}
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full px-4">
+          <div className="me-hero-actions flex flex-wrap items-center gap-3 w-full">
             <button 
               onClick={handleGetStarted}
-              className="bg-orange-500 hover:bg-orange-400 text-black px-8 py-3.5 rounded-full font-black text-xs uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(249,115,22,0.35)] w-full sm:w-auto cursor-pointer active:scale-95"
+              className="me-primary px-6 py-3 rounded-xl font-semibold text-sm cursor-pointer"
             >
-              Explore Madeater Feed
+              Explore the feed
             </button>
-            <Link to="/dishes" className="bg-zinc-900/60 border border-white/15 text-white px-8 py-3.5 rounded-full flex items-center justify-center w-full sm:w-auto group font-bold text-xs uppercase tracking-wider hover:bg-white/10 transition-all">
-              Browse Signature Dishes
+            <Link to="/dishes" className="me-secondary px-5 py-3 rounded-xl flex items-center justify-center group font-semibold text-sm">
+              Browse dishes
               <span className="ml-2 text-white/50 group-hover:translate-x-1 group-hover:text-orange-400 transition-all">→</span>
             </Link>
           </div>
-        </motion.div>
+        </div>
+        <div className="me-hero-photo">
+          {photoFailed ? <div className="me-photo-placeholder" aria-hidden="true"><Soup size={70} strokeWidth={1.2} /></div> : <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=960&q=82" alt="A bowl of aromatic biryani" width="960" height="800" fetchPriority="high" onError={() => setPhotoFailed(true)} />}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

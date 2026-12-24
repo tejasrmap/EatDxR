@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { 
-  Home, Search, Compass, UtensilsCrossed, Clapperboard, 
-  MapPin, Bookmark, Sparkles, Plus, Settings, 
-  User as UserIcon 
+import {
+  Home, Search, Compass, UtensilsCrossed, Clapperboard,
+  MapPin, Bookmark, Sparkles, Plus, Settings,
+  User as UserIcon
 } from "lucide-react";
 import { useAuth } from "../../App";
 import { triggerHaptic } from "../../services/nativeService";
@@ -34,7 +34,7 @@ export function AppSidebar() {
 
   return (
     <>
-      <aside className={`hidden lg:flex flex-col justify-between w-56 xl:w-64 shrink-0 select-none pb-6 pr-2 ${
+      <aside className={`me-sidebar hidden lg:flex flex-col justify-between w-56 xl:w-64 shrink-0 select-none pb-6 pr-2 ${
         isCravings ? "sticky top-4 h-[calc(100vh-2rem)]" : "sticky top-16 h-[calc(100vh-4.5rem)]"
       }`}>
         <div className="space-y-1.5 pt-2">
@@ -43,8 +43,8 @@ export function AppSidebar() {
             to="/app"
             onClick={() => triggerHaptic()}
             className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
-              isHome 
-                ? "bg-slate-200/80 dark:bg-white/10 text-slate-950 dark:text-white font-bold shadow-sm border border-slate-300/70 dark:border-transparent" 
+              isHome
+                ? "me-sidebar-active font-semibold"
                 : "text-slate-600 dark:text-white/70 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/5 font-medium"
             }`}
           >
@@ -57,15 +57,15 @@ export function AppSidebar() {
             to="/app/cravings"
             onClick={() => triggerHaptic()}
             className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
-              isCravings 
-                ? "bg-slate-200/80 dark:bg-white/10 text-slate-950 dark:text-white font-bold shadow-sm border border-slate-300/70 dark:border-transparent" 
+              isCravings
+                ? "me-sidebar-active font-semibold"
                 : "text-slate-600 dark:text-white/70 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/5 font-medium"
             }`}
           >
             <Clapperboard size={20} className={isCravings ? "text-orange-500 dark:text-orange-400" : ""} />
             <div className="flex items-center gap-2">
               <span>Cravings</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 " />
             </div>
           </Link>
 
@@ -83,8 +83,8 @@ export function AppSidebar() {
             to="/app/dishes"
             onClick={() => triggerHaptic()}
             className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
-              isDishes 
-                ? "bg-slate-200/80 dark:bg-white/10 text-slate-950 dark:text-white font-bold shadow-sm border border-slate-300/70 dark:border-transparent" 
+              isDishes
+                ? "me-sidebar-active font-semibold"
                 : "text-slate-600 dark:text-white/70 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/5 font-medium"
             }`}
           >
@@ -97,8 +97,8 @@ export function AppSidebar() {
             to="/app/restaurants"
             onClick={() => triggerHaptic()}
             className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
-              isRestaurants 
-                ? "bg-slate-200/80 dark:bg-white/10 text-slate-950 dark:text-white font-bold shadow-sm border border-slate-300/70 dark:border-transparent" 
+              isRestaurants
+                ? "me-sidebar-active font-semibold"
                 : "text-slate-600 dark:text-white/70 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/5 font-medium"
             }`}
           >
@@ -111,8 +111,8 @@ export function AppSidebar() {
             to="/app/map"
             onClick={() => triggerHaptic()}
             className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
-              isRadar 
-                ? "bg-slate-200/80 dark:bg-white/10 text-slate-950 dark:text-white font-bold shadow-sm border border-slate-300/70 dark:border-transparent" 
+              isRadar
+                ? "me-sidebar-active font-semibold"
                 : "text-slate-600 dark:text-white/70 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/5 font-medium"
             }`}
           >
@@ -125,8 +125,8 @@ export function AppSidebar() {
             to="/app/lists"
             onClick={() => triggerHaptic()}
             className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
-              isLists 
-                ? "bg-slate-200/80 dark:bg-white/10 text-slate-950 dark:text-white font-bold shadow-sm border border-slate-300/70 dark:border-transparent" 
+              isLists
+                ? "me-sidebar-active font-semibold"
                 : "text-slate-600 dark:text-white/70 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/5 font-medium"
             }`}
           >
@@ -148,8 +148,8 @@ export function AppSidebar() {
             to={profileLink}
             onClick={() => triggerHaptic()}
             className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
-              isProfile 
-                ? "bg-slate-200/80 dark:bg-white/10 text-slate-950 dark:text-white font-bold shadow-sm border border-slate-300/70 dark:border-transparent" 
+              isProfile
+                ? "me-sidebar-active font-semibold"
                 : "text-slate-600 dark:text-white/70 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/5 font-medium"
             }`}
           >
@@ -181,7 +181,7 @@ export function AppSidebar() {
                   setIsLogModalOpen(true);
                 }
               }}
-              className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-white dark:text-black font-black text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 active:scale-98 transition-all cursor-pointer"
+              className="me-primary w-full py-3 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 active:scale-98 transition-all cursor-pointer"
             >
               <Plus size={16} strokeWidth={3} />
               <span>Log A Meal</span>

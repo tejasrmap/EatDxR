@@ -417,7 +417,7 @@ function MyProfileRoute() {
 export function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider defaultTheme="dark" storageKey="eatdxr-theme">
+      <ThemeProvider defaultTheme="light" storageKey="eatdxr-theme">
         <Router>
           <AuthProvider>
             <MadeaterSplashIntro />
