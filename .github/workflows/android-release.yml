@@ -1,0 +1,48 @@
+name: Android release validation
+
+on:
+  push:
+    branches: ['release/android-1.1.8']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+      - name: Install Android SDK 36
+        run: |
+          sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Install dependencies and validate source
+        run: |
+          npm ci
+          npm run lint
+          node scripts/verify-overlay-theme.mjs
+          node scripts/verify-android-edge-to-edge.mjs
+      - name: Sync current UI
+        run: |
+          npm run build
+          npx cap sync android
+          node scripts/verify-android-assets.mjs
+      - name: Build optimized unsigned bundle
+        working-directory: android
+        run: bash ./gradlew --no-daemon bundleRelease
+      - name: Confirm fresh bundle and R8 mapping
+        run: python3 scripts/verify-release-bundle.py
+      # This repository is public. Do not upload unsigned AABs, keystores, or
+      # private symbol/mapping files as publicly downloadable artifacts.
