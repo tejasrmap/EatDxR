@@ -20,6 +20,7 @@ for (const path of ['src/components/ThemeProvider.tsx','src/services/nativeServi
   assert.doesNotMatch(read(path), /StatusBar\.setBackgroundColor|StatusBar\.setOverlaysWebView|@capacitor\/status-bar/);
 }
 const gradle = read('android/app/build.gradle');
+assert.ok(gradle.includes('implementation "androidx.webkit:webkit:$androidxWebkitVersion"'), 'MainActivity requires WebViewCompat on the app compile classpath');
 assert.match(gradle, /minifyEnabled true/);
 assert.match(gradle, /shrinkResources true/);
 assert.match(gradle, /proguard-android-optimize\.txt/);
