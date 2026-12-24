@@ -57,3 +57,26 @@ try {
 } catch(Exception e) {
     logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
 }
+
+
+// A direct Android Studio release/bundle must not package yesterday's WebView.
+// Build and copy the current checkout even when the developer skips cap:sync.
+def madeaterProjectDir = rootProject.projectDir.parentFile
+def prepareMadeaterWebRelease = tasks.register('prepareMadeaterWebRelease', Exec) {
+    group = 'build'
+    description = 'Build and verify current MADEATER web assets for Android release'
+    workingDir madeaterProjectDir
+    def windows = System.getProperty('os.name').toLowerCase(java.util.Locale.ROOT).contains('windows')
+    commandLine(windows
+        ? ['cmd', '/d', '/c', 'npm', 'run', 'android:prepare-release']
+        : ['npm', 'run', 'android:prepare-release'])
+    doFirst {
+        if (!new File(madeaterProjectDir, 'node_modules/vite').isDirectory()) {
+            throw new GradleException('MADEATER web dependencies are missing. Run npm ci from the repository root before generating the release.')
+        }
+    }
+}
+
+tasks.matching { it.name in ['preReleaseBuild', 'mergeReleaseAssets'] }.configureEach {
+    dependsOn prepareMadeaterWebRelease
+}
