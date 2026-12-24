@@ -64,8 +64,8 @@ export function AppNavigationDock() {
   return (
     <>
       <nav aria-label="Main navigation" className="me-dock-wrap fixed bottom-0 left-0 right-0 z-50 pointer-events-none lg:hidden">
-        <div className="max-w-lg mx-auto px-3">
-          <div className="me-dock w-full pointer-events-auto flex items-center justify-between relative select-none touch-manipulation">
+        <div className="max-w-lg mx-auto px-2">
+          <div className="me-dock w-full pointer-events-auto relative select-none touch-manipulation">
             
             {/* 1. Home Feed */}
             <Link
@@ -107,7 +107,7 @@ export function AppNavigationDock() {
             </Link>
 
             {/* 3. CENTER CREATE BUTTON (+) */}
-            <div className="me-create-slot relative flex flex-col items-center justify-center px-1 shrink-0">
+            <div className="me-create-slot relative flex flex-col items-center justify-center min-w-0">
               <motion.button
                 whileTap={{ scale: 0.88 }}
                 onClick={() => {
@@ -118,12 +118,12 @@ export function AppNavigationDock() {
                   }
                   setShowActionMenu(!showActionMenu);
                 }}
-                className="me-create rounded-xl flex items-center justify-center cursor-pointer"
+                className="me-create-trigger cursor-pointer"
                 title="Create or Log" aria-label="Create or log" aria-expanded={showActionMenu} aria-haspopup="dialog"
               >
-                <Plus size={25} className={`transition-transform duration-300 stroke-[1.8] ${showActionMenu ? 'rotate-45' : ''}`} />
+                <span className="me-create rounded-xl flex items-center justify-center"><Plus size={24} className={`transition-transform duration-300 stroke-[1.8] ${showActionMenu ? 'rotate-45' : ''}`} /></span>
+                <span className="me-create-label" aria-hidden="true">Create</span>
               </motion.button>
-              <span className="me-create-label" aria-hidden="true">Create</span>
             </div>
 
             {/* 4. Food Radar (Live Map) - Slot #4 */}

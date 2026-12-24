@@ -821,3 +821,8 @@ html.madeater-android .me-overlay { padding-inline: var(--me-safe-left) var(--me
     max-height: 100dvh;
   }
 }
+
+/* Clip horizontal spill without making body an unintended sticky scrollport. */
+html:has(.madeater-native-shell), body:has(.madeater-native-shell) {
+  overflow-x: clip;
+}

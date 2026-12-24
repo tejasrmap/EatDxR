@@ -82,7 +82,7 @@ export function Hero({ app = false, onOpenSearch }: HeroProps = {}) {
       <div className="me-hero-inner">
         <div className="me-hero-copy">
           <h1>Good food.<br /><span>Great discoveries.</span></h1>
-          <p>Find signature dishes, discover restaurants, and share food experiences with people who love eating as much as you do.</p>
+          <p>{app ? "Discover great dishes, new restaurants and honest food reviews." : "Find signature dishes, discover restaurants, and share food experiences with people who love eating as much as you do."}</p>
           {onOpenSearch ? (
             <button type="button" className="me-hero-search me-home-search" onClick={onOpenSearch}>
               <Search size={20} aria-hidden="true" /><span>Search dishes, restaurants or critics</span>
