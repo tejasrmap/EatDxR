@@ -61,7 +61,7 @@ export function ModeSwitcher() {
         className={`relative z-10 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer ${
           isAppMode ? "text-black" : "text-white/60 hover:text-white"
         }`}
-        title="Switch to Instagram-Style App Experience"
+        title="Switch to mobile app experience"
       >
         <Smartphone size={12} className={isAppMode ? "text-black" : "text-white/50"} />
         <span>App</span>

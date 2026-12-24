@@ -80,7 +80,7 @@ export function AppLayout({ children }: AppLayoutProps) {
     routerLocation.pathname.startsWith("/profile");
 
   return (
-    <div className={`madeater-app ${isReelsView ? "me-cinema" : ""} min-h-screen relative z-0 flex flex-col selection:bg-orange-500 selection:text-black`}>
+    <div className={`madeater-app madeater-native-shell ${isReelsView ? "me-cinema" : ""} min-h-screen relative z-0 flex flex-col selection:bg-orange-500 selection:text-black`}>
 
       {/* App Header (hidden on full-screen reels and Profile page) */}
       <AppHeader

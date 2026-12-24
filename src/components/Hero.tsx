@@ -5,7 +5,12 @@ import { searchRestaurants } from "../services/mapsService";
 import { RestaurantSearchResult } from "../types";
 import { useNavigate, Link } from "react-router-dom";
 
-export function Hero() {
+interface HeroProps {
+  app?: boolean;
+  onOpenSearch?: () => void;
+}
+
+export function Hero({ app = false, onOpenSearch }: HeroProps = {}) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<RestaurantSearchResult[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -17,7 +22,7 @@ export function Hero() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if ("geolocation" in navigator) {
+    if (!onOpenSearch && "geolocation" in navigator) {
       navigator.geolocation.getCurrentPosition(async (position) => {
         const lat = position.coords.latitude;
         const lng = position.coords.longitude;
@@ -40,9 +45,10 @@ export function Hero() {
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  }, [onOpenSearch]);
 
   useEffect(() => {
+    if (onOpenSearch) return;
     const timer = setTimeout(async () => {
       if (query.trim().length >= 1) {
         setIsLoading(true);
@@ -62,22 +68,26 @@ export function Hero() {
     }, 800);
 
     return () => clearTimeout(timer);
-  }, [query, location]);
+  }, [query, location, onOpenSearch]);
 
   const handleGetStarted = () => {
-    const element = document.getElementById("popular-meals");
+    const element = document.getElementById(app ? "app-community-feed" : "popular-meals");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <section className="me-web-hero">
+    <section className={`me-web-hero ${app ? "me-app-hero" : ""}`}>
       <div className="me-hero-inner">
         <div className="me-hero-copy">
           <h1>Good food.<br /><span>Great discoveries.</span></h1>
           <p>Find signature dishes, discover restaurants, and share food experiences with people who love eating as much as you do.</p>
-          <div className="me-hero-search mb-5 relative" ref={searchRef}>
+          {onOpenSearch ? (
+            <button type="button" className="me-hero-search me-home-search" onClick={onOpenSearch}>
+              <Search size={20} aria-hidden="true" /><span>Search dishes, restaurants or critics</span>
+            </button>
+          ) : <div className="me-hero-search mb-5 relative" ref={searchRef}>
             <div className="relative group">
               <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40 group-focus-within:text-orange-400 transition-colors duration-300" />
               <input
@@ -141,10 +151,10 @@ export function Hero() {
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
+          </div>}
 
           {/* Quick trending suggestions */}
-          <div className="me-hero-suggestions flex flex-wrap items-center gap-2 mb-6 text-xs text-white/60">
+          {!onOpenSearch && <div className="me-hero-suggestions flex flex-wrap items-center gap-2 mb-6 text-xs text-white/60">
             <span className="text-[10px] uppercase font-bold tracking-widest text-white/40">Try:</span>
             {["Hyderabadi Biryani", "Butter Dosa", "Irani Chai", "Seafood Thali"].map((item, idx) => (
               <button
@@ -155,7 +165,7 @@ export function Hero() {
                 {item}
               </button>
             ))}
-          </div>
+          </div>}
 
           <div className="me-hero-actions flex flex-wrap items-center gap-3 w-full">
             <button 
@@ -164,7 +174,7 @@ export function Hero() {
             >
               Explore the feed
             </button>
-            <Link to="/dishes" className="me-secondary px-5 py-3 rounded-xl flex items-center justify-center group font-semibold text-sm">
+            <Link to={app ? "/app/dishes" : "/dishes"} className="me-secondary px-5 py-3 rounded-xl flex items-center justify-center group font-semibold text-sm">
               Browse dishes
               <span className="ml-2 text-white/50 group-hover:translate-x-1 group-hover:text-orange-400 transition-all">→</span>
             </Link>
