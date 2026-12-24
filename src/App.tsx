@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { AppExplore } from "./pages/AppExplore";
 import React, { useEffect, useState, createContext, useContext, ReactNode, ErrorInfo, Component, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ThemeProvider } from "./components/ThemeProvider";
@@ -587,7 +588,7 @@ export function App() {
                 path="/app/explore" 
                 element={
                   <AppLayout>
-                    <DishesDirectory />
+                    <AppExplore />
                   </AppLayout>
                 } 
               />

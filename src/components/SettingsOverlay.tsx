@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { 
@@ -94,7 +94,8 @@ type SubView =
   | "device_permissions"
   | "data_saver"
   | "hidden_words"
-  | "madeater_plus";
+  | "madeater_plus"
+  | "appearance";
 
 import { getTopCritics } from "../services/supabaseService";
 
@@ -108,6 +109,18 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
   const [activeSubView, setActiveSubView] = useState<SubView>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const previousFocus = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    previousFocus.current = document.activeElement as HTMLElement | null;
+    const frame = requestAnimationFrame(() => panelRef.current?.focus());
+    return () => {
+      cancelAnimationFrame(frame);
+      previousFocus.current?.focus();
+    };
+  }, [isOpen]);
 
   // 1. Account Privacy State
   const [isPrivate, setIsPrivate] = useState<boolean>(() => {
@@ -131,7 +144,10 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
   const [criticsList, setCriticsList] = useState<{ id: string; name: string; username: string; photo: string }[]>([]);
 
   useEffect(() => {
+    if (!isOpen || activeSubView !== "close_friends") return;
+    let cancelled = false;
     getTopCritics(30).then((users) => {
+      if (cancelled) return;
       setCriticsList(users.filter(u => u.uid !== user?.uid).map(u => ({
         id: u.uid,
         name: u.displayName || u.username || "Food Critic",
@@ -139,7 +155,8 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         photo: u.photoURL || `https://api.dicebear.com/7.x/bottts/svg?seed=${u.uid}`
       })));
     }).catch(() => {});
-  }, [user?.uid]);
+    return () => { cancelled = true; };
+  }, [isOpen, activeSubView, user?.uid]);
 
   // 3. Notifications Config State
   const [notifConfig, setNotifConfig] = useState(() => {
@@ -218,6 +235,19 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Tab" && panelRef.current) {
+        const items = Array.from(panelRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]'
+        )).filter(el => el.getClientRects().length > 0);
+        if (items.length) {
+          const first = items[0], last = items[items.length - 1];
+          if (e.shiftKey && (document.activeElement === first || document.activeElement === panelRef.current)) {
+            e.preventDefault(); last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault(); first.focus();
+          }
+        }
+      }
       if (e.key === "Escape") {
         if (activeSubView) {
           setActiveSubView(null);
@@ -673,9 +703,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
           icon: theme === 'dark' ? <Moon size={20} className="text-amber-400" /> : <Sun size={20} className="me-overlay-accent" />, 
           action: () => {
             triggerHaptic();
-            const nextTheme = theme === 'dark' ? 'light' : theme === 'light' ? 'system' : 'dark';
-            setTheme(nextTheme);
-            toast.success(`Theme updated to ${nextTheme.toUpperCase()}`);
+            setActiveSubView("appearance");
           } 
         }
       ]
@@ -773,12 +801,13 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
   ];
 
   // Search filtering
-  const filteredSections = searchQuery.trim()
+  const query = searchQuery.trim().toLowerCase();
+  const searchTerms = query.split(/\s+/);
+  const filteredSections = query
     ? sections.map(sec => ({
         ...sec,
         items: sec.items.filter(item => 
-          item.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          sec.title.toLowerCase().includes(searchQuery.toLowerCase())
+          searchTerms.every(term => `${item.label} ${sec.title} ${item.value || ""}`.toLowerCase().includes(term))
         )
       })).filter(sec => sec.items.length > 0)
     : sections;
@@ -790,7 +819,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
 
   return createPortal(
     <div className="me-overlay fixed inset-0 z-[99999] flex items-center justify-center overflow-hidden pointer-events-auto select-none">
-      <div role="dialog" aria-modal="true" aria-label="Settings and activity" className="me-overlay-panel relative w-full h-full md:max-w-xl md:h-[92vh] md:rounded-3xl border-0 md:border md:border-white/10 shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-200">
+      <div ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="madeater-settings-title" className="me-overlay-panel relative w-full h-full md:max-w-xl md:h-[92vh] md:rounded-3xl border-0 md:border md:border-white/10 shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-200">
         
         {/* ============================================================ */}
         {/* TOP HEADER BAR */}
@@ -807,13 +836,14 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
               }
             }} 
             className="w-10 h-10 -ml-1 rounded-full flex items-center justify-center hover:bg-white/10 active:scale-90 transition-all cursor-pointer me-overlay-text"
-            title="Back"
-            aria-label="Back"
+            title={activeSubView ? "Back to settings" : "Close settings"}
+            aria-label={activeSubView ? "Back to settings" : "Close settings"}
           >
-            <ArrowLeft size={22} className="stroke-[2.2]" />
+            {activeSubView ? <ArrowLeft size={22} /> : <X size={22} />}
           </button>
           
-          <h1 className="text-base sm:text-lg font-bold tracking-tight me-overlay-text flex-1 truncate">
+          <h1 id="madeater-settings-title" className="text-lg sm:text-xl font-bold tracking-tight me-overlay-text flex-1">
+            {activeSubView === "appearance" && "Appearance"}
             {activeSubView === "account_privacy" && "Account privacy"}
             {activeSubView === "close_friends" && "Close Friends"}
             {activeSubView === "notifications" && "Notifications"}
@@ -830,6 +860,20 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
         {/* ============================================================ */}
         {/* 1. SUB-VIEW: ACCOUNT PRIVACY */}
         {/* ============================================================ */}
+        {activeSubView === "appearance" && (
+          <div className="flex-1 overflow-y-auto px-4 py-5 space-y-4">
+            <p className="text-sm me-overlay-muted">Choose how Madeater looks on this device.</p>
+            <div className="me-settings-group" role="group" aria-label="Appearance preference">
+              {([{ value: "light", label: "Light", detail: "Bright and colorful", Icon: Sun }, { value: "dark", label: "Dark", detail: "Comfortable in low light", Icon: Moon }, { value: "system", label: "System", detail: "Match your device", Icon: Smartphone }] as const).map(({value, label, detail, Icon}) => (
+                <button key={value} type="button" aria-pressed={theme === value} className="me-settings-row w-full flex items-center gap-3 p-3 text-left" onClick={() => { triggerHaptic(); setTheme(value); }}>
+                  <span className="me-settings-icon w-10 h-10 rounded-xl flex items-center justify-center"><Icon size={21}/></span>
+                  <span className="flex-1 min-w-0"><strong className="block me-overlay-text text-sm">{label}</strong><span className="block me-overlay-muted text-xs">{detail}</span></span>
+                  {theme === value && <Check size={20} className="me-overlay-accent shrink-0" aria-hidden="true"/>}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         {activeSubView === "account_privacy" && (
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-6 scrollbar-hide">
             <div className="p-4 rounded-2xl me-overlay-card border border-white/[0.08] flex items-center justify-between">
@@ -1441,6 +1485,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
               {searchQuery && (
                 <button
                   type="button"
+                  aria-label="Clear search"
                   onClick={() => setSearchQuery("")}
                   className="absolute right-3 top-1/2 -translate-y-1/2 me-overlay-muted hover:text-white p-0.5 cursor-pointer"
                 >
@@ -1449,8 +1494,8 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
               )}
             </div>
 
-            {!searchQuery && (
-              <div className="space-y-2">
+            {!query && (
+              <div className="space-y-3">
                 <div className="flex items-center justify-between px-1">
                   <span className="text-xs font-semibold me-overlay-muted">Your account</span>
                   <div className="flex items-center gap-1 text-[11px] font-black uppercase tracking-wider me-overlay-accent">
@@ -1458,12 +1503,15 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                   </div>
                 </div>
 
-                <div 
+                <button type="button"
                   onClick={() => {
                     triggerHaptic();
-                    onEditProfile ? onEditProfile() : onClose();
+                    onClose();
+                    if (!user) openAuthModal();
+                    else if (onEditProfile) onEditProfile();
+                    else navigate("/app/profile");
                   }}
-                  className="p-4 rounded-2xl me-overlay-card me-overlay-card-hover border border-white/[0.08] transition-all cursor-pointer group active:scale-[0.99] space-y-2"
+                  className="w-full text-left p-4 rounded-2xl me-overlay-card me-overlay-card-hover border border-white/[0.08] transition-all cursor-pointer group active:scale-[0.99] space-y-2"
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">
@@ -1480,10 +1528,10 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                       )}
                       <div className="min-w-0">
                         <h4 className="text-sm font-bold me-overlay-text group-hover:text-orange-400 transition-colors truncate">
-                          Accounts Center
+                          {user ? "Your profile" : "Sign in to Madeater"}
                         </h4>
                         <p className="text-xs me-overlay-muted truncate">
-                          @{username}
+                          {user ? `@${username}` : "Access your food diary and saved places"}
                         </p>
                       </div>
                     </div>
@@ -1492,22 +1540,35 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                   </div>
 
                   <p className="text-[11px] me-overlay-muted leading-relaxed pt-1">
-                    Password, security, personal dining details, taste profile, and connected experiences
+                    {user ? "Manage your profile and dining preferences" : "Create an account or sign in to continue"}
                   </p>
+                </button>
+                <div className="grid grid-cols-3 gap-2" aria-label="Quick settings">
+                  {([{view:"appearance",name:"Appearance",Icon:Sun}, {view:"account_privacy",name:"Privacy",Icon:Lock}, {view:"notifications",name:"Alerts",Icon:Bell}] as const).map(({view,name,Icon}) => (
+                    <button key={view} type="button" className="me-settings-quick" onClick={() => { triggerHaptic(); setActiveSubView(view); }}><Icon size={20}/><span>{name}</span></button>
+                  ))}
                 </div>
+              </div>
+            )}
+            {query && filteredSections.length === 0 && (
+              <div role="status" className="me-settings-empty me-overlay-card rounded-2xl p-6 text-center space-y-3">
+                <Search className="mx-auto me-overlay-muted" size={26}/>
+                <p className="font-semibold me-overlay-text">No matching settings</p>
+                <p className="text-sm me-overlay-muted">Try privacy, notifications or appearance.</p>
+                <button type="button" className="me-overlay-primary rounded-xl px-4 py-2 text-sm font-semibold" onClick={() => setSearchQuery("")}>Clear search</button>
               </div>
             )}
 
             {filteredSections.map((section, sidx) => (
-              <div key={sidx} className="space-y-1">
+              <div key={section.title} className="space-y-2">
                 <h3 className="px-1 text-xs font-semibold me-overlay-muted mb-1">
                   {section.title}
                 </h3>
 
-                <div className="divide-y divide-white/[0.04]">
+                <div className="me-settings-group divide-y divide-white/[0.04]">
                   {section.items.map((item, iidx) => (
                     <button
-                      key={iidx}
+                      key={item.label}
                       type="button"
                       onClick={() => {
                         triggerHaptic();
@@ -1519,7 +1580,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                         <div className="me-settings-icon w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
                           {item.icon}
                         </div>
-                        <span className={`text-sm font-medium tracking-tight truncate ${
+                        <span className={`text-sm font-medium leading-snug break-words ${
                           item.isDestructive 
                             ? 'me-overlay-danger font-medium' 
                             : 'me-overlay-text group-hover:text-white'
@@ -1528,9 +1589,9 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center gap-2 shrink-0 max-w-[35%]">
                         {item.value && (
-                          <span className="text-xs me-overlay-muted font-normal">
+                          <span className="text-xs me-overlay-muted font-normal text-right break-words">
                             {item.value}
                           </span>
                         )}
@@ -1545,8 +1606,7 @@ export const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
             ))}
 
             <div className="pt-4 pb-8 text-center space-y-1 select-none border-t border-white/[0.06]">
-              <p className="text-[10px] uppercase tracking-[0.3em] font-black me-overlay-muted">Madeater v1.1.7</p>
-              <p className="text-[10px] me-overlay-muted">The Social Network for Food</p>
+              <p className="text-xs me-overlay-muted">Madeater</p>
             </div>
 
           </div>

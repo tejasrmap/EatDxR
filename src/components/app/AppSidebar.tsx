@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   Home, Search, Compass, UtensilsCrossed, Clapperboard,
@@ -22,6 +22,12 @@ export function AppSidebar() {
   const [isLogModalOpen, setIsLogModalOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
+  useEffect(() => {
+    const open = () => setIsSettingsOpen(true);
+    window.addEventListener("madeater_open_settings", open);
+    return () => window.removeEventListener("madeater_open_settings", open);
+  }, []);
+
   const profileLink = user ? `/app/profile/${dishdUser?.username || user.uid}` : "/app";
 
   const isHome = pathname === "/app" || pathname === "/app/";
@@ -34,13 +40,13 @@ export function AppSidebar() {
 
   return (
     <>
-      <aside className={`me-sidebar hidden lg:flex flex-col justify-between w-56 xl:w-64 shrink-0 select-none pb-6 pr-2 ${
+      <aside aria-label="App navigation" className={`me-sidebar hidden lg:flex flex-col justify-between overflow-y-auto overscroll-contain w-56 xl:w-64 shrink-0 select-none pb-6 pr-2 ${
         isCravings ? "sticky top-4 h-[calc(100vh-2rem)]" : "sticky top-16 h-[calc(100vh-4.5rem)]"
       }`}>
         <div className="space-y-1.5 pt-2">
           {/* 1. Home */}
           <Link
-            to="/app"
+            to="/app" aria-current={isHome ? "page" : undefined}
             onClick={() => triggerHaptic()}
             className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
               isHome
@@ -54,7 +60,7 @@ export function AppSidebar() {
 
           {/* 2. Cravings (Reels) - Position #2 */}
           <Link
-            to="/app/cravings"
+            to="/app/cravings" aria-current={isCravings ? "page" : undefined}
             onClick={() => triggerHaptic()}
             className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
               isCravings
@@ -80,7 +86,7 @@ export function AppSidebar() {
 
           {/* 4. Explore Dishes */}
           <Link
-            to="/app/dishes"
+            to="/app/explore" aria-current={isDishes ? "page" : undefined}
             onClick={() => triggerHaptic()}
             className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
               isDishes
@@ -89,12 +95,12 @@ export function AppSidebar() {
             }`}
           >
             <Compass size={20} className={isDishes ? "text-orange-500 dark:text-orange-400" : ""} />
-            <span>Explore Dishes</span>
+            <span>Discover</span>
           </Link>
 
           {/* 5. Restaurants */}
           <Link
-            to="/app/restaurants"
+            to="/app/restaurants" aria-current={isRestaurants ? "page" : undefined}
             onClick={() => triggerHaptic()}
             className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
               isRestaurants
@@ -108,7 +114,7 @@ export function AppSidebar() {
 
           {/* 6. Food Radar */}
           <Link
-            to="/app/map"
+            to="/app/map" aria-current={isRadar ? "page" : undefined}
             onClick={() => triggerHaptic()}
             className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
               isRadar
@@ -122,7 +128,7 @@ export function AppSidebar() {
 
           {/* 7. Saved Lists */}
           <Link
-            to="/app/lists"
+            to="/app/lists" aria-current={isLists ? "page" : undefined}
             onClick={() => triggerHaptic()}
             className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
               isLists
@@ -146,7 +152,8 @@ export function AppSidebar() {
           {/* 9. Profile */}
           <Link
             to={profileLink}
-            onClick={() => triggerHaptic()}
+            aria-current={isProfile ? "page" : undefined}
+            onClick={(event) => { triggerHaptic(); if (!user) { event.preventDefault(); login("/app/profile"); } }}
             className={`flex items-center gap-3.5 px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
               isProfile
                 ? "me-sidebar-active font-semibold"
@@ -184,7 +191,7 @@ export function AppSidebar() {
               className="me-primary w-full py-3 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 active:scale-98 transition-all cursor-pointer"
             >
               <Plus size={16} strokeWidth={3} />
-              <span>Log A Meal</span>
+              <span>Log a meal</span>
             </button>
           </div>
         </div>

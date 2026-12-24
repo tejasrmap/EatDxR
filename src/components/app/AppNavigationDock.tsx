@@ -119,7 +119,7 @@ export function AppNavigationDock() {
                   setShowActionMenu(!showActionMenu);
                 }}
                 className="me-create rounded-xl flex items-center justify-center cursor-pointer"
-                title="Create or Log" aria-label="Create or log" aria-expanded={showActionMenu}
+                title="Create or Log" aria-label="Create or log" aria-expanded={showActionMenu} aria-haspopup="dialog"
               >
                 <Plus size={25} className={`transition-transform duration-300 stroke-[1.8] ${showActionMenu ? 'rotate-45' : ''}`} />
               </motion.button>
@@ -205,9 +205,9 @@ export function AppNavigationDock() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 120, scale: 0.95 }}
               transition={{ type: 'spring', damping: 26, stiffness: 320 }}
-              className="me-create-sheet fixed left-3 right-3 max-w-md mx-auto rounded-3xl p-4 z-[210]"
+              role="dialog" aria-label="Create or explore" aria-modal="true" className="me-create-sheet fixed left-3 right-3 max-w-md mx-auto rounded-3xl p-4 z-[210]"
             >
-              <div className="flex justify-between items-center mb-3"><h2 className="me-editorial text-2xl">Create & discover</h2><button aria-label="Close creation menu" onClick={() => setShowActionMenu(false)} className="me-icon-button rounded-full text-xl">×</button></div>
+              <div className="flex justify-between items-center mb-3"><h2 className="me-editorial text-2xl">Create or explore</h2><button aria-label="Close creation menu" onClick={() => setShowActionMenu(false)} className="me-icon-button rounded-full text-xl">×</button></div>
               
               <div className="space-y-2">
                 {/* 1. Log an Eat */}
@@ -223,8 +223,8 @@ export function AppNavigationDock() {
                     <Plus size={20} strokeWidth={2.5} />
                   </div>
                   <div>
-                    <span className="block text-sm font-semibold text-white">Log an Eat / Try</span>
-                    <span className="text-xs text-white/60">Save dish review with ratings, notes & photo</span>
+                    <span className="block text-sm font-semibold text-white">Log a meal</span>
+                    <span className="text-xs text-white/60">Rate a dish and add a photo or notes</span>
                   </div>
                 </button>
 
@@ -241,11 +241,12 @@ export function AppNavigationDock() {
                     <Video size={20} />
                   </div>
                   <div>
-                    <span className="block text-sm font-semibold text-white">Post Craving Reel</span>
-                    <span className="text-xs text-white/60">Share short vertical food video or bite reaction</span>
+                    <span className="block text-sm font-semibold text-white">Share a food video</span>
+                    <span className="text-xs text-white/60">Post a short craving or reaction</span>
                   </div>
                 </button>
 
+                <h3 className="me-create-more">More to explore</h3>
                 {/* 3. Craving Matcher */}
                 <button
                   onClick={() => {
