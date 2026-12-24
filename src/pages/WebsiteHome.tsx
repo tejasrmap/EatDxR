@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { DiscoverShortcuts } from "../components/DiscoverShortcuts";
 import { Hero } from "../components/Hero";
 import { ReviewCard } from "../components/ReviewCard";
 import { LogMealModal } from "../components/LogMealModal";
@@ -24,21 +25,28 @@ export function WebsiteHome() {
   const [dishes, setDishes] = useState<DishEntity[]>([]);
   const [loading, setLoading] = useState(true);
   const [mainView, setMainView] = useState<"feed" | "dishes" | "lists" | "critics">("feed");
-  const [feedFilter, setFeedFilter] = useState<"trending" | "for-you" | "following" | "nearby">("trending");
+  const [feedFilter, setFeedFilter] = useState<"trending" | "for-you" | "following" | "nearby">("for-you");
   const [selectedCity, setSelectedCity] = useState("All");
   const [isLogModalOpen, setIsLogModalOpen] = useState(false);
   const [isCravingModalOpen, setIsCravingModalOpen] = useState(false);
   const [isAIOpen, setIsAIOpen] = useState(false);
 
   useEffect(() => {
-    getReviews(selectedCity === "All" ? undefined : selectedCity).then((data) => {
-      setReviews(data);
-      setLoading(false);
-    });
-    getTopCritics(10).then(setCritics).catch(() => {});
-    getLists(undefined, 8).then(setLists).catch(() => {});
-    getDishes(12).then(setDishes).catch(() => {});
+    let active = true;
+    setLoading(true);
+    getReviews(selectedCity === "All" ? undefined : selectedCity).then(data => {
+      if (active) { setReviews(data); setLoading(false); }
+    }).catch(() => { if (active) { setReviews([]); setLoading(false); } });
+    return () => { active = false; };
   }, [selectedCity]);
+
+  useEffect(() => {
+    let active = true;
+    getTopCritics(10).then(data => { if (active) setCritics(data); }).catch(() => {});
+    getLists(undefined, 8).then(data => { if (active) setLists(data); }).catch(() => {});
+    getDishes(12).then(data => { if (active) setDishes(data); }).catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   const displayedReviews = reviews.filter((r) => {
     if (feedFilter === "for-you") return true;
@@ -56,16 +64,17 @@ export function WebsiteHome() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-black text-slate-900 dark:text-white selection:bg-orange-500 selection:text-black">
+    <div className="me-web-home min-h-screen">
       
       {/* 1. MINIMAL HERO */}
       <Hero />
+      <div className="me-web-discover"><DiscoverShortcuts /></div>
 
       {/* 2. MAIN VIEW SWITCHER (CLEAN, MINIMAL TABS) */}
-      <div id="popular-meals" className="max-w-4xl mx-auto px-6 pt-8 pb-4">
+      <div id="popular-meals" className="me-web-content mx-auto px-4 sm:px-6 pt-8 pb-4">
         
         {/* Sleek Minimal Nav Bar */}
-        <div className="flex items-center justify-center gap-2 pb-6 border-b border-white/10">
+        <div className="me-web-tabs scrollbar-hide">
           {[
             { id: "feed", label: "Live Feed", icon: <Flame size={13} /> },
             { id: "dishes", label: "Signature Dishes", icon: <Utensils size={13} /> },
@@ -74,8 +83,9 @@ export function WebsiteHome() {
           ].map((tab) => (
             <button
               key={tab.id}
+              aria-pressed={mainView === tab.id}
               onClick={() => setMainView(tab.id as any)}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+              className={`me-web-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
                 mainView === tab.id
                   ? "bg-white text-black shadow-md font-black scale-102"
                   : "text-white/50 hover:text-white hover:bg-white/5"
@@ -90,14 +100,14 @@ export function WebsiteHome() {
       </div>
 
       {/* 3. TAB CONTENT VIEWS */}
-      <div className="max-w-4xl mx-auto px-6 pb-24">
+      <div className="me-web-content mx-auto px-4 sm:px-6 pb-20">
 
         {/* VIEW A: LIVE FEED (DEFAULT) */}
         {mainView === "feed" && (
           <div className="space-y-8 pt-4">
             
             {/* Quick Action Prompt & Story Reel Strip */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-4 px-6 rounded-2xl bg-zinc-950 border border-white/10">
+            <div className="me-web-prompt flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 py-4 px-5 rounded-2xl">
               <div>
                 <p className="text-xs font-bold text-white uppercase tracking-wider">
                   Logged a meal recently?
@@ -135,7 +145,7 @@ export function WebsiteHome() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-white/10">
               
               {/* Mode Tabs */}
-              <div className="flex items-center gap-2 text-xs">
+              <div className="flex items-center gap-2 text-xs overflow-x-auto scrollbar-hide">
                 {[
                   { id: "trending", label: "Trending" },
                   { id: "for-you", label: "For You" },
@@ -144,8 +154,9 @@ export function WebsiteHome() {
                 ].map((mode) => (
                   <button
                     key={mode.id}
+                    aria-pressed={feedFilter === mode.id}
                     onClick={() => setFeedFilter(mode.id as any)}
-                    className={`px-3.5 py-1.5 rounded-full font-bold transition-all cursor-pointer ${
+                    className={`me-filter-chip px-3.5 py-2 rounded-full font-semibold transition-all cursor-pointer whitespace-nowrap ${
                       feedFilter === mode.id
                         ? "bg-orange-500 text-white shadow-md shadow-orange-500/20"
                         : "text-slate-600 dark:text-white/50 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5"
@@ -161,8 +172,9 @@ export function WebsiteHome() {
                 {CITIES.map((city) => (
                   <button
                     key={city}
+                    aria-pressed={selectedCity === city}
                     onClick={() => setSelectedCity(city)}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
+                    className={`me-filter-chip px-3 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                       selectedCity === city
                         ? "bg-white/15 text-white"
                         : "text-white/30 hover:text-white"

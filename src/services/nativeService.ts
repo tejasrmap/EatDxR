@@ -293,8 +293,9 @@ export async function initializeNativeApp(userId?: string): Promise<void> {
   if (!isNative) return;
 
   try {
-    await StatusBar.setStyle({ style: Style.Dark });
-    await StatusBar.setBackgroundColor({ color: '#050505' });
+    const light = document.documentElement.classList.contains('light');
+    await StatusBar.setStyle({ style: light ? Style.Light : Style.Dark });
+    await StatusBar.setBackgroundColor({ color: light ? '#fffaf4' : '#1b1d20' });
   } catch (e) {
     console.warn("StatusBar setup warning:", e);
   }

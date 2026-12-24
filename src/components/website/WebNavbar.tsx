@@ -34,21 +34,19 @@ export function WebNavbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-black/90 backdrop-blur-2xl border-b border-slate-200/80 dark:border-white/10">
-        <div className="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-4">
+      <header className="me-header me-web-nav fixed top-0 left-0 right-0 z-50">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           
           {/* Left: Brand Logo & Primary Navigation */}
           <div className="flex items-center gap-8 lg:gap-10">
             <Link to="/" className="flex items-center gap-1.5 group shrink-0">
               <div className="logo-text flex items-baseline tracking-tighter">
-                <span className="font-black text-slate-900 dark:text-white text-2xl uppercase tracking-tight">MAD</span>
-                <span className="font-black text-orange-500 text-2xl uppercase tracking-tight">EATER</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-orange-500 ml-1 group-hover:scale-150 transition-transform" />
+                <span className="me-brand-name">madeater</span><span className="me-brand-dot">.</span>
               </div>
             </Link>
 
             {/* Desktop Navigation Links (Clean, Minimalist, No icon noise) */}
-            <nav className="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-white/60">
+            <nav className="hidden xl:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-white/60">
               <Link to="/dishes" className="hover:text-slate-950 dark:hover:text-white transition-colors">
                 Dishes
               </Link>
@@ -68,13 +66,13 @@ export function WebNavbar() {
           </div>
 
           {/* Right Action Stack (Minimal, neat, uncrowded) */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
             
             {/* Quick Search */}
             <button
               onClick={() => setIsSearchOpen(true)}
               className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-white/60 hover:text-slate-950 dark:hover:text-white transition-all cursor-pointer"
-              title="Search dishes & restaurants (Ctrl+K)"
+              aria-label="Search" title="Search dishes & restaurants (Ctrl+K)"
             >
               <Search size={13} />
               <span className="hidden sm:inline">Search</span>
@@ -84,8 +82,8 @@ export function WebNavbar() {
             {/* AI Assistant Pill */}
             <button
               onClick={() => setIsAIOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-orange-50 hover:bg-orange-100/80 dark:bg-white/5 dark:hover:bg-white/10 border border-orange-200/80 dark:border-white/10 hover:border-orange-500/50 text-orange-700 dark:text-white/80 hover:text-orange-900 dark:hover:text-orange-400 text-xs font-semibold transition-all cursor-pointer"
-              title="Ask Chef AI"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-orange-50 hover:bg-orange-100/80 dark:bg-white/5 dark:hover:bg-white/10 border border-orange-200/80 dark:border-white/10 hover:border-orange-500/50 text-orange-700 dark:text-white/80 hover:text-orange-900 dark:hover:text-orange-400 text-xs font-semibold transition-all cursor-pointer"
+              aria-label="Ask Chef AI" title="Ask Chef AI"
             >
               <Sparkles size={13} className="text-orange-500 dark:text-orange-400" />
               <span className="hidden sm:inline">Ask Chef AI</span>
@@ -97,17 +95,20 @@ export function WebNavbar() {
                 if (!user) { login(); return; }
                 setIsLogModalOpen(true);
               }}
-              className="flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-orange-500 dark:bg-white dark:hover:bg-orange-500 text-white dark:text-black hover:text-white dark:hover:text-black font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-sm active:scale-95"
+              className="me-primary me-web-log flex items-center gap-1 px-3 py-2 rounded-xl font-semibold text-xs cursor-pointer"
             >
               <Plus size={13} className="stroke-[3]" />
               <span>Log</span>
             </button>
 
             {/* Mode Switcher Slider (Web / App Mode) */}
-            <div className="hidden sm:block">
+            <div className="hidden xl:block">
               <ModeSwitcher />
             </div>
 
+            <button type="button" className="me-icon-button xl:hidden" aria-label={isMobileNavOpen ? "Close navigation" : "Open navigation"} aria-expanded={isMobileNavOpen} aria-controls="me-web-menu" onClick={() => setIsMobileNavOpen(v => !v)}>
+              {isMobileNavOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
             {/* User Profile / Login */}
             {user ? (
               <div className="relative ml-1">
@@ -177,7 +178,7 @@ export function WebNavbar() {
             ) : (
               <button
                 onClick={() => login()}
-                className="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+                className="me-secondary px-3 py-2 rounded-xl font-semibold text-xs cursor-pointer whitespace-nowrap"
               >
                 Sign In
               </button>
@@ -188,8 +189,12 @@ export function WebNavbar() {
 
         {/* Mobile Navigation Drawer */}
         {isMobileNavOpen && (
-          <div className="xl:hidden bg-zinc-950/95 border-b border-white/10 px-6 py-4 backdrop-blur-2xl animate-in slide-in-from-top-2 duration-200">
-            <nav className="flex flex-col gap-3 text-sm font-bold uppercase tracking-wider text-white/80">
+          <div id="me-web-menu" className="xl:hidden bg-zinc-950/95 border-b border-white/10 px-6 py-4 backdrop-blur-2xl animate-in slide-in-from-top-2 duration-200">
+            <nav className="flex flex-col gap-1 text-sm font-semibold text-white/80">
+              <Link to="/app" onClick={() => setIsMobileNavOpen(false)} className="flex items-center gap-3 py-3 px-3 rounded-xl"><Smartphone size={16} />App view</Link>
+              <button onClick={() => { setIsMobileNavOpen(false); setIsSettingsOpen(true); }} className="flex items-center gap-3 py-3 px-3 rounded-xl text-left"><Settings size={16} />Settings</button>
+              <button onClick={() => { setIsMobileNavOpen(false); if (!user) login(); else setIsLogModalOpen(true); }} className="flex items-center gap-3 py-3 px-3 rounded-xl text-left"><Plus size={16} />Log a meal</button>
+              <button onClick={() => { setIsMobileNavOpen(false); setIsAIOpen(true); }} className="flex items-center gap-3 py-3 px-3 rounded-xl text-left"><Sparkles size={16} />Ask Chef AI</button>
               <Link 
                 to="/dishes" 
                 onClick={() => setIsMobileNavOpen(false)}
