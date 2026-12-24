@@ -2,7 +2,7 @@ name: Android release validation
 
 on:
   push:
-    branches: ['release/android-1.1.8']
+    branches: ['main', 'release/**', 'fix/android-*']
   workflow_dispatch:
 
 permissions:
