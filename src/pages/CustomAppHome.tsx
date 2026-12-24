@@ -216,15 +216,15 @@ export function CustomAppHome() {
                 </div>
               ) : displayedReviews.length === 0 ? (
                 <div className="me-empty py-16 px-5 text-center space-y-3">
-                  <p className="me-editorial text-xl">No reviews yet</p>
+                  <p className="me-editorial text-xl">{feedTab === "following" ? "Your following feed is empty" : "No reviews yet"}</p>
                   <p className="text-xs text-white/40 max-w-sm mx-auto">
-                    Log a meal or switch feeds to discover more.
+                    {feedTab === "following" ? "Follow food lovers to see their latest reviews here." : "Share your first food experience with the community."}
                   </p>
                   <button
-                    onClick={() => setIsLogModalOpen(true)}
+                    onClick={() => feedTab === "following" ? navigate("/app/critics") : user ? setIsLogModalOpen(true) : login()}
                     className="me-primary px-6 py-3 rounded-full font-semibold text-sm cursor-pointer"
                   >
-                    Log a meal
+                    {feedTab === "following" ? "Find food lovers" : "Log a meal"}
                   </button>
                 </div>
               ) : (

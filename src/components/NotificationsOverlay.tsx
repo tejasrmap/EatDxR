@@ -240,11 +240,11 @@ export const NotificationsOverlay: React.FC<NotificationsOverlayProps> = ({
   const unreadTotal = notifications.filter(n => !n.isRead).length;
 
   return createPortal(
-    <div className="fixed inset-0 z-[99999] flex items-center justify-center overflow-hidden pointer-events-auto bg-black select-none">
-      <div className="relative w-full h-full md:max-w-xl md:h-[92vh] md:rounded-3xl bg-[#09090b] text-white border-0 md:border md:border-white/10 shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-200">
+    <div className="me-overlay fixed inset-0 z-[99999] flex items-center justify-center overflow-hidden pointer-events-auto select-none">
+      <div role="dialog" aria-modal="true" aria-label="Notifications" className="me-overlay-panel relative w-full h-full md:max-w-xl md:h-[92vh] md:rounded-3xl border-0 md:border md:border-white/10 shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-right duration-200">
         
         {/* Instagram Header */}
-        <div className="sticky top-0 z-20 bg-[#09090b]/95 backdrop-blur-xl px-4 py-3.5 border-b border-white/[0.08] flex items-center justify-between">
+        <div className="sticky top-0 z-20 me-overlay-surface backdrop-blur-xl px-4 py-3.5 border-b border-white/[0.08] flex items-center justify-between">
           <div className="flex items-center gap-3.5 min-w-0">
             <button 
               type="button"
@@ -252,13 +252,13 @@ export const NotificationsOverlay: React.FC<NotificationsOverlayProps> = ({
                 triggerHaptic();
                 onClose();
               }} 
-              className="w-10 h-10 -ml-1 rounded-full flex items-center justify-center hover:bg-white/10 active:scale-90 transition-all cursor-pointer text-white"
+              className="w-10 h-10 -ml-1 rounded-full flex items-center justify-center hover:bg-white/10 active:scale-90 transition-all cursor-pointer me-overlay-text"
               title="Back"
               aria-label="Back"
             >
               <ArrowLeft size={22} className="stroke-[2.2]" />
             </button>
-            <h1 className="text-base sm:text-lg font-bold tracking-tight text-white truncate flex items-center gap-2">
+            <h1 className="text-base sm:text-lg font-bold tracking-tight me-overlay-text truncate flex items-center gap-2">
               Notifications
               {unreadTotal > 0 && (
                 <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
@@ -269,10 +269,10 @@ export const NotificationsOverlay: React.FC<NotificationsOverlayProps> = ({
           {unreadTotal > 0 && (
             <button
               onClick={handleMarkAllRead}
-              className="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-300 hover:text-white flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+              className="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold me-overlay-muted hover:text-white flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
               title="Mark all as read"
             >
-              <CheckCheck size={14} className="text-orange-400" />
+              <CheckCheck size={14} className="me-overlay-accent" />
               <span>Read all</span>
             </button>
           )}
@@ -289,8 +289,8 @@ export const NotificationsOverlay: React.FC<NotificationsOverlayProps> = ({
               }}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-tight transition-all shrink-0 cursor-pointer ${
                 filter === tab 
-                  ? "bg-white text-black shadow-md font-bold" 
-                  : "bg-[#18181b] text-zinc-400 hover:text-white border border-white/[0.08]"
+                  ? "me-overlay-primary shadow-md font-bold" 
+                  : "me-overlay-card me-overlay-muted hover:text-white border border-white/[0.08]"
               }`}
             >
               {tab === "ALL" ? "All Activity" : tab.charAt(0) + tab.slice(1).toLowerCase()}
@@ -301,12 +301,12 @@ export const NotificationsOverlay: React.FC<NotificationsOverlayProps> = ({
         {/* Notifications Stream */}
         <div className="flex-1 overflow-y-auto px-4 py-2 space-y-5 scrollbar-hide">
           {filtered.length === 0 ? (
-            <div className="h-64 flex flex-col items-center justify-center text-center space-y-2 text-zinc-500">
-              <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-400">
+            <div className="h-64 flex flex-col items-center justify-center text-center space-y-2 me-overlay-muted">
+              <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center me-overlay-muted">
                 <Heart size={22} className="stroke-1" />
               </div>
-              <p className="text-sm font-semibold text-zinc-300">No activity yet</p>
-              <p className="text-xs text-zinc-500 max-w-xs">
+              <p className="text-sm font-semibold me-overlay-muted">No activity yet</p>
+              <p className="text-xs me-overlay-muted max-w-xs">
                 When critics like your food reviews or start following you, you'll see them here.
               </p>
             </div>
@@ -317,7 +317,7 @@ export const NotificationsOverlay: React.FC<NotificationsOverlayProps> = ({
 
               return (
                 <div key={group} className="space-y-2">
-                  <h3 className="text-xs font-bold text-zinc-400 px-1 pt-1 tracking-tight">
+                  <h3 className="text-xs font-bold me-overlay-muted px-1 pt-1 tracking-tight">
                     {group}
                   </h3>
 
@@ -341,13 +341,13 @@ export const NotificationsOverlay: React.FC<NotificationsOverlayProps> = ({
                               className="w-11 h-11 rounded-full object-cover border border-white/15"
                             />
                           ) : (
-                            <div className="w-11 h-11 rounded-full bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-orange-400 font-bold text-sm">
+                            <div className="w-11 h-11 rounded-full bg-orange-500/20 border border-orange-500/30 flex items-center justify-center me-overlay-accent font-bold text-sm">
                               {notif.actorName.charAt(0)}
                             </div>
                           )}
 
                           {/* Type Badge */}
-                          <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center border-2 border-[#09090b] text-white text-[10px]">
+                          <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center border-2 border-[#09090b] me-overlay-text text-[10px]">
                             {notif.type === "LIKE" && (
                               <div className="w-full h-full rounded-full bg-rose-500 flex items-center justify-center">
                                 <Heart size={10} className="fill-white" />
@@ -373,8 +373,8 @@ export const NotificationsOverlay: React.FC<NotificationsOverlayProps> = ({
 
                         {/* Content text */}
                         <div className="flex-1 min-w-0 pr-1">
-                          <p className="text-xs text-zinc-200 leading-snug">
-                            <span className="font-bold text-white hover:underline">
+                          <p className="text-xs me-overlay-text leading-snug">
+                            <span className="font-bold me-overlay-text hover:underline">
                               {notif.actorUsername || notif.actorName}
                             </span>{" "}
                             {notif.type === "LIKE" && "liked your review of "}
@@ -383,7 +383,7 @@ export const NotificationsOverlay: React.FC<NotificationsOverlayProps> = ({
                             {notif.type === "VISIT" && "Trending: "}
                             
                             {notif.commentText ? (
-                              <span className="text-zinc-300 italic">
+                              <span className="me-overlay-muted italic">
                                 "{notif.commentText.length > 50 ? notif.commentText.slice(0, 50) + '...' : notif.commentText}"
                               </span>
                             ) : notif.targetTitle ? (
@@ -392,7 +392,7 @@ export const NotificationsOverlay: React.FC<NotificationsOverlayProps> = ({
                               </span>
                             ) : null}
                             
-                            <span className="text-zinc-500 text-[11px] ml-1.5 whitespace-nowrap">
+                            <span className="me-overlay-muted text-[11px] ml-1.5 whitespace-nowrap">
                               {notif.timestamp}
                             </span>
                           </p>
@@ -406,8 +406,8 @@ export const NotificationsOverlay: React.FC<NotificationsOverlayProps> = ({
                               onClick={(e) => handleToggleFollow(notif, e)}
                               className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer ${
                                 notif.isFollowing
-                                  ? "bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10"
-                                  : "bg-orange-500 hover:bg-orange-600 text-white shadow-sm"
+                                  ? "bg-zinc-800 hover:bg-zinc-700 me-overlay-text border border-white/10"
+                                  : "me-overlay-primary shadow-sm"
                               }`}
                             >
                               {notif.isFollowing ? "Following" : "Follow"}

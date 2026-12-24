@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Search, Sparkles, ArrowLeft, Heart, Send } from "lucide-react";
+import { Search, Sparkles, ArrowLeft, Heart, Send, Settings } from "lucide-react";
 import { useAuth } from "../../App";
 import { useTheme } from "../ThemeProvider";
 import { SearchOverlay } from "../SearchOverlay";
@@ -60,7 +60,7 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
   return (
     <>
       {!hideBar && <header className="me-header sticky top-0 left-0 right-0 z-40">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+        <div className="me-header-inner max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
           
           {/* Left: Back button OR App Brand */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -97,7 +97,7 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
           </div>
 
           {/* Right Action Icons (Clean Search + Profile Dropdown) */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="me-header-actions flex items-center gap-1 sm:gap-3 shrink-0">
             {/* Mode Switcher Slider for Laptop (Web / App Mode) */}
             <div className="hidden sm:block">
               <ModeSwitcher />
@@ -147,7 +147,11 @@ export function AppHeader({ currentCity = "Hyderabad", onCityChange, showBack = 
               )}
             </button>
 
-            {/* Instagram Direct Messages (DMs) Bar */}
+            <button type="button" onClick={() => { triggerHaptic(); window.dispatchEvent(new Event("madeater_open_settings")); }} className="me-icon-button me-mobile-settings lg:hidden shrink-0 rounded-full" aria-label="Settings" title="Settings">
+              <Settings size={21} strokeWidth={1.7} />
+            </button>
+
+            {/* Direct Messages */}
             <button
               onClick={() => { 
                 triggerHaptic(); 

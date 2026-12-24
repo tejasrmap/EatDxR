@@ -304,7 +304,7 @@ export const StoryCreatorModal: React.FC<StoryCreatorModalProps> = ({
 
         {/* Bottom Control Drawer / Sticker Studio */}
         {mediaUrl && (
-          <div className="bg-[#121215] border-t border-white/10 p-3 sm:p-4 space-y-3">
+          <div className="me-themed-control-surface border-t border-white/10 p-3 sm:p-4 space-y-3">
             
             {/* Tabs: Stickers vs Caption */}
             <div className="flex items-center gap-2 bg-black/50 p-1 rounded-xl border border-white/10">

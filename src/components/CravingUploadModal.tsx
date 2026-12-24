@@ -448,7 +448,7 @@ export function CravingUploadModal({ isOpen, onClose }: CravingUploadModalProps)
 
                     {/* Autocomplete Dropdown */}
                     {showDropdown && searchResults.length > 0 && (
-                      <div className="absolute top-full left-0 right-0 mt-1 bg-[#141418] border border-white/15 rounded-xl shadow-2xl max-h-48 overflow-y-auto z-50 divide-y divide-white/5">
+                      <div className="absolute top-full left-0 right-0 mt-1 me-themed-control-surface border border-white/15 rounded-xl shadow-2xl max-h-48 overflow-y-auto z-50 divide-y divide-white/5">
                         {searchResults.map((res) => (
                           <button
                             key={res.id}
