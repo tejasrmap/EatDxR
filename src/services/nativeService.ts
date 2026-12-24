@@ -2,7 +2,6 @@ import { Capacitor } from '@capacitor/core';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { Geolocation } from '@capacitor/geolocation';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
-import { StatusBar, Style } from '@capacitor/status-bar';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { PushNotifications, Token, ActionPerformed } from '@capacitor/push-notifications';
 
@@ -287,18 +286,10 @@ export async function sendSelfTestPush(userName?: string): Promise<{ success: bo
 }
 
 /**
- * Configure native Android status bar, splash screen, and push notifications
+ * Configure native splash screen and push notifications. System bars are managed by ThemeProvider.
  */
 export async function initializeNativeApp(userId?: string): Promise<void> {
   if (!isNative) return;
-
-  try {
-    const light = document.documentElement.classList.contains('light');
-    await StatusBar.setStyle({ style: light ? Style.Light : Style.Dark });
-    await StatusBar.setBackgroundColor({ color: light ? '#fffaf4' : '#1b1d20' });
-  } catch (e) {
-    console.warn("StatusBar setup warning:", e);
-  }
 
   try {
     await SplashScreen.hide();

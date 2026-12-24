@@ -1,5 +1,4 @@
-import { Capacitor } from "@capacitor/core";
-import { StatusBar, Style } from "@capacitor/status-bar";
+import { Capacitor, SystemBars, SystemBarsStyle } from "@capacitor/core";
 import React, { createContext, useContext, useEffect, useState } from "react";
 
 type Theme = "dark" | "light" | "system";
@@ -39,11 +38,11 @@ export function ThemeProvider({
       const current = theme === "system" ? (media.matches ? "dark" : "light") : theme;
       root.classList.remove("light", "dark");
       root.classList.add(current);
+      root.classList.toggle("madeater-android", Capacitor.getPlatform() === "android");
       const color = current === "dark" ? "#1b1d20" : "#fffaf4";
       document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
       if (Capacitor.isNativePlatform()) {
-        StatusBar.setStyle({ style: current === "dark" ? Style.Dark : Style.Light }).catch(() => {});
-        StatusBar.setBackgroundColor({ color }).catch(() => {});
+        SystemBars.setStyle({ style: current === "dark" ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
       }
     };
     apply();

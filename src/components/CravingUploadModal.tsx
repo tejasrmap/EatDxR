@@ -226,7 +226,7 @@ export function CravingUploadModal({ isOpen, onClose }: CravingUploadModalProps)
   if (!isOpen) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-2.5 sm:p-4 pt-[calc(env(safe-area-inset-top,0px)+0.5rem)] pb-[calc(env(safe-area-inset-bottom,0px)+0.5rem)]">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-2.5 sm:p-4 pt-[calc(var(--me-safe-top)+0.5rem)] pb-[calc(var(--me-safe-bottom)+0.5rem)]">
       {/* Backdrop */}
       <motion.div
         initial={{ opacity: 0 }}

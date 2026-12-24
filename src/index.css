@@ -780,3 +780,44 @@ html.light .me-overlay .me-overlay-danger { color: #b91c36; }
   .me-overlay .me-settings-row { padding-inline: .55rem; gap: .35rem; }
   .me-overlay .me-settings-icon { width: 2rem; height: 2rem; }
 }
+
+/* Capacitor 8 SystemBars supplies corrected safe areas on Android. The standard
+   env() values remain the fallback for browsers and iOS. Older Android WebViews
+   with a fitted viewport report zero insets, so padding is not doubled. */
+:root {
+  --me-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --me-safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --me-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --me-safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+}
+html.madeater-android { --me-system-surface: #1b1d20; background: var(--me-system-surface); }
+html.light.madeater-android { --me-system-surface: #fffaf4; }
+html.madeater-android body {
+  padding-top: var(--me-safe-top);
+  padding-left: var(--me-safe-left);
+  padding-right: var(--me-safe-right);
+  background: var(--me-system-surface) !important;
+}
+html.madeater-android body:has(.me-cinema) { padding-top: 0; }
+html.madeater-android body::before {
+  content: "";
+  position: fixed;
+  z-index: 100001;
+  pointer-events: none;
+  inset: 0 0 auto;
+  height: var(--me-safe-top);
+  background: var(--me-system-surface);
+}
+html.madeater-android .me-overlay { padding-inline: var(--me-safe-left) var(--me-safe-right); }
+@media (max-width: 767px) {
+  html.madeater-android .me-overlay .me-overlay-panel,
+  html.madeater-android .me-safe-full-panel {
+    padding-top: var(--me-safe-top);
+    padding-bottom: var(--me-safe-bottom);
+  }
+  html.madeater-android .me-safe-full-panel {
+    padding-left: var(--me-safe-left);
+    padding-right: var(--me-safe-right);
+    max-height: 100dvh;
+  }
+}

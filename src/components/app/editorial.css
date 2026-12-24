@@ -456,3 +456,17 @@ html.light .me-splash .me-splash-dot { color:#b53b16; }
   .madeater-app .me-shortcut, .madeater-app .me-dock-tab, .madeater-app .me-action-row { transition:none; }
   .madeater-app .me-shortcut:hover { transform:none; }
 }
+
+/* Keep sticky controls and the dock within Android's inset-aware WebView. */
+html.madeater-android .me-header { top:var(--me-safe-top); }
+html.madeater-android .me-feed-tabs { top:calc(4rem + var(--me-safe-top)); }
+html.madeater-android .me-profile-tabs { top:var(--me-safe-top); }
+html.madeater-android .me-profile { padding-top:.75rem; }
+html.madeater-android .me-dock-wrap {
+  padding-bottom:var(--me-safe-bottom);
+  padding-left:var(--me-safe-left);
+  padding-right:var(--me-safe-right);
+}
+html.madeater-android .madeater-native-shell { --me-dock-space:calc(5.5rem + var(--me-safe-bottom)); }
+html.madeater-android .me-auth-sheet { padding-bottom:max(2rem,var(--me-safe-bottom)); }
+html.madeater-android #app-community-feed { scroll-margin-top:calc(5rem + var(--me-safe-top)); }

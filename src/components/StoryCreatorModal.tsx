@@ -144,7 +144,7 @@ export const StoryCreatorModal: React.FC<StoryCreatorModalProps> = ({
         className="hidden" 
       />
 
-      <div className="relative w-full h-full sm:max-w-md sm:h-[92vh] sm:rounded-3xl bg-zinc-950 border border-white/10 overflow-hidden flex flex-col justify-between shadow-2xl">
+      <div className="me-safe-full-panel relative w-full h-full sm:max-w-md sm:h-[92vh] sm:rounded-3xl bg-zinc-950 border border-white/10 overflow-hidden flex flex-col justify-between shadow-2xl">
         
         {/* Top Header Bar */}
         <div className="relative z-30 flex items-center justify-between p-4 bg-gradient-to-b from-black/80 to-transparent">

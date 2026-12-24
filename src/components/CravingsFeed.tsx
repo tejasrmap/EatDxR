@@ -63,7 +63,7 @@ export function CravingsFeed() {
     <div className="me-reels h-[100dvh] w-full bg-black text-white relative flex flex-col items-center justify-start overflow-hidden select-none">
       
       {/* Top Floating Control Bar (Translucent Glass, positioned below notch) */}
-      <div className="absolute top-[calc(env(safe-area-inset-top,0px)+0.75rem)] inset-x-0 z-40 w-full max-w-md lg:max-w-xl mx-auto px-3 flex flex-col items-center gap-1.5 pointer-events-none">
+      <div className="absolute top-[calc(var(--me-safe-top)+0.75rem)] inset-x-0 z-40 w-full max-w-md lg:max-w-xl mx-auto px-3 flex flex-col items-center gap-1.5 pointer-events-none">
         <div className="me-cravings-top w-full flex items-center justify-between pointer-events-auto px-3.5 py-2">
           <div className="flex items-center gap-2">
 
