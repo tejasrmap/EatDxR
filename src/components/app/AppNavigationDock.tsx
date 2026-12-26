@@ -205,9 +205,9 @@ export function AppNavigationDock() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 120, scale: 0.95 }}
               transition={{ type: 'spring', damping: 26, stiffness: 320 }}
-              role="dialog" aria-label="Create or explore" aria-modal="true" className="me-create-sheet fixed left-3 right-3 max-w-md mx-auto rounded-3xl p-4 z-[210]"
+              role="dialog" aria-label="Create a post" aria-modal="true" className="me-create-sheet fixed left-3 right-3 max-w-md mx-auto rounded-3xl p-4 z-[210]"
             >
-              <div className="flex justify-between items-center mb-3"><h2 className="me-editorial text-2xl">Create or explore</h2><button aria-label="Close creation menu" onClick={() => setShowActionMenu(false)} className="me-icon-button rounded-full text-xl">×</button></div>
+              <div className="flex justify-between items-center mb-3"><h2 className="me-editorial text-2xl">Create a post</h2><button aria-label="Close creation menu" onClick={() => setShowActionMenu(false)} className="me-icon-button rounded-full text-xl">×</button></div>
               
               <div className="space-y-2">
                 {/* 1. Log an Eat */}
@@ -241,83 +241,14 @@ export function AppNavigationDock() {
                     <Video size={20} />
                   </div>
                   <div>
-                    <span className="block text-sm font-semibold text-white">Share a food video</span>
-                    <span className="text-xs text-white/60">Post a short craving or reaction</span>
+                    <span className="block text-sm font-semibold text-white">Post a food video</span>
+                    <span className="text-xs text-white/60">Share a short Cravings video</span>
                   </div>
                 </button>
 
-                <h3 className="me-create-more">More to explore</h3>
-                {/* 3. Craving Matcher */}
-                <button
-                  onClick={() => {
-                    triggerHaptic();
-                    setIsMatcherOpen(true);
-                    setShowActionMenu(false);
-                  }}
-                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center shrink-0">
-                    <Flame size={20} />
-                  </div>
-                  <div>
-                    <span className="block text-sm font-semibold text-white">Craving Matcher</span>
-                    <span className="text-xs text-white/60">Swipe dishes solo or live with friends</span>
-                  </div>
-                </button>
-
-                {/* 4. Food Crawls & Trails */}
-                <button
-                  onClick={() => {
-                    triggerHaptic();
-                    navigate('/app/trails');
-                    setShowActionMenu(false);
-                  }}
-                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
-                    <Navigation size={20} />
-                  </div>
-                  <div>
-                    <span className="block text-sm font-semibold text-white">Food Crawls & Trails</span>
-                    <span className="text-xs text-white/60">Explore curated multi-stop food itineraries</span>
-                  </div>
-                </button>
-
-                {/* 5. Food Lists */}
-                <button
-                  onClick={() => {
-                    triggerHaptic();
-                    navigate('/app/lists');
-                    setShowActionMenu(false);
-                  }}
-                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-                    <Bookmark size={20} />
-                  </div>
-                  <div>
-                    <span className="block text-sm font-semibold text-white">Food Lists & Guides</span>
-                    <span className="text-xs text-white/60">Curated bucket lists and saved culinary spots</span>
-                  </div>
-                </button>
-
-                {/* 6. Taste DNA Quiz */}
-                <button
-                  onClick={() => {
-                    triggerHaptic();
-                    setIsQuizOpen(true);
-                    setShowActionMenu(false);
-                  }}
-                  className="me-action-row w-full flex items-center gap-3.5 p-3 active:scale-98 transition-all text-left group cursor-pointer"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
-                    <Dna size={20} />
-                  </div>
-                  <div>
-                    <span className="block text-sm font-semibold text-white">Taste DNA Quiz</span>
-                    <span className="text-xs text-white/60">Discover your unique flavor fingerprint</span>
-                  </div>
-                </button>
+                <Link to="/app/explore" onClick={() => setShowActionMenu(false)} className="me-create-explore-link">
+                  <Compass size={18} aria-hidden="true" /> Find more tools in Discover <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </motion.div>
           </>

@@ -31,19 +31,13 @@ export function DishesDirectory() {
   return (
     <div className="me-directory min-h-screen bg-black text-white pt-2 sm:pt-6 pb-20 sm:pb-16 px-3.5 sm:px-6 max-w-7xl mx-auto">
       
-      {isAppMode && <div className="mb-7 pt-4">
-        <h1 className="me-editorial text-3xl mb-4">Explore</h1>
-        <div className="me-discovery-grid grid grid-cols-2 gap-x-5">
-          {[{path:"/restaurants", label:"Restaurants", Icon:Utensils}, {path:"/map", label:"Food radar", Icon:MapPin}, {path:"/critics", label:"Critics", Icon:Users}, {path:"/lists", label:"Guides", Icon:Bookmark}, {path:"/trails", label:"Food trails", Icon:Navigation}, {path:"/journal", label:"Diary", Icon:Trophy}].map(({path,label,Icon}) => <Link className="me-discovery-tile" key={path} to={getAppUrl(path)} onClick={() => triggerHaptic()}><Icon size={19} strokeWidth={1.65}/><span>{label}</span><ArrowRight size={15} className="me-discovery-arrow" /></Link>)}
-        </div>
-      </div>}
       {/* Compact Header */}
       <div className={`flex flex-col mb-4 sm:mb-8 ${isAppMode ? "items-start text-left" : "items-center text-center"}`}>
         {!isAppMode && <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-[10px] font-black uppercase tracking-widest mb-1.5">
           <Utensils size={11} />
           <span>The Dish Graph</span>
         </div>}
-        <h2 className="me-editorial text-2xl sm:text-3xl mb-1">Signature dishes</h2>
+        <h1 className="me-editorial text-2xl sm:text-3xl mb-1">Signature dishes</h1>
         {!isAppMode && <p className="text-white/50 text-[11px] sm:text-xs font-serif italic max-w-lg px-2">
           Madeater rates individual dishes—not just venues. Discover where to eat the finest biryanis, dosas, and seafood.
         </p>}
@@ -81,7 +75,7 @@ export function DishesDirectory() {
         </div>
       </div>
 
-      {loading ? <p role="status" className="py-10 text-center me-muted">Loading dishes…</p> : filteredDishes.length === 0 ? <p className="py-10 text-center me-muted">No dishes found. Try a different search or cuisine.</p> : null}
+      {loading ? <p role="status" className="py-10 text-center me-muted">Loading dishes…</p> : filteredDishes.length === 0 ? <p className="py-10 text-center me-muted">No dishes found. Try a different search or cuisine. <button type="button" className="me-reset-filters" onClick={() => { setSearch(""); setSelectedCuisine("All"); }}>Clear filters</button></p> : null}
       {/* Dish Grid */}
       <div className={`grid gap-x-3 gap-y-6 sm:gap-5 ${isAppMode ? "grid-cols-2 lg:grid-cols-3" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"}`}>
         {filteredDishes.map((dish) => (

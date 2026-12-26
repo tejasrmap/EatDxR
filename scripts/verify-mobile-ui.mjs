@@ -92,6 +92,39 @@ try {
     assert.ok(Math.abs(state.dock.bottom-state.height)<2, 'Dock anchored to viewport bottom');
     assert.ok(state.tabs.every(t=>t.bottom<=state.height-23), 'Tabs clear gesture inset');
     assert.ok(state.scrollWidth<=state.width+1, 'No horizontal overflow');
+    await waitFor(() => evaluate("!!document.querySelector('.me-home-search-main') && !!document.querySelector('#app-community-feed')"), 'social home');
+    const home = await evaluate(`(() => {
+      const feed = document.querySelector('#app-community-feed').getBoundingClientRect();
+      const dock = document.querySelector('.me-dock-wrap').getBoundingClientRect();
+      const links = [...document.querySelectorAll('.me-discover-compact .me-shortcut')];
+      return { feed:feed.top, dock:dock.top, routes:links.map(a=>a.getAttribute('href')), targets:links.map(a=>[a.clientWidth,a.clientHeight]) };
+    })()`);
+    assert.ok(home.feed < home.dock - 44, 'Community feed within first viewport');
+    assert.deepEqual(home.routes, ['/app/dishes','/app/restaurants','/app/map','/app/lists']);
+    assert.ok(home.targets.every(([w,h])=>w>=44 && h>=44),'Discovery touch targets');
+    await evaluate("document.querySelector('.me-home-search-main').click()");
+    await waitFor(()=>evaluate("!!document.querySelector('.me-search-dialog')"),'search dialog');
+    await sleep(350);
+    const search = await evaluate(`(() => {
+      const panel=document.querySelector('.me-search-dialog'),r=panel.getBoundingClientRect();
+      return {top:r.top,bottom:r.bottom,height:innerHeight,filters:[...panel.querySelectorAll('.me-search-filters button')].map(b=>b.textContent),routes:[...panel.querySelectorAll('.me-search-browse a')].map(a=>a.getAttribute('href'))};
+    })()`);
+    assert.ok(search.top>=23 && search.bottom<=search.height-23,'Search respects safe areas');
+    assert.deepEqual(search.filters,['All','Dishes','Restaurants','People']);
+    assert.deepEqual(search.routes,['/app/dishes','/app/restaurants','/app/critics']);
+    await evaluate("document.querySelector('.me-search-suggestions button').click()");
+    await waitFor(()=>evaluate("document.querySelector('.me-search-input-wrap input').value === 'Biryani'"),'suggested query');
+    await evaluate("document.querySelectorAll('.me-search-filters button')[1].click()");
+    await waitFor(()=>evaluate("document.querySelectorAll('.me-search-filters button')[1].getAttribute('aria-pressed') === 'true'"),'Dish result filter');
+    await metrics(width, 430);
+    await sleep(400);
+    assert.ok(await evaluate("document.querySelector('.me-search-dialog').getBoundingClientRect().bottom <= innerHeight + 1"), 'Search stays in short viewport');
+    await evaluate("document.querySelector('[aria-label=\"Clear search\"]').click()");
+    await waitFor(()=>evaluate("document.querySelector('.me-search-input-wrap input').value === ''"),'clear query');
+    await evaluate("document.querySelector('[aria-label=\"Close search\"]').click()");
+    await waitFor(()=>evaluate("!document.querySelector('.me-search-dialog')"),'close search');
+    await metrics(width,780);
+    await sleep(250);
     await evaluate("document.querySelector('.me-dock > button:last-child')?.click()");
     await waitFor(()=>evaluate("!!document.querySelector('.me-auth-sheet[role=dialog]')"),'sign-in sheet');
     await sleep(400);
@@ -106,9 +139,17 @@ try {
     assert.ok(await evaluate(`(() => { const d=document.querySelector('.me-auth-sheet'); return d.getBoundingClientRect().bottom<=innerHeight+1 && d.scrollHeight>d.clientHeight; })()`),'Short keyboard-sized viewport keeps form scrollable');
     await evaluate("document.querySelector('.me-auth-close').click()");
     await waitFor(()=>evaluate("!document.querySelector('.me-auth-sheet')"), 'close sign in');
-    console.log('PASS: light mobile layout and auth at '+width+'px');
+    console.log('PASS: social Home, search and auth at '+width+'px');
   }
   await metrics(390,780);
+  await evaluate("document.querySelector('.me-dock a[href=\"/app/explore\"]').click()");
+  await waitFor(()=>evaluate("!!document.querySelector('.me-explore-hub')"),'Discover hub');
+  assert.ok(await evaluate("document.querySelectorAll('.me-tool-row').length === 6"),'All discovery tools accessible');
+  await evaluate("document.querySelector('.me-explore-hub a[href=\"/app/dishes\"]').click()");
+  await waitFor(()=>evaluate("!!document.querySelector('input[aria-label=\"Search dishes\"]')"),'Dish directory');
+  assert.ok(await evaluate("!document.querySelector('.me-directory .me-discovery-grid')"),'No redundant discovery menu');
+  await evaluate("document.querySelector('.me-dock a[href=\"/app\"]').click()");
+  await waitFor(()=>evaluate("!!document.querySelector('.me-home-search-main')"),'Return Home');
   await evaluate("localStorage.setItem('eatdxr-theme','dark')");
   await call('Page.reload');
   await waitFor(()=>evaluate("document.documentElement.classList.contains('dark') && !!document.querySelector('.me-dock')"),'dark theme');

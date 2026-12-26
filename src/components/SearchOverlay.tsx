@@ -1,304 +1,189 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { Search, X, User as UserIcon, UtensilsCrossed, MapPin, Loader2, ArrowRight } from "lucide-react";
-
-import { User, Restaurant } from "../types";
+import { Search, X, User as UserIcon, UtensilsCrossed, Loader2, ChevronRight, Soup, Plus } from "lucide-react";
+import { User, Restaurant, DishEntity } from "../types";
 import { Link, useNavigate } from "react-router-dom";
 import { searchRestaurants } from "../services/mapsService";
-import { searchProfiles, searchRestaurants as searchRestaurantsSupabase } from "../services/supabaseService";
+import { searchProfiles, searchRestaurants as searchRestaurantsSupabase, getDishes } from "../services/supabaseService";
 import { AddRestaurantModal } from "./AddRestaurantModal";
+import { useAppUrl } from "../hooks/useAppUrl";
 
 interface SearchOverlayProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
+const FILTERS = ["All", "Dishes", "Restaurants", "People"] as const;
+type Filter = typeof FILTERS[number];
+type Place = Restaurant & { isAiGenerated?: boolean };
+const SUGGESTIONS = ["Biryani", "Dosa", "Pizza", "Coffee"];
+
 export const SearchOverlay: React.FC<SearchOverlayProps> = ({ isOpen, onClose }) => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [userResults, setUserResults] = useState<User[]>([]);
-  const [restaurantResults, setRestaurantResults] = useState<Restaurant[]>([]);
-  const [isSearching, setIsSearching] = useState(false);
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const searchInputRef = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<Filter>("All");
+  const [people, setPeople] = useState<User[]>([]);
+  const [places, setPlaces] = useState<Place[]>([]);
+  const [dishes, setDishes] = useState<DishEntity[]>([]);
+  const [searching, setSearching] = useState(false);
+  const [catalogLoading, setCatalogLoading] = useState(false);
+  const [searchError, setSearchError] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
+  const [addName, setAddName] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  const layerRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   const navigate = useNavigate();
+  const { getAppUrl } = useAppUrl();
+  const term = query.trim().replace(/^@/, "");
+  const dishMatches = useMemo(() => {
+    const q = term.toLowerCase();
+    return q.length < 2 || query.trim().startsWith("@") ? [] : dishes.filter(d =>
+      [d.name, d.description, d.cuisine].some(value => (value || "").toLowerCase().includes(q))
+    );
+  }, [term, query, dishes]);
 
-  // Handle keyboard shortcuts (CMD/CTRL + K)
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-        e.preventDefault();
-        onClose(); 
-      }
-      if (e.key === "Escape" && isOpen) {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
-
-  // Focus input on open
-  useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => searchInputRef.current?.focus(), 100);
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-      setSearchQuery("");
-      setUserResults([]);
-      setRestaurantResults([]);
+    if (!isOpen) {
+      setQuery(""); setFilter("All"); setPeople([]); setPlaces([]); setSearching(false); setSearchError(false);
+      return;
     }
+    const root = document.documentElement;
+    const previous = root.style.overflowY;
+    const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    root.style.overflowY = "hidden";
+    const timer = window.setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 150);
+    const viewport = window.visualViewport;
+    const resize = () => {
+      if (!viewport || !layerRef.current) return;
+      layerRef.current.style.setProperty("--me-search-height", `${viewport.height}px`);
+      layerRef.current.style.setProperty("--me-search-top", `${viewport.offsetTop}px`);
+    };
+    resize();
+    viewport?.addEventListener("resize", resize);
+    viewport?.addEventListener("scroll", resize);
+    const keydown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { event.preventDefault(); closeRef.current(); }
+      if (event.key !== "Tab") return;
+      const targets = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>("button:not([disabled]), input:not([disabled]), a[href]") || []).filter(el => el.getClientRects().length);
+      if (!targets.length) return;
+      if (event.shiftKey && document.activeElement === targets[0]) { event.preventDefault(); targets.at(-1)?.focus(); }
+      else if (!event.shiftKey && document.activeElement === targets.at(-1)) { event.preventDefault(); targets[0]?.focus(); }
+    };
+    document.addEventListener("keydown", keydown);
+    return () => {
+      window.clearTimeout(timer);
+      root.style.overflowY = previous;
+      viewport?.removeEventListener("resize", resize);
+      viewport?.removeEventListener("scroll", resize);
+      document.removeEventListener("keydown", keydown);
+      if (active?.isConnected) active.focus({ preventScroll: true });
+    };
   }, [isOpen]);
 
-  // Debounced Search Logic
   useEffect(() => {
-    const delayDebounceFn = setTimeout(async () => {
-      const q = searchQuery.trim();
-      if (q.length < 2) {
-        setUserResults([]);
-        setRestaurantResults([]);
-        return;
+    if (!isOpen || dishes.length) return;
+    let active = true;
+    setCatalogLoading(true);
+    getDishes(100).then(items => { if (active) setDishes(items || []); })
+      .catch(() => { if (active) setSearchError(true); })
+      .finally(() => { if (active) setCatalogLoading(false); });
+    return () => { active = false; };
+  }, [isOpen]); // Load the existing catalog once per opening if not cached.
+
+  useEffect(() => {
+    if (!isOpen || term.length < 2 || filter === "Dishes") { setPeople([]); setPlaces([]); setSearching(false); return; }
+    const wantPeople = filter === "All" || filter === "People";
+    const wantPlaces = (filter === "All" || filter === "Restaurants") && !query.trim().startsWith("@");
+    let active = true;
+    setSearching(true); setSearchError(false); setPeople([]); setPlaces([]);
+    const timer = window.setTimeout(async () => {
+      const [users, restaurants] = await Promise.allSettled([
+        wantPeople ? searchProfiles(term) : Promise.resolve([] as User[]),
+        wantPlaces ? searchRestaurantsSupabase(term) : Promise.resolve([] as Restaurant[])
+      ]);
+      if (!active) return;
+      setPeople(users.status === "fulfilled" ? users.value : []);
+      const local = restaurants.status === "fulfilled" ? restaurants.value : [];
+      setPlaces(local);
+      if (users.status === "rejected" || restaurants.status === "rejected") setSearchError(true);
+      // Preserve the existing maps backfill, without letting old requests overwrite a newer query.
+      if (wantPlaces && local.length < 2) {
+        try {
+          const remote = await searchRestaurants(term);
+          if (!active) return;
+          const names = new Set(local.map(item => item.name.toLowerCase()));
+          const more: Place[] = [];
+          for (const item of remote) {
+            if (!item.name || names.has(item.name.toLowerCase())) continue;
+            names.add(item.name.toLowerCase());
+            more.push({ ...item, id: item.id || `ai_${item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, rating: item.rating || 4.5, reviewCount: item.reviewCount || 10, isAiGenerated: true } as Place);
+          }
+          setPlaces([...local, ...more]);
+        } catch { if (active) setSearchError(true); }
       }
+      if (active) setSearching(false);
+    }, 400);
+    return () => { active = false; window.clearTimeout(timer); };
+  }, [isOpen, term, query, filter]);
 
-      setIsSearching(true);
-      try {
-        const rawQ = searchQuery.trim().replace(/^@/, '');
-
-        // 1. Search Users and Restaurants via Supabase
-        const [supaUsers, supaRests] = await Promise.all([
-          searchProfiles(rawQ),
-          searchRestaurantsSupabase(rawQ)
-        ]);
-
-        setUserResults(supaUsers);
-        setRestaurantResults(supaRests);
-
-        // 2. If fewer than 2 local restaurants, trigger AI Maps Backfill
-        if (supaRests.length < 2) {
-          const aiRests = await searchRestaurants(rawQ);
-          setRestaurantResults(prev => {
-            const existingNames = new Set(prev.map(r => r.name.toLowerCase()));
-            const uniqueAiRests = aiRests
-              .filter(r => !existingNames.has(r.name.toLowerCase()))
-              .map(r => ({ 
-                ...r, 
-                id: r.id || `ai_${Math.random()}`,
-                name: r.name,
-                cuisine: r.cuisine,
-                location: r.location,
-                rating: r.rating || 4.5,
-                reviewCount: r.reviewCount || 10,
-                isAiGenerated: true 
-              } as Restaurant & { isAiGenerated?: boolean })); 
-            
-            return [...prev, ...uniqueAiRests];
-          });
-        }
-      } catch (error) {
-        console.error("Search error:", error);
-      } finally {
-        setIsSearching(false);
-      }
-    }, 500); // 500ms debounce to avoid overwhelming OpenRouter
-
-    return () => clearTimeout(delayDebounceFn);
-  }, [searchQuery]);
-
-  const handleResultClick = () => {
-    onClose();
-  };
+  const showDishes = filter === "All" || filter === "Dishes";
+  const showPlaces = filter === "All" || filter === "Restaurants";
+  const showPeople = filter === "All" || filter === "People";
+  const hasMatches = (showDishes && dishMatches.length > 0) || (showPlaces && places.length > 0) || (showPeople && people.length > 0);
+  const busy = (showDishes && catalogLoading) || ((showPlaces || showPeople) && searching);
+  const handleAdd = () => { setAddName(query.trim()); onClose(); setAddOpen(true); };
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <div className="fixed inset-0 z-[400] flex items-start justify-center pt-[calc(var(--me-safe-top)+12px)] sm:pt-20 px-2.5 sm:px-4">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="absolute inset-0 bg-background/90 backdrop-blur-md"
-          />
-          
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: -10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: -10 }}
-            className="relative w-full max-w-lg bg-background border border-border rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[82vh] sm:max-h-[72vh]"
-          >
-            {/* Search Input Area */}
-            <div className="p-2.5 sm:p-3.5 border-b border-border relative flex items-center">
-              <Search className="absolute left-5 sm:left-6 text-muted-foreground" size={15} />
-              <input
-                ref={searchInputRef}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search foodies, cafes, dishes, or cuisines..."
-                className="w-full bg-muted/80 border border-border/80 rounded-xl pl-8 sm:pl-9 pr-8 py-2 sm:py-2.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-1.5 focus:ring-orange-500/50 transition-all text-foreground placeholder:text-muted-foreground"
-              />
-              {searchQuery && (
-                <button 
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-10 sm:right-11 p-1 hover:bg-muted rounded-full text-muted-foreground"
-                >
-                  <X size={13} />
-                </button>
-              )}
-              <button 
-                onClick={onClose}
-                className="ml-2 p-1.5 hover:bg-muted/80 rounded-full transition-colors text-muted-foreground hover:text-foreground shrink-0"
-              >
-                <X size={16} />
-              </button>
+    <>
+      {createPortal(<AnimatePresence>
+        {isOpen && <div ref={layerRef} className="me-search-layer">
+          <motion.div className="me-search-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Search Madeater" className="me-search-dialog" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}>
+            <div className="me-search-dialog-top">
+              <div className="me-search-title"><h2>Search</h2><button type="button" aria-label="Close search" className="me-search-icon" onClick={onClose}><X size={22}/></button></div>
+              <div className="me-search-input-wrap">
+                <Search size={20} aria-hidden="true"/>
+                <input ref={inputRef} type="search" value={query} onChange={e => setQuery(e.target.value)} aria-label="Search food, places or people" placeholder="Food, places or people" autoComplete="off" enterKeyHint="search" />
+                {query && <button type="button" aria-label="Clear search" className="me-search-icon" onClick={() => { setQuery(""); inputRef.current?.focus(); }}><X size={18}/></button>}
+              </div>
+              <div className="me-search-filters" aria-label="Result type">
+                {FILTERS.map(item => <button type="button" key={item} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}
+              </div>
             </div>
-
-            {/* Results Area */}
-            <div className="overflow-y-auto flex-1 custom-scrollbar">
-              {!searchQuery && (
-                <div className="py-8 px-4 text-center">
-                  <p className="text-muted-foreground text-[10px] sm:text-xs uppercase tracking-[0.15em] font-bold">
-                    Try searching for "Biryani", "Ramen", or "Pizza"
-                  </p>
+            <div className="me-search-results" aria-live="polite">
+              {term.length < 2 ? <div className="me-search-start">
+                <h3>Try searching for</h3>
+                <div className="me-search-suggestions">{SUGGESTIONS.map(item => <button type="button" key={item} onClick={() => setQuery(item)}><Search size={15}/>{item}</button>)}</div>
+                <div className="me-search-browse">
+                  <Link to={getAppUrl("/dishes")} onClick={onClose}><Soup size={20}/> Browse dishes <ChevronRight size={18}/></Link>
+                  <Link to={getAppUrl("/restaurants")} onClick={onClose}><UtensilsCrossed size={20}/> Browse restaurants <ChevronRight size={18}/></Link>
+                  <Link to={getAppUrl("/critics")} onClick={onClose}><UserIcon size={20}/> Find people <ChevronRight size={18}/></Link>
                 </div>
-              )}
-
-              {isSearching && (
-                <div className="py-8 px-4 flex flex-col items-center justify-center gap-2.5">
-                  <div className="relative">
-                    <Loader2 className="animate-spin text-orange-500" size={24} />
-                    <motion.div 
-                      animate={{ opacity: [0, 1, 0] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                      className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 bg-blue-500 rounded-full"
-                    />
-                  </div>
-                  <p className="text-muted-foreground text-xs italic flex items-center gap-1.5">
-                    Discovering culinary destinations...
-                  </p>
-                </div>
-              )}
-
-              {!isSearching && searchQuery && userResults.length === 0 && restaurantResults.length === 0 && (
-                <div className="py-8 px-4 text-center text-muted-foreground">
-                  <p className="text-xs italic">No matches found across the platform.</p>
-                </div>
-              )}
-
-              {(userResults.length > 0 || restaurantResults.length > 0) && (
-                <div className="p-2 sm:p-3 space-y-4 pb-4">
-                  {/* Restaurant Results */}
-                  {restaurantResults.length > 0 && (
-                    <section>
-                      <h3 className="px-2.5 text-[9px] sm:text-[10px] uppercase tracking-[0.15em] font-black text-muted-foreground mb-1.5 flex justify-between items-center">
-                        Establishments
-                        {restaurantResults.some(r => (r as any).isAiGenerated) && (
-                          <span className="text-blue-500 flex items-center gap-1 normal-case tracking-normal font-medium text-[9px]">
-                            AI Backfilled
-                          </span>
-                        )}
-                      </h3>
-                      <div className="space-y-1">
-                        {restaurantResults.map(rest => (
-                          <Link 
-                            key={rest.id} 
-                            to={`/restaurant/${rest.id}`}
-                            onClick={handleResultClick}
-                            className="flex items-center gap-2.5 p-2 sm:p-2.5 hover:bg-muted/80 rounded-xl transition-all group"
-                          >
-                            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-orange-500/10 flex items-center justify-center border border-orange-500/20 text-orange-500 shrink-0 relative">
-                              <UtensilsCrossed size={15} />
-                              {(rest as any).isAiGenerated && (
-                                <div className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-blue-500 rounded-full border border-background" />
-                              )}
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-1.5">
-                                <h4 className="font-bold text-xs sm:text-sm text-foreground group-hover:text-orange-500 transition-colors truncate">{rest.name}</h4>
-                                {(rest as any).isAiGenerated && (
-                                  <span className="px-1 py-0.2 bg-blue-500/10 border border-blue-500/20 rounded text-[7px] text-blue-400 font-bold uppercase tracking-wider">AI</span>
-                                )}
-                              </div>
-                              <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] sm:text-[11px] mt-0.5">
-                                <span className="uppercase tracking-wider font-semibold text-orange-400/90">{rest.cuisine}</span>
-                                <span>•</span>
-                                <div className="flex items-center gap-0.5 truncate">
-                                  <MapPin size={9} className="shrink-0" />
-                                  <span className="truncate">{rest.location}</span>
-                                </div>
-                              </div>
-                            </div>
-                            <ArrowRight size={13} className="text-foreground/0 group-hover:text-muted-foreground transition-all -translate-x-2 group-hover:translate-x-0 shrink-0" />
-                          </Link>
-                        ))}
-                      </div>
-                    </section>
-                  )}
-
-                  {/* User Results */}
-                  {userResults.length > 0 && (
-                    <section>
-                      <h3 className="px-2.5 text-[9px] sm:text-[10px] uppercase tracking-[0.15em] font-black text-muted-foreground mb-1.5">Food Critics</h3>
-                      <div className="space-y-1">
-                        {userResults.map(user => (
-                          <Link 
-                            key={user.uid} 
-                            to={`/profile/${user.username || user.uid}`}
-                            onClick={handleResultClick}
-                            className="flex items-center gap-2.5 p-2 sm:p-2.5 hover:bg-muted/80 rounded-xl transition-all group"
-                          >
-                            <div className="relative shrink-0">
-                              <img 
-                                src={user.photoURL || `https://ui-avatars.com/api/?name=${user.displayName}&background=random`}
-                                alt={user.displayName}
-                                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-border"
-                                referrerPolicy="no-referrer"
-                              />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <h4 className="font-bold text-xs sm:text-sm text-foreground group-hover:text-orange-500 transition-colors truncate">{user.displayName}</h4>
-                              <p className="text-muted-foreground text-[10px] sm:text-[11px] uppercase tracking-wider mt-0.5">
-                                @{user.username || 'critic'} • {user.stats?.reviewsWritten || 0} reviews
-                              </p>
-                            </div>
-                            <ArrowRight size={13} className="text-foreground/0 group-hover:text-muted-foreground transition-all -translate-x-2 group-hover:translate-x-0 shrink-0" />
-                          </Link>
-                        ))}
-                      </div>
-                    </section>
-                  )}
-                </div>
-              )}
+              </div> : <>
+                {showDishes && dishMatches.length > 0 && <section className="me-search-group"><h3>Dishes <span>{dishMatches.length}</span></h3>{dishMatches.map(dish => <Link key={dish.id} to={getAppUrl(`/dish/${dish.id}`)} onClick={onClose} className="me-search-result">
+                  <span className="me-search-thumb me-search-thumb-dish">{dish.image ? <img src={dish.image} alt="" loading="lazy" onError={e => { e.currentTarget.style.display = "none"; }}/> : null}<Soup size={20}/></span>
+                  <span><strong>{dish.name}</strong><small>{dish.cuisine}</small></span><ChevronRight size={18}/>
+                </Link>)}</section>}
+                {showPlaces && places.length > 0 && <section className="me-search-group"><h3>Restaurants <span>{places.length}</span></h3>{places.map(place => <Link key={place.id} to={getAppUrl(`/restaurant/${place.id}`)} onClick={onClose} className="me-search-result">
+                  <span className="me-search-thumb me-search-thumb-place"><UtensilsCrossed size={20}/></span>
+                  <span><strong>{place.name}</strong><small>{[place.cuisine, place.location].filter(Boolean).join(" · ")}</small>{place.isAiGenerated && <small className="me-search-source">Suggested place</small>}</span><ChevronRight size={18}/>
+                </Link>)}</section>}
+                {showPeople && people.length > 0 && <section className="me-search-group"><h3>People <span>{people.length}</span></h3>{people.map(person => <Link key={person.uid} to={getAppUrl(`/profile/${person.username || person.uid}`)} onClick={onClose} className="me-search-result">
+                  <span className="me-search-thumb me-search-thumb-person">{person.photoURL && <img src={person.photoURL} alt="" loading="lazy" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display="none";}}/>}<UserIcon size={20}/></span>
+                  <span><strong>{person.displayName || person.username}</strong><small>@{person.username || "critic"}</small></span><ChevronRight size={18}/>
+                </Link>)}</section>}
+                {busy && <p role="status" className="me-search-status"><Loader2 size={20} className="animate-spin"/> Searching…</p>}
+                {!busy && !hasMatches && <div className="me-search-empty"><Search size={28}/><h3>{searchError ? "Search is temporarily unavailable" : "No matches yet"}</h3><p>{searchError ? "Try again or browse the food directory." : "Try another name or switch the result type."}</p><Link to={getAppUrl("/dishes")} onClick={onClose}>Browse dishes <ChevronRight size={16}/></Link></div>}
+              </>}
             </div>
-
-            {/* Footer / Hint */}
-            <div className="px-3.5 py-2.5 border-t border-border bg-muted/20 text-[9px] sm:text-[10px] text-muted-foreground uppercase tracking-wider font-bold flex justify-between items-center">
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  setIsAddModalOpen(true);
-                }}
-                className="text-orange-400 hover:text-orange-300 transition-colors flex items-center gap-1 cursor-pointer font-bold"
-              >
-                <span>+ Can't find a spot? Register Restaurant</span>
-              </button>
-              <button onClick={onClose} className="text-muted-foreground hover:text-white transition-colors cursor-pointer">
-                Close
-              </button>
-            </div>
+            <div className="me-search-footer"><button type="button" onClick={handleAdd}><Plus size={18}/> Add a restaurant</button></div>
           </motion.div>
-        </div>
-      )}
-
-      {/* Add Restaurant Modal */}
-      <AddRestaurantModal
-        isOpen={isAddModalOpen}
-        onClose={() => setIsAddModalOpen(false)}
-        initialName={searchQuery}
-        onSuccess={(newRest) => {
-          navigate(`/restaurant/${newRest.id}`);
-        }}
-      />
-    </AnimatePresence>
+        </div>}
+      </AnimatePresence>, document.body)}
+      <AddRestaurantModal isOpen={addOpen} onClose={() => setAddOpen(false)} initialName={addName} onSuccess={newRest => navigate(getAppUrl(`/restaurant/${newRest.id}`))}/>
+    </>
   );
 };
