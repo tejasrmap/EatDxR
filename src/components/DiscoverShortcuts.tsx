@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Soup, Store, MapPin, BookOpen, Clapperboard, Users } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Soup, Store, MapPin, BookOpen, Clapperboard, Users } from "lucide-react";
 
 const destinations = [
   { path: "/dishes", label: "Dishes", detail: "Find a favorite", icon: Soup, tone: "peach" },
@@ -10,17 +10,18 @@ const destinations = [
   { path: "/critics", label: "Critics", detail: "Meet food lovers", icon: Users, tone: "sky" },
 ] as const;
 
-export function DiscoverShortcuts({ app = false }: { app?: boolean }) {
+export function DiscoverShortcuts({ app = false, compact = false }: { app?: boolean; compact?: boolean }) {
   return (
-    <section className="me-discover-section" aria-label="Explore Madeater">
+    <section className={`me-discover-section ${compact ? "me-discover-compact" : ""}`} aria-label="Explore Madeater">
       <div className="me-section-heading">
-        <h2>What are you in the mood for?</h2>
+        <h2>{compact ? "Explore" : "Find what you’re craving"}</h2>
+        {compact && <Link to="/app/explore" className="me-section-link">View all <ArrowRight size={14}/></Link>}
       </div>
       <div className="me-shortcuts">
-        {destinations.map(({ path, label, detail, icon: Icon, tone }) => (
+        {(compact ? destinations.slice(0, 4) : destinations).map(({ path, label, detail, icon: Icon, tone }) => (
           <Link key={path} to={(app ? "/app" : "") + path} className={`me-shortcut me-tone-${tone}`}>
             <span className="me-shortcut-icon"><Icon size={23} strokeWidth={1.8} aria-hidden="true" /></span>
-            <span className="me-shortcut-copy"><strong>{label}</strong><small>{detail}</small></span>
+            <span className="me-shortcut-copy"><strong>{label}</strong>{!compact && <small>{detail}</small>}</span>
             <ArrowUpRight className="me-shortcut-arrow" size={15} aria-hidden="true" />
           </Link>
         ))}

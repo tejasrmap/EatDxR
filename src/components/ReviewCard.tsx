@@ -554,7 +554,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
             </span>
           </motion.button>
 
-          <motion.button 
+          <motion.button aria-label="Read and add comments"
             whileTap={{ scale: 0.8 }}
             onClick={(e) => {
               e.stopPropagation();
@@ -566,7 +566,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
           >
             <MessageSquare size={19} className={showComments ? "fill-slate-900 dark:fill-white" : ""} />
             <span className="text-[11px] font-bold">
-              {comments.length > 0 ? comments.length : 'Review'}
+              {comments.length > 0 ? comments.length : 'Comment'}
             </span>
           </motion.button>
 
@@ -582,8 +582,10 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
               isBookmarked ? 'text-amber-500' : 'text-slate-400 hover:text-slate-700 dark:text-white/50 dark:hover:text-white'
             }`}
             title={isBookmarked ? "Saved" : "Save to list"}
+            aria-label={isBookmarked ? "Remove from saved" : "Save review"} aria-pressed={isBookmarked}
           >
             <Bookmark size={19} className={isBookmarked ? "fill-amber-500" : ""} />
+            <span className="me-review-action-caption">{isBookmarked ? "Saved" : "Save"}</span>
           </motion.button>
         </div>
 
@@ -596,7 +598,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
               setIsStoryModalOpen(true);
             }}
             className="me-story-action flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-orange-500/20 via-rose-500/20 to-amber-500/20 hover:from-orange-500/30 hover:to-amber-500/30 border border-orange-500/40 text-orange-500 dark:text-orange-400 font-black text-[10px] uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap shadow-sm"
-            title="Open 9:16 Instagram Story Card"
+            title="Create a story card" aria-label="Create a story card"
           >
             <Sparkles size={11} className="text-orange-500 dark:text-orange-400" />
             <span>Story</span>
@@ -609,9 +611,10 @@ export const ReviewCard: React.FC<ReviewCardProps> = React.memo(({ review }) => 
               setIsShareMenuOpen(true);
             }}
             className="p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:text-white/50 dark:hover:text-white dark:hover:bg-white/5 transition-all cursor-pointer"
-            title="Share review"
+            title="Share review" aria-label="Share review"
           >
             <Share2 size={16} />
+            <span className="me-review-action-caption">Share</span>
           </motion.button>
         </div>
 

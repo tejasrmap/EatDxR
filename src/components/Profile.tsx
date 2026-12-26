@@ -293,7 +293,7 @@ export const Profile: React.FC = () => {
                 type="button"
                 onClick={() => { triggerHaptic(); navigate(-1); }}
                 className="p-1 -ml-1 text-zinc-400 hover:text-white transition-colors cursor-pointer"
-                title="Go back"
+                title="Go back" aria-label="Go back"
               >
                 <ChevronLeft size={22} />
               </button>
@@ -320,7 +320,7 @@ export const Profile: React.FC = () => {
           <button
             onClick={shareProfile}
             className="me-profile-icon"
-            title="Share Profile"
+            title="Share Profile" aria-label="Share profile"
           >
             <Share2 size={15} />
           </button>
@@ -494,7 +494,7 @@ export const Profile: React.FC = () => {
           <>
             <button
               onClick={() => { triggerHaptic(); setIsEditModalOpen(true); }}
-              className="me-secondary min-h-11 px-2 rounded-xl text-xs font-semibold text-center flex items-center justify-center gap-1.5 cursor-pointer"
+              className="me-primary min-h-11 px-2 rounded-xl text-xs font-semibold text-center flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Edit3 size={13} />
               <span>Edit profile</span>
@@ -558,17 +558,17 @@ export const Profile: React.FC = () => {
 
       {/* Instagram Professional Dashboard Card */}
       {currentUser?.uid === user.uid && (
-        <div
+        <button type="button"
           onClick={() => {
             triggerHaptic();
             setIsInsightsOpen(true);
           }}
-          className="me-profile-insights mb-4 p-4 rounded-2xl cursor-pointer flex items-center justify-between group"
+          className="me-profile-insights w-full text-left mb-4 p-4 rounded-2xl cursor-pointer flex items-center justify-between group"
         >
           <div className="space-y-0.5">
             <div className="flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-orange-400 transition-colors">
               <TrendingUp size={13} className="text-orange-400" />
-              <span>Professional Dashboard</span>
+              <span>Activity &amp; insights</span>
             </div>
             <p className="text-[11px] text-zinc-400">
               Review your activity and insights
@@ -578,14 +578,14 @@ export const Profile: React.FC = () => {
             <span>Insights</span>
             <ChevronRight size={14} />
           </div>
-        </div>
+        </button>
       )}
 
       {/* 4. Refined Balanced Segmented Tab Navigation (4 Columns, Perfectly Uniform) */}
       <div className="me-profile-tabs sticky top-0 z-30 bg-black/95 border-b border-white/[0.08] -mx-1 sm:-mx-6 px-1 sm:px-6 py-2 mb-4 select-none">
         <div className="me-profile-segment grid grid-cols-4 gap-1 sm:gap-1.5 max-w-xl mx-auto">
           {[
-            { id: "profile", label: "Logs", icon: Grid },
+            { id: "profile", label: "Posts", icon: Grid },
             { id: "taste", label: "Taste", icon: Sparkles },
             { id: "eatlist", label: "Saved", icon: Heart },
             { id: "lists", label: "Guides", icon: ListOrdered },
@@ -631,7 +631,7 @@ export const Profile: React.FC = () => {
           >
             {/* Instagram Sub-Filter Pills */}
             {allPosts.length > 0 && (
-              <div className="me-profile-filter flex items-center justify-start gap-2 overflow-x-auto scrollbar-hide py-1">
+              <div className="me-profile-filter flex flex-wrap items-center justify-start gap-1.5 py-1">
                 {[
                   { id: "all", label: `All (${allPosts.length})`, icon: Grid },
                   { id: "reviews", label: `Logs (${reviews.length})`, icon: UtensilsCrossed },

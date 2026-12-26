@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../App";
 import { Review, Restaurant, User } from "../types";
-import { Hero } from "../components/Hero";
 import { DiscoverShortcuts } from "../components/DiscoverShortcuts";
 import { ReviewCard } from "../components/ReviewCard";
 import { AppStoriesBar } from "../components/app/AppStoriesBar";
@@ -16,7 +15,7 @@ import { getReviews, getRestaurants, getTopCritics, subscribeToReviews } from ".
 import {
   Home, Search, Compass, UtensilsCrossed, Clapperboard,
   MapPin, Bookmark, Sparkles, Plus, Settings,
-  User as UserIcon, Star
+  User as UserIcon, Star, ArrowRight
 } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "motion/react";
@@ -160,17 +159,28 @@ export function CustomAppHome() {
         {/* ========================================================================= */}
         {/* 1. CENTER FEED (Stories, Filter Pills, and Review Cards Stream)           */}
         {/* ========================================================================= */}
-        <section className="me-feed w-full max-w-[680px] mx-auto min-w-0 space-y-3">
+        <section className="me-feed me-home-feed w-full max-w-[680px] mx-auto min-w-0">
 
-          <Hero app onOpenSearch={() => setIsSearchOpen(true)} />
-          <DiscoverShortcuts app />
-          <div className="me-section-heading mt-5"><h2>Food stories</h2></div>
-          {/* Stories Tray */}
-          <AppStoriesBar onLogClick={() => setIsCravingModalOpen(true)} cravings={reviews} />
+          <section className="me-home-intro" aria-label="Explore food">
+            <div className="me-home-intro-heading">
+              <h1>Explore good food.</h1>
+              <button type="button" className="me-home-log" onClick={() => { triggerHaptic(); user ? setIsLogModalOpen(true) : login(); }}>
+                <Plus size={17} aria-hidden="true" /> Log a meal
+              </button>
+            </div>
+            <button type="button" className="me-home-search me-home-search-main" onClick={() => { triggerHaptic(); setIsSearchOpen(true); }}>
+              <Search size={20} aria-hidden="true"/><span>Search food, places or people</span><ArrowRight size={17} aria-hidden="true"/>
+            </button>
+          </section>
+          <DiscoverShortcuts app compact />
+          <section className="me-home-stories" aria-label="Food stories">
+            <div className="me-section-heading"><h2>Food stories</h2><Link className="me-section-link" to="/app/cravings">Watch videos <ArrowRight size={14}/></Link></div>
+            <AppStoriesBar onLogClick={() => setIsCravingModalOpen(true)} cravings={reviews} />
+          </section>
 
           {/* Fluid Spring Feed Tabs */}
           <div id="app-community-feed" className="me-feed-tabs sticky top-16 z-30 py-2">
-            <div className="me-section-heading mb-2"><h2>Community feed</h2></div>
+            <div className="me-section-heading mb-2"><h2>Community feed</h2><Link className="me-section-link" to="/app/critics">Find people <ArrowRight size={14}/></Link></div>
             <div className="me-segment flex items-center gap-1 w-full">
               {FEED_TABS.map((tab) => {
                 const isActive = feedTab === tab.id;
@@ -206,7 +216,7 @@ export function CustomAppHome() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-4"
+              className="me-home-reviews space-y-3"
             >
               {loading ? (
                 <div className="space-y-4">
