@@ -17,6 +17,9 @@
     @android.webkit.JavascriptInterface <methods>;
 }
 
+# Flatten obfuscated package hierarchy to maximize R8 DEX optimization
+-repackageclasses
+
 # Preserve line numbers for Play Console crash deobfuscation while obfuscating file names
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
